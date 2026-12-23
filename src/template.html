@@ -93,11 +93,12 @@ a{color:var(--blue);text-underline-offset:.2em}
 
 /* lambang */
 .navy{background:var(--blue);color:#fff}.navy h2,.navy h3{color:var(--gold)}
-.emb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.emb .star{color:var(--gold);width:min(100%,300px);justify-self:center}
-.emb li{padding-block:18px;border-top:1px solid rgb(255 255 255/.28)}.emb ul{margin-top:26px}
+.emb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,5vw,72px);align-items:start}.sec.emb{padding-block:clamp(40px,5vw,64px)}
+.emb .star{color:var(--gold);width:min(100%,260px);margin-bottom:24px}
+.emb ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.emb li{padding-block:14px;border-top:1px solid rgb(255 255 255/.28);font-size:16px}.emb li h3{font:700 16px/1.55 var(--sans)}
 /* halaman Tentang: hijau dan putih seperti lambang resmi. Teks putih berada di hijau tua agar terbaca */
-.hijau{background:linear-gradient(90deg,var(--green) 12%,var(--teal) 52%);color:#fff}.hijau :is(h2,h3,a,.star){color:#fff}.hijau .emb li{border-color:rgb(255 255 255/.4)}.hijau .buka summary{color:#fff}
+.hijau{background:linear-gradient(90deg,var(--green) 12%,var(--teal) 52%);color:#fff}.hijau :is(h2,h3,a,.star){color:#fff}.hijau .emb li{border-color:rgb(255 255 255/.4)}
 [data-page=tentang] .rows{--line:rgb(16 129 111/.35)}[data-page=tentang] .rows h3{color:var(--teal)}
 body:has([data-page=tentang]:not([hidden])) .join{background:linear-gradient(90deg,var(--blue),var(--steel))}
 
@@ -134,7 +135,6 @@ th,td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-alig
 .kon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,90px)}
 .kon dt{font:600 23px var(--head);color:var(--blue)}.kon dd{margin-top:6px;overflow-wrap:anywhere}.kon dd a{display:inline-flex;min-height:44px;align-items:center}.kon small{margin-left:.4em;font-size:16px;color:var(--soft)}.kon small:not(:empty)::before{content:"· "}
 .sifat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,90px);margin-top:32px;counter-reset:s}.sifat li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding-block:18px;border-top:1px solid rgb(255 255 255/.28);font-size:20px;line-height:1.4}.sifat li::before{content:counter(s);font:600 30px/1 var(--head);color:var(--gold)}
-.buka{margin-top:22px}.buka summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:list-item;align-content:center}.buka>div,.buka>ul{margin-top:18px}
 .butir{counter-reset:b}.butir li{counter-increment:b;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding-block:16px;border-top:1px solid var(--line)}.butir li::before{content:counter(b);font:600 26px/1 var(--head);color:var(--blue)}
 .nama>li{grid-template-columns:minmax(0,1fr)}.rows p span{display:block}.bab{margin-bottom:40px}.time h3{font-size:clamp(24px,2.4vw,30px)}
 .galeri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,16vw,230px);grid-auto-flow:dense;gap:16px;margin-top:32px}
@@ -173,7 +173,7 @@ footer .end{grid-column:1/-1;font-size:16px;border-top:1px solid rgb(255 255 255
 .nav.open{display:flex}.nav a{min-height:50px;font-size:20px}.nav .ic{justify-content:flex-start;gap:12px}.nav .ic span{position:static;width:auto;height:auto;clip-path:none}}
 @media(max-width:760px){
 .two,.hero .in,.emb,.rows>li,.kon,.sifat{grid-template-columns:minmax(0,1fr)}
-.hijau{background:linear-gradient(var(--green) 120px,var(--teal) 400px)}.hero .star{width:min(74%,300px)}.emb .star{width:min(60%,220px)}.hero .txt{padding-bottom:0}.sky{height:130px;margin-top:4px}
+.hijau{background:linear-gradient(var(--green) 120px,var(--teal) 400px)}.hero .star{width:min(74%,300px)}.emb .star{width:min(60%,200px)}.emb ul{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.sky{height:130px;margin-top:4px}
 .road{grid-template-columns:minmax(0,1fr);row-gap:28px}.galeri{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:38vw;gap:12px}
 .cards,#vorstand{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards .card h3{font-size:19px}.cards .card>div:last-child{padding:10px 14px 20px}.maj{grid-template-columns:minmax(0,1fr);gap:32px}
 .time>li{grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:44px}
@@ -270,14 +270,14 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <li><h3>Pelibatan mukimin</h3><p>Melibatkan warga yang menetap dalam berbagai kegiatan.</p></li>
 <li><h3>Status badan hukum</h3><p>Memanfaatkan status Muhammadiyah Deutschland e.V. untuk memperluas dakwah.</p></li>
 <li><h3>Cabang istimewa baru</h3><p>Menginisiasi cabang istimewa di negara-negara Eropa lain.</p></li></ul></section>
-<section class="hijau"><div class="sec wrap emb"><span class="star" role="img" aria-label="Lambang Muhammadiyah: matahari bersinar dengan kaligrafi di tengahnya"></span><div><h2>Makna lambang</h2><details class="buka"><summary>Baca makna lambang</summary><ul>
-<li><h3>Pencipta</h3><p>Kiai Siraad Dahlan, putra K.H. Ahmad Dahlan, sekitar masa berdirinya Muhammadiyah.</p></li>
-<li><h3>Matahari</h3><p>K.H. Ahmad Dahlan ingin Muhammadiyah menyinari hati dan pikiran masyarakat di mana saja dengan ajaran Islam yang benar, berdasarkan Al-Qur’an dan Sunnah.</p></li>
+<section class="hijau"><div class="sec wrap emb"><div><span class="star" role="img" aria-label="Lambang Muhammadiyah: matahari bersinar dengan kaligrafi di tengahnya"></span><h2>Makna lambang</h2></div>
+<ul>
+<li><h3>Matahari</h3><p>Muhammadiyah diharapkan menyinari hati dan pikiran masyarakat di mana saja dengan ajaran Islam yang benar, berdasarkan Al-Qur’an dan Sunnah.</p></li>
 <li><h3>Kaligrafi di tengah</h3><p>Tulisan Arab “Muhammadiyah” di dalam lingkaran.</p></li>
 <li><h3>Kaligrafi yang melingkar</h3><p>Dua kalimat syahadat: tekad menegakkan kalimat tauhid di tengah masyarakat dan mengikuti Nabi Muhammad.</p></li>
 <li><h3>Dua belas sinar putih</h3><p>Berdakwah dengan niat yang bersih dan hati yang suci, tanpa pamrih, hanya mencari rida Allah.</p></li>
 <li><h3>Warna hijau</h3><p>Warna yang dijanjikan bagi orang beriman yang beramal saleh (QS Ar-Rahman 76, Al-Insan 21, Al-Kahfi 31). Kemudian dimaknai pula sebagai segar, sejuk, damai, teduh, dan menenteramkan hati.</p></li>
-<li><h3>Warna dan lagu organisasi</h3><p>Hijau daun. Lagunya Mars Sang Surya, ciptaan Djarnawi Hadikoesoemo. <a href="https://www.muhammadiyah.de/lagu-sang-surya/">Lirik lagu</a></p></li></ul><p style="margin-top:22px;font-size:16px">Sumber: <a href="https://muhammadiyah.or.id/2022/12/mengapa-logo-muhammadiyah-berlambang-matahari/">Mengapa Logo Muhammadiyah Berlambang Matahari?</a> (muhammadiyah.or.id). <span>Warna dan lagu organisasi:</span> <a href="https://www.muhammadiyah.de/ciri-khas/">Ciri Khas</a>.</p></details></div></div></section>
+</ul></div></section>
 <section class="sec wrap two"><h2>Muhammadiyah di Indonesia</h2><div><p>Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia.</p><a class="go" href="#landasan">Baca landasan Muhammadiyah</a></div></section>
 </div>
 
