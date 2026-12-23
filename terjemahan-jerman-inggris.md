@@ -229,6 +229,5 @@
 | Bedeutung des Emblems lesen | Read the meaning of the emblem | Baca makna lambang |
 | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah in Indonesien. | Foundations, characteristics and traits of Muhammadiyah in Indonesia. | Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia. |
 | Grundlagen der Muhammadiyah lesen | Read the foundations of Muhammadiyah | Baca landasan Muhammadiyah |
-| Geschichte der Muhammadiyah in Indonesien lesen | Read the history of Muhammadiyah in Indonesia | Baca sejarah Muhammadiyah di Indonesia |
 | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia | Kantor Pimpinan Pusat di Indonesia |
 | Website | Website | Situs web |

@@ -227,7 +227,6 @@ Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad 
 Baca makna lambang | Bedeutung des Emblems lesen | Read the meaning of the emblem
 Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia. | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah in Indonesien. | Foundations, characteristics and traits of Muhammadiyah in Indonesia.
 Baca landasan Muhammadiyah | Grundlagen der Muhammadiyah lesen | Read the foundations of Muhammadiyah
-Baca sejarah Muhammadiyah di Indonesia | Geschichte der Muhammadiyah in Indonesien lesen | Read the history of Muhammadiyah in Indonesia
 Kantor Pimpinan Pusat di Indonesia | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia
 Situs web | Website | Website
 '''
