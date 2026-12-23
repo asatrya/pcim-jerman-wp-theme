@@ -186,7 +186,7 @@ Pengukuhan PRIM Austria | Amtseinführung der PRIM Österreich | Inauguration of
 Makan bersama | Gemeinsames Essen | Shared meal
 Silaturahmi dan ramah tamah | Begegnung und geselliges Beisammensein | Gathering and fellowship
 Berkumpul bersama di taman | Zusammenkunft im Garten | Gathering in the garden
-Halal bihalal dan doa untuk Buya Syafii | Fest nach dem Ramadan und Gebet für Buya Syafii | Post-Ramadan gathering and prayers for Buya Syafii
+Halal bihalal | Fest nach dem Ramadan | Post-Ramadan gathering
 Galeri foto | Fotogalerie | Photo gallery
 Belum diisi: pengadilan register dan nomor VR | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number
 Tonton kajian kami | Unsere Vorträge ansehen | Watch our lectures

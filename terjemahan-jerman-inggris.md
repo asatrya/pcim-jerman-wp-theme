@@ -188,7 +188,7 @@
 | Gemeinsames Essen | Shared meal | Makan bersama |
 | Begegnung und geselliges Beisammensein | Gathering and fellowship | Silaturahmi dan ramah tamah |
 | Zusammenkunft im Garten | Gathering in the garden | Berkumpul bersama di taman |
-| Fest nach dem Ramadan und Gebet für Buya Syafii | Post-Ramadan gathering and prayers for Buya Syafii | Halal bihalal dan doa untuk Buya Syafii |
+| Fest nach dem Ramadan | Post-Ramadan gathering | Halal bihalal |
 | Fotogalerie | Photo gallery | Galeri foto |
 | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number | Belum diisi: pengadilan register dan nomor VR |
 | Unsere Vorträge ansehen | Watch our lectures | Tonton kajian kami |
