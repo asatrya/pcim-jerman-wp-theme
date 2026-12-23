@@ -221,8 +221,6 @@
 | Unsere Vorträge ansehen | Watch our lectures | Tonton kajian kami |
 | Instagram, YouTube und Newsletter | Instagram, YouTube and newsletter | Instagram, YouTube, dan newsletter |
 | Instagram, YouTube und Substack sind externe Dienste mit eigenen Datenschutzregeln. | Instagram, YouTube and Substack are external services with their own privacy rules. | Instagram, YouTube, dan Substack adalah layanan luar dengan aturan privasi masing-masing. |
-| Aktivitäten in Deutschland | Activities in Germany | Kegiatan di Jerman |
-| Islamische Bildung und soziale Dienste für Menschen in Deutschland und Europa. | Islamic education and social services for people in Germany and Europe. | Pembinaan keislaman dan pelayanan sosial untuk warga di Jerman dan Eropa. |
 | Vortragsreihe zur Prophetenbiografie (Sira), Ramadan-Vorträge und Vorträge mit Persönlichkeiten der Muhammadiyah. | Lecture series on the Prophet’s biography (Sira), Ramadan lectures and lectures with Muhammadiyah figures. | Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah. |
 | Die Organisation wird kollektiv und kollegial geleitet und steht allen Mitgliedern offen, unabhängig von Ethnie oder Herkunft. | The organisation is led collectively and collegially, and is open to all members regardless of ethnicity or origin. | Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul. |
 | Vorstand für die Amtszeit 2025–2027 | Board for the 2025–2027 term | Kepengurusan masa khidmat 2025–2027 |
@@ -235,4 +233,3 @@
 | Geschichte der Mutterorganisation lesen | Read the history of the parent organisation | Baca sejarah induk organisasi |
 | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia | Kantor Pimpinan Pusat di Indonesia |
 | Website | Website | Situs web |
-| Bereiche und Programme ansehen | View departments and programmes | Lihat majelis dan program |

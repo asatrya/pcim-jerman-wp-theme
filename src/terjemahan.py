@@ -219,8 +219,6 @@ Belum diisi: pengadilan register dan nomor VR | Noch offen: Registergericht und 
 Tonton kajian kami | Unsere Vorträge ansehen | Watch our lectures
 Instagram, YouTube, dan newsletter | Instagram, YouTube und Newsletter | Instagram, YouTube and newsletter
 Instagram, YouTube, dan Substack adalah layanan luar dengan aturan privasi masing-masing. | Instagram, YouTube und Substack sind externe Dienste mit eigenen Datenschutzregeln. | Instagram, YouTube and Substack are external services with their own privacy rules.
-Kegiatan di Jerman | Aktivitäten in Deutschland | Activities in Germany
-Pembinaan keislaman dan pelayanan sosial untuk warga di Jerman dan Eropa. | Islamische Bildung und soziale Dienste für Menschen in Deutschland und Europa. | Islamic education and social services for people in Germany and Europe.
 Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah. | Vortragsreihe zur Prophetenbiografie (Sira), Ramadan-Vorträge und Vorträge mit Persönlichkeiten der Muhammadiyah. | Lecture series on the Prophet’s biography (Sira), Ramadan lectures and lectures with Muhammadiyah figures.
 Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul. | Die Organisation wird kollektiv und kollegial geleitet und steht allen Mitgliedern offen, unabhängig von Ethnie oder Herkunft. | The organisation is led collectively and collegially, and is open to all members regardless of ethnicity or origin.
 Kepengurusan masa khidmat 2025–2027 | Vorstand für die Amtszeit 2025–2027 | Board for the 2025–2027 term
@@ -233,7 +231,6 @@ Baca landasan Muhammadiyah | Grundlagen der Muhammadiyah lesen | Read the founda
 Baca sejarah induk organisasi | Geschichte der Mutterorganisation lesen | Read the history of the parent organisation
 Kantor Pimpinan Pusat di Indonesia | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia
 Situs web | Website | Website
-Lihat majelis dan program | Bereiche und Programme ansehen | View departments and programmes
 '''
 ROWS=[tuple(c.strip() for c in l.split(' | ')) for l in T.strip().splitlines()]
 assert all(len(r)==3 for r in ROWS),[r for r in ROWS if len(r)!=3]
