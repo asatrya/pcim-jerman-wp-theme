@@ -1,6 +1,5 @@
 # Setiap baris: Indonesia | Deutsch | English
 T='''
-Lihat koordinator dan anggota | Koordination und Mitglieder ansehen | View coordinators and members
 Muhammadiyah diharapkan menyinari hati dan pikiran masyarakat di mana saja dengan ajaran Islam yang benar, berdasarkan Al-Qur’an dan Sunnah. | Die Muhammadiyah soll überall Herz und Verstand der Menschen erhellen, mit der wahren Lehre des Islam auf der Grundlage von Koran und Sunna. | Muhammadiyah is meant to illuminate people’s hearts and minds everywhere with the true teachings of Islam, based on the Qur’an and Sunnah.
 Tulisan Arab “Muhammadiyah” di dalam lingkaran. | Der arabische Schriftzug „Muhammadiyah“ im Kreis. | The Arabic lettering "Muhammadiyah" inside the circle.
 Dua kalimat syahadat: tekad menegakkan kalimat tauhid di tengah masyarakat dan mengikuti Nabi Muhammad. | Das zweiteilige Glaubensbekenntnis: der Wille, den Glauben an den einen Gott in der Gesellschaft zu stärken und dem Propheten Muhammad zu folgen. | The two testimonies of faith: the resolve to uphold belief in the one God in society and to follow the Prophet Muhammad.
@@ -13,7 +12,7 @@ Beranda | Startseite | Home
 Tentang | Über uns | About us
 Sejarah | Geschichte | History
 Pengurus | Leitung | Leadership
-Majelis dan program | Bereiche und Programme | Departments and programmes
+Program dan galeri | Programme und Galerie | Programmes and gallery
 Kontak | Kontakt | Contact
 Menu | Menü | Menu
 Tutup | Schließen | Close
@@ -56,7 +55,13 @@ Majelis | Bereiche | Departments
 Setiap majelis dipimpin seorang koordinator bersama para anggotanya. | Jeder Bereich hat eine koordinierende Person und weitere Mitglieder. | Each department has a coordinator and further members.
 Koordinator | Koordination | Coordinator
 Anggota | Mitglieder | Members
-Area foto | Platz für Foto | Photo area
+Foto bersama dengan bendera Muhammadiyah Jerman Raya di depan Istana Heidelberg | Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya vor dem Heidelberger Schloss | Group photo with the Muhammadiyah Jerman Raya flag in front of Heidelberg Castle
+Kajian Ramadan sambil duduk lesehan di ruang keluarga | Ramadan-Studienkreis auf dem Boden eines Wohnzimmers | Ramadan study circle seated on the floor of a living room
+Dua pembicara pada acara pengukuhan PRIM Austria | Zwei Redner bei der Amtseinführung der PRIM Österreich | Two speakers at the inauguration of PRIM Austria
+Makan bersama dengan bendera Muhammadiyah Jerman Raya | Gemeinsames Essen mit der Fahne der Muhammadiyah Jerman Raya | Shared meal with the Muhammadiyah Jerman Raya flag
+Silaturahmi sambil minum teh di ruang tamu | Geselliges Beisammensein bei Tee im Wohnzimmer | Social gathering over tea in a living room
+Foto bersama dengan bendera Muhammadiyah Jerman Raya di halaman rumah | Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya in einem Garten am Haus | Group photo with the Muhammadiyah Jerman Raya flag in a back garden
+Jamaah duduk di atas tikar di taman yang rindang | Gemeinde auf Gebetsteppichen in einem schattigen Garten | Congregation seated on mats in a shady garden
 Dakwah dan kajian Islam | Daʿwa und Islamstudien | Da'wa and Islamic studies
 Pendidikan dan pengembangan ilmu | Bildung und Wissenschaft | Education and knowledge
 Kaderisasi | Nachwuchsförderung | Developing future members
@@ -69,7 +74,6 @@ Tapak Suci Jerman | Tapak Suci Deutschland | Tapak Suci Germany
 Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa. | Kampfkunst, die zur Arbeit der Muhammadiyah in Europa beiträgt. | Martial art that contributes to Muhammadiyah's work in Europe.
 Dialog antaragama | Interreligiöser Dialog | Interreligious dialogue
 Kerja sama dengan lembaga lokal dan akademik di Jerman. | Zusammenarbeit mit lokalen und akademischen Einrichtungen in Deutschland. | Cooperation with local and academic institutions in Germany.
-Enam majelis | Sechs Bereiche | Six departments
 Pustaka dan informasi | Bibliothek und Information | Library and information
 Email | E-Mail | Email
 Alamat | Adresse | Address
@@ -94,7 +98,7 @@ Segera hadir | Demnächst | Coming soon
 Ikuti @pcim_jermanraya | @pcim_jermanraya folgen | Follow @pcim_jermanraya
 Berlangganan di Substack | Auf Substack abonnieren | Subscribe on Substack
 Prototype desain. Data pengurus dan informasi hukum perlu diperiksa sebelum situs terbit. | Design-Prototyp. Angaben zur Leitung und rechtliche Angaben müssen vor der Veröffentlichung geprüft werden. | Design prototype. Leadership details and legal information must be checked before publication.
-Profil Muhammadiyah Deutschland e.V. (PCIM Jerman): tentang organisasi, sejarah, pengurus, majelis dan program, serta kontak. | Profil von Muhammadiyah Deutschland e.V. (PCIM Jerman): Verein, Geschichte, Leitung, Bereiche und Programme sowie Kontakt. | Profile of Muhammadiyah Deutschland e.V. (PCIM Jerman): association, history, leadership, departments and programmes, and contact.
+Profil Muhammadiyah Deutschland e.V. (PCIM Jerman): tentang organisasi, sejarah, pengurus, program dan galeri, serta kontak. | Profil von Muhammadiyah Deutschland e.V. (PCIM Jerman): Verein, Geschichte, Leitung, Programme und Galerie sowie Kontakt. | Profile of Muhammadiyah Deutschland e.V. (PCIM Jerman): association, history, leadership, programmes and gallery, and contact.
 Silaturahmi | Gemeinschaft | Fellowship
 Mempertemukan anggota, warga, dan simpatisan Muhammadiyah. | Wir bringen Mitglieder, Nahestehende und Interessierte der Muhammadiyah zusammen. | We bring together members, followers and sympathisers of Muhammadiyah.
 Penghubung | Vermittlung | Liaison
@@ -176,6 +180,12 @@ Di Jerman | In Deutschland | In Germany
 Zakat fitrah dan kurban | Zakat al-Fitr und Opferfest | Zakat al-fitr and Eid offering
 Pengumpulan zakat fitrah dan kurban Iduladha. | Sammlung der Zakat al-Fitr und der Opfergaben zum Opferfest. | Collection of zakat al-fitr and Eid al-Adha offerings.
 Kajian dan pengajian | Vorträge und Studienkreise | Lectures and study circles
+Jalan-jalan bersama di Heidelberg | Gemeinsamer Ausflug nach Heidelberg | Outing together in Heidelberg
+Kajian Ramadan | Ramadan-Studienkreis | Ramadan study circle
+Pengukuhan PRIM Austria | Amtseinführung der PRIM Österreich | Inauguration of PRIM Austria
+Makan bersama | Gemeinsames Essen | Shared meal
+Silaturahmi dan ramah tamah | Begegnung und geselliges Beisammensein | Gathering and fellowship
+Berkumpul bersama di taman | Zusammenkunft im Garten | Gathering in the garden
 Halal bihalal dan doa untuk Buya Syafii | Fest nach dem Ramadan und Gebet für Buya Syafii | Post-Ramadan gathering and prayers for Buya Syafii
 Galeri foto | Fotogalerie | Photo gallery
 Belum diisi: pengadilan register dan nomor VR | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number

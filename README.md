@@ -9,6 +9,7 @@ A single-page website (PCIM Jerman) in Indonesian and German, published to
 |---|---|---|
 | `src/template.html` | Page structure, styles, script and the Indonesian text | Yes |
 | `src/terjemahan.py` | German and English translations | Yes |
+| `galeri/` | Gallery photos, resized for the web | Add or replace images |
 | `src/lambang.png` | Emblem, embedded into the page by the build | Replace if needed |
 | `src/build.py` | Build script | Only to change the build |
 | `index.html` | The built page | **No**, the build overwrites it |
@@ -64,9 +65,12 @@ These are near the top of the `<script>` block in `src/template.html`:
 
 ### Photos
 
-The deployment publishes `index.html` only. An image file that you add to the
-repository will not be online. Use a full `https://` address or a `data:` URI in
-`<img src="...">`, or change `.github/workflows/pages.yml` to copy the image files too.
+The gallery images are in `galeri/`. The deployment publishes `index.html` and that folder.
+
+To change a photo, add a resized image (about 1600 px on the long side, WebP, without
+location data) to `galeri/`, then change its `<figure>` in `src/template.html`: the link
+`href`, the `src`, `width`, `height` and `alt` of the `<img>`, and the `<figcaption>`.
+Add a line for the new `alt` and caption texts to `src/terjemahan.py`.
 
 ## Publish
 
