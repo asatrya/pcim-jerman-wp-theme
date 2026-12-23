@@ -223,12 +223,11 @@ Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadi
 Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul. | Die Organisation wird kollektiv und kollegial geleitet und steht allen Mitgliedern offen, unabhängig von Ethnie oder Herkunft. | The organisation is led collectively and collegially, and is open to all members regardless of ethnicity or origin.
 Kepengurusan masa khidmat 2025–2027 | Vorstand für die Amtszeit 2025–2027 | Board for the 2025–2027 term
 Cabang istimewa adalah kesatuan anggota dan simpatisan Muhammadiyah di luar Indonesia. | Ein Auslandszweig vereint Mitglieder und Interessierte der Muhammadiyah außerhalb Indonesiens. | An overseas branch unites members and sympathisers of Muhammadiyah outside Indonesia.
-Induknya, Muhammadiyah, adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912. | Die Mutterorganisation Muhammadiyah ist eine moderne islamische Bewegung, die K.H. Ahmad Dahlan 1912 in Yogyakarta gründete. | The parent organisation, Muhammadiyah, is a modern Islamic movement founded by K.H. Ahmad Dahlan in Yogyakarta in 1912.
+Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912. | Die Muhammadiyah in Indonesien ist eine moderne islamische Bewegung, die K.H. Ahmad Dahlan 1912 in Yogyakarta gründete. | Muhammadiyah in Indonesia is a modern Islamic movement founded by K.H. Ahmad Dahlan in Yogyakarta in 1912.
 Baca makna lambang | Bedeutung des Emblems lesen | Read the meaning of the emblem
-Induk organisasi | Mutterorganisation | Parent organisation
-Landasan, ciri gerakan, dan sifat Muhammadiyah sebagai induk organisasi. | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah als Mutterorganisation. | Foundations, characteristics and traits of Muhammadiyah as the parent organisation.
+Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia. | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah in Indonesien. | Foundations, characteristics and traits of Muhammadiyah in Indonesia.
 Baca landasan Muhammadiyah | Grundlagen der Muhammadiyah lesen | Read the foundations of Muhammadiyah
-Baca sejarah induk organisasi | Geschichte der Mutterorganisation lesen | Read the history of the parent organisation
+Baca sejarah Muhammadiyah di Indonesia | Geschichte der Muhammadiyah in Indonesien lesen | Read the history of Muhammadiyah in Indonesia
 Kantor Pimpinan Pusat di Indonesia | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia
 Situs web | Website | Website
 '''
