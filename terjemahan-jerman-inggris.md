@@ -216,7 +216,6 @@
 | Vorträge und Studienkreise | Lectures and study circles | Kajian dan pengajian |
 | Fest nach dem Ramadan und Gebet für Buya Syafii | Post-Ramadan gathering and prayers for Buya Syafii | Halal bihalal dan doa untuk Buya Syafii |
 | Fotogalerie | Photo gallery | Galeri foto |
-| Büros der Zentralleitung | Central Board offices | Kantor Pimpinan Pusat |
 | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number | Belum diisi: pengadilan register dan nomor VR |
 | Unsere Vorträge ansehen | Watch our lectures | Tonton kajian kami |
 | Instagram, YouTube und Newsletter | Instagram, YouTube and newsletter | Instagram, YouTube, dan newsletter |
@@ -229,5 +228,3 @@
 | Bedeutung des Emblems lesen | Read the meaning of the emblem | Baca makna lambang |
 | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah in Indonesien. | Foundations, characteristics and traits of Muhammadiyah in Indonesia. | Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia. |
 | Grundlagen der Muhammadiyah lesen | Read the foundations of Muhammadiyah | Baca landasan Muhammadiyah |
-| Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia | Kantor Pimpinan Pusat di Indonesia |
-| Website | Website | Situs web |

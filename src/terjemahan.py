@@ -214,7 +214,6 @@ Pengumpulan zakat fitrah dan kurban Iduladha. | Sammlung der Zakat al-Fitr und d
 Kajian dan pengajian | Vorträge und Studienkreise | Lectures and study circles
 Halal bihalal dan doa untuk Buya Syafii | Fest nach dem Ramadan und Gebet für Buya Syafii | Post-Ramadan gathering and prayers for Buya Syafii
 Galeri foto | Fotogalerie | Photo gallery
-Kantor Pimpinan Pusat | Büros der Zentralleitung | Central Board offices
 Belum diisi: pengadilan register dan nomor VR | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number
 Tonton kajian kami | Unsere Vorträge ansehen | Watch our lectures
 Instagram, YouTube, dan newsletter | Instagram, YouTube und Newsletter | Instagram, YouTube and newsletter
@@ -227,8 +226,6 @@ Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad 
 Baca makna lambang | Bedeutung des Emblems lesen | Read the meaning of the emblem
 Landasan, ciri gerakan, dan sifat Muhammadiyah di Indonesia. | Grundlagen, Merkmale und Wesenszüge der Muhammadiyah in Indonesien. | Foundations, characteristics and traits of Muhammadiyah in Indonesia.
 Baca landasan Muhammadiyah | Grundlagen der Muhammadiyah lesen | Read the foundations of Muhammadiyah
-Kantor Pimpinan Pusat di Indonesia | Büros der Zentralleitung in Indonesien | Central Board offices in Indonesia
-Situs web | Website | Website
 '''
 ROWS=[tuple(c.strip() for c in l.split(' | ')) for l in T.strip().splitlines()]
 assert all(len(r)==3 for r in ROWS),[r for r in ROWS if len(r)!=3]
