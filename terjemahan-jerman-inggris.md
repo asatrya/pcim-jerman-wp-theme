@@ -57,13 +57,6 @@
 | Jeder Bereich hat eine koordinierende Person und weitere Mitglieder. | Each department has a coordinator and further members. | Setiap majelis dipimpin seorang koordinator bersama para anggotanya. |
 | Koordination | Coordinator | Koordinator |
 | Mitglieder | Members | Anggota |
-| Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya vor dem Heidelberger Schloss | Group photo with the Muhammadiyah Jerman Raya flag in front of Heidelberg Castle | Foto bersama dengan bendera Muhammadiyah Jerman Raya di depan Istana Heidelberg |
-| Ramadan-Studienkreis auf dem Boden eines Wohnzimmers | Ramadan study circle seated on the floor of a living room | Kajian Ramadan sambil duduk lesehan di ruang keluarga |
-| Zwei Redner bei der Amtseinführung der PRIM Österreich | Two speakers at the inauguration of PRIM Austria | Dua pembicara pada acara pengukuhan PRIM Austria |
-| Gemeinsames Essen mit der Fahne der Muhammadiyah Jerman Raya | Shared meal with the Muhammadiyah Jerman Raya flag | Makan bersama dengan bendera Muhammadiyah Jerman Raya |
-| Geselliges Beisammensein bei Tee im Wohnzimmer | Social gathering over tea in a living room | Silaturahmi sambil minum teh di ruang tamu |
-| Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya in einem Garten am Haus | Group photo with the Muhammadiyah Jerman Raya flag in a back garden | Foto bersama dengan bendera Muhammadiyah Jerman Raya di halaman rumah |
-| Gemeinde auf Gebetsteppichen in einem schattigen Garten | Congregation seated on mats in a shady garden | Jamaah duduk di atas tikar di taman yang rindang |
 | Daʿwa und Islamstudien | Da'wa and Islamic studies | Dakwah dan kajian Islam |
 | Bildung und Wissenschaft | Education and knowledge | Pendidikan dan pengembangan ilmu |
 | Nachwuchsförderung | Developing future members | Kaderisasi |
@@ -182,13 +175,7 @@
 | Zakat al-Fitr und Opferfest | Zakat al-fitr and Eid offering | Zakat fitrah dan kurban |
 | Sammlung der Zakat al-Fitr und der Opfergaben zum Opferfest. | Collection of zakat al-fitr and Eid al-Adha offerings. | Pengumpulan zakat fitrah dan kurban Iduladha. |
 | Vorträge und Studienkreise | Lectures and study circles | Kajian dan pengajian |
-| Gemeinsamer Ausflug nach Heidelberg | Outing together in Heidelberg | Jalan-jalan bersama di Heidelberg |
-| Ramadan-Studienkreis | Ramadan study circle | Kajian Ramadan |
-| Amtseinführung der PRIM Österreich | Inauguration of PRIM Austria | Pengukuhan PRIM Austria |
-| Gemeinsames Essen | Shared meal | Makan bersama |
-| Begegnung und geselliges Beisammensein | Gathering and fellowship | Silaturahmi dan ramah tamah |
-| Zusammenkunft im Garten | Gathering in the garden | Berkumpul bersama di taman |
-| Fest nach dem Ramadan | Post-Ramadan gathering | Halal bihalal |
+| Mehr laden | Load more | Muat lebih banyak |
 | Fotogalerie | Photo gallery | Galeri foto |
 | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number | Belum diisi: pengadilan register dan nomor VR |
 | Unsere Vorträge ansehen | Watch our lectures | Tonton kajian kami |
@@ -221,3 +208,23 @@
 | Der Weg der Mitte: ein eigenes Profil, ohne andere islamische Bewegungen abzuwerten, und die Pflege von Geschwisterlichkeit, Toleranz und Zusammenwirken. | The middle way: a distinct character without dismissing other Islamic movements, while nurturing brotherhood, tolerance and cooperation. | Bersikap tengahan: memiliki ciri khas tanpa menafikan gerakan Islam lain, dengan merawat ukhuwah, toleransi, dan sinergi. |
 | Zusammengefasst nach | Summarised from | Diringkas dari |
 | „Sejarah Muhammadiyah“ auf muhammadiyah.or.id | "Sejarah Muhammadiyah" on muhammadiyah.or.id | Sejarah Muhammadiyah di muhammadiyah.or.id |
+| Amtseinführung der PRIM Österreich | Inauguration of PRIM Austria | Pengukuhan PRIM Austria |
+| Besuch bei der Zentralleitung der Muhammadiyah | Visit to the Muhammadiyah Central Board | Kunjungan ke Pimpinan Pusat Muhammadiyah |
+| Gruppenfoto | Group photo | Foto bersama |
+| Gemeinsames Essen | Shared meal | Makan bersama |
+| Gemeinsamer Ausflug nach Heidelberg | Outing together in Heidelberg | Jalan-jalan bersama di Heidelberg |
+| Picknick am Neckarufer | Picnic on the bank of the Neckar | Piknik di tepi sungai Neckar |
+| Gruppenfoto nach dem Studienkreis | Group photo after the study circle | Foto bersama setelah pengajian |
+| Gemeinsamer Studienkreis | Study circle | Kajian bersama |
+| Zusammenkunft im Garten | Gathering in the garden | Berkumpul bersama di taman |
+| Treffen in Berlin | Meeting in Berlin | Pertemuan di Berlin |
+| Gruppenfoto im Garten am Haus | Group photo in the back garden | Foto bersama di halaman rumah |
+| Begegnung und geselliges Beisammensein | Gathering and fellowship | Silaturahmi dan ramah tamah |
+| Fest nach dem Ramadan in Frankfurt | Post-Ramadan gathering in Frankfurt | Halal bihalal dan silaturahmi di Frankfurt |
+| Gemeinsames Picknick im Park | Picnic in the park | Piknik bersama di taman |
+| Fest nach dem Ramadan | Post-Ramadan gathering | Halal bihalal |
+| Besuch im DITIB Center | Visit to the DITIB Center | Kunjungan ke DITIB Center |
+| Begegnung in Gemeinschaft | Getting together | Silaturahmi bersama |
+| Mit Imam Shamsi Ali auf Friedensmission in Europa | With Imam Shamsi Ali on a peace mission to Europe | Bersama Imam Shamsi Ali dalam misi perdamaian di Eropa |
+| Gruppenfoto vor dem Gebäude | Group photo outside the building | Foto bersama di luar gedung |
+| Gruppenfoto der PCIM Jerman Raya | PCIM Jerman Raya group photo | Foto bersama PCIM Jerman Raya |

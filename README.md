@@ -10,6 +10,7 @@ A single-page website (PCIM Jerman) in Indonesian and German, published to
 | `src/template.html` | Page structure, styles, script and the Indonesian text | Yes |
 | `src/terjemahan.py` | German and English translations | Yes |
 | `galeri/` | Gallery photos, resized for the web | Add or replace images |
+| `src/galeri.py` | Gallery photo list and captions | Yes |
 | `src/lambang.png` | Emblem, embedded into the page by the build | Replace if needed |
 | `src/build.py` | Build script | Only to change the build |
 | `index.html` | The built page | **No**, the build overwrites it |
@@ -65,12 +66,15 @@ These are near the top of the `<script>` block in `src/template.html`:
 
 ### Photos
 
-The gallery images are in `galeri/`. The deployment publishes `index.html` and that folder.
+The gallery images are in `galeri/`, and `src/galeri.py` lists them with their captions.
+The page shows the newest first, 14 at a time; the "Muat lebih banyak" button adds 14 more.
 
-To change a photo, add a resized image (about 1600 px on the long side, WebP, without
-location data) to `galeri/`, then change its `<figure>` in `src/template.html`: the link
-`href`, the `src`, `width`, `height` and `alt` of the `<img>`, and the `<figcaption>`.
-Add a line for the new `alt` and caption texts to `src/terjemahan.py`.
+To add a photo:
+
+1. Put a resized image (about 1400 px on the long side, WebP, without location data) in
+   `galeri/`. Start its name with the date: `YYYY-MM-DD-NN-name.webp`.
+2. Add one line to `src/galeri.py`: file name, then the caption in Indonesian, German and English.
+3. Run the build.
 
 ## Publish
 

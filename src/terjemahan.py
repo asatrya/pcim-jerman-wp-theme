@@ -55,13 +55,6 @@ Majelis | Bereiche | Departments
 Setiap majelis dipimpin seorang koordinator bersama para anggotanya. | Jeder Bereich hat eine koordinierende Person und weitere Mitglieder. | Each department has a coordinator and further members.
 Koordinator | Koordination | Coordinator
 Anggota | Mitglieder | Members
-Foto bersama dengan bendera Muhammadiyah Jerman Raya di depan Istana Heidelberg | Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya vor dem Heidelberger Schloss | Group photo with the Muhammadiyah Jerman Raya flag in front of Heidelberg Castle
-Kajian Ramadan sambil duduk lesehan di ruang keluarga | Ramadan-Studienkreis auf dem Boden eines Wohnzimmers | Ramadan study circle seated on the floor of a living room
-Dua pembicara pada acara pengukuhan PRIM Austria | Zwei Redner bei der Amtseinführung der PRIM Österreich | Two speakers at the inauguration of PRIM Austria
-Makan bersama dengan bendera Muhammadiyah Jerman Raya | Gemeinsames Essen mit der Fahne der Muhammadiyah Jerman Raya | Shared meal with the Muhammadiyah Jerman Raya flag
-Silaturahmi sambil minum teh di ruang tamu | Geselliges Beisammensein bei Tee im Wohnzimmer | Social gathering over tea in a living room
-Foto bersama dengan bendera Muhammadiyah Jerman Raya di halaman rumah | Gruppenfoto mit der Fahne der Muhammadiyah Jerman Raya in einem Garten am Haus | Group photo with the Muhammadiyah Jerman Raya flag in a back garden
-Jamaah duduk di atas tikar di taman yang rindang | Gemeinde auf Gebetsteppichen in einem schattigen Garten | Congregation seated on mats in a shady garden
 Dakwah dan kajian Islam | Daʿwa und Islamstudien | Da'wa and Islamic studies
 Pendidikan dan pengembangan ilmu | Bildung und Wissenschaft | Education and knowledge
 Kaderisasi | Nachwuchsförderung | Developing future members
@@ -180,13 +173,7 @@ Di Jerman | In Deutschland | In Germany
 Zakat fitrah dan kurban | Zakat al-Fitr und Opferfest | Zakat al-fitr and Eid offering
 Pengumpulan zakat fitrah dan kurban Iduladha. | Sammlung der Zakat al-Fitr und der Opfergaben zum Opferfest. | Collection of zakat al-fitr and Eid al-Adha offerings.
 Kajian dan pengajian | Vorträge und Studienkreise | Lectures and study circles
-Jalan-jalan bersama di Heidelberg | Gemeinsamer Ausflug nach Heidelberg | Outing together in Heidelberg
-Kajian Ramadan | Ramadan-Studienkreis | Ramadan study circle
-Pengukuhan PRIM Austria | Amtseinführung der PRIM Österreich | Inauguration of PRIM Austria
-Makan bersama | Gemeinsames Essen | Shared meal
-Silaturahmi dan ramah tamah | Begegnung und geselliges Beisammensein | Gathering and fellowship
-Berkumpul bersama di taman | Zusammenkunft im Garten | Gathering in the garden
-Halal bihalal | Fest nach dem Ramadan | Post-Ramadan gathering
+Muat lebih banyak | Mehr laden | Load more
 Galeri foto | Fotogalerie | Photo gallery
 Belum diisi: pengadilan register dan nomor VR | Noch offen: Registergericht und VR-Nummer | Not yet filled in: register court and VR number
 Tonton kajian kami | Unsere Vorträge ansehen | Watch our lectures
