@@ -1,0 +1,84 @@
+# Muhammadiyah Deutschland e.V. website
+
+A single-page website (PCIM Jerman) in Indonesian and German, published to
+<https://asatrya.github.io/pcim-jerman-wp-theme/>.
+
+## Files
+
+| File | What it is | Edit by hand? |
+|---|---|---|
+| `src/template.html` | Page structure, styles, script and the Indonesian text | Yes |
+| `src/terjemahan.py` | German and English translations | Yes |
+| `src/lambang.png` | Emblem, embedded into the page by the build | Replace if needed |
+| `src/build.py` | Build script | Only to change the build |
+| `index.html` | The built page | **No**, the build overwrites it |
+| `terjemahan-jerman-inggris.md` | Translation table for review | **No**, the build overwrites it |
+
+## Build
+
+You need Python 3. There are no packages to install.
+
+```bash
+python3 src/build.py
+```
+
+Open the result in a browser (macOS):
+
+```bash
+open index.html
+```
+
+Add `?lang=de` to the address, or use the language buttons, to check the German version.
+
+## Edit
+
+### Text
+
+The Indonesian text is in `src/template.html`. Each line of `src/terjemahan.py`
+holds one text in three languages:
+
+```text
+Indonesia | Deutsch | English
+```
+
+The page finds the German text by matching the Indonesian text exactly. So:
+
+- When you change Indonesian text in the template, change the first column of its line too.
+- When you add text, add a line for it. Without one, it stays Indonesian in the German version.
+- A tag inside a sentence (`<b>`, `<a>`, ...) splits it into pieces. Each piece needs its own line.
+- Do not use ` | ` inside a text, because it separates the columns. The build stops if a line does not have three columns.
+
+The page itself uses Indonesian and German only. The English column appears in
+`terjemahan-jerman-inggris.md`.
+
+### Leadership, departments and newsletter
+
+These are near the top of the `<script>` block in `src/template.html`:
+
+| Name | Content |
+|---|---|
+| `ketuaVorstand` | Name of the Ketua Vorstand |
+| `harian` | Other board members, as `["Name","Role"]` |
+| `majelis` | Departments, with `koordinator` and `anggota` (members). Empty values show as "Belum diisi" |
+| `SUBSTACK` | Newsletter address. While empty, the page shows "Segera hadir" |
+
+### Photos
+
+The deployment publishes `index.html` only. An image file that you add to the
+repository will not be online. Use a full `https://` address or a `data:` URI in
+`<img src="...">`, or change `.github/workflows/pages.yml` to copy the image files too.
+
+## Publish
+
+1. Edit the files in `src/`.
+2. Run the build and check the page.
+3. Commit the sources together with the rebuilt files.
+4. Push to `main`.
+
+```bash
+git push origin main
+```
+
+GitHub Actions then builds the page again and deploys it
+(see `.github/workflows/pages.yml`). You can also start the workflow by hand from
+the repository's **Actions** tab.
