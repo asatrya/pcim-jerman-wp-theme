@@ -58,21 +58,22 @@ a{color:var(--blue);text-underline-offset:.2em}
 .hero .star{width:min(100%,430px);justify-self:center}
 .sky{display:block;width:100%;height:clamp(120px,17vw,250px);margin-top:14px}
 .hero .sign{--strip:var(--teal)}
-.cta{display:grid;grid-template-columns:1fr 1fr;width:max-content;max-width:100%;gap:12px;margin-top:30px}.cta .btn{justify-content:center}@media(max-width:480px){.cta{grid-template-columns:1fr}}
+.hero .txt{container-type:inline-size}.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;gap:12px;margin-top:30px}.cta .btn{justify-content:center;text-align:center;min-height:60px;padding:6px 10px}.cta small{display:block;font-weight:400;font-size:15px;line-height:1.1}
+@container (max-width:470px){.cta{gap:8px}.cta .btn{flex-direction:column;justify-content:flex-start;padding:10px 2px;font-size:16px}.cta .btn svg{margin:0 0 6px}.cta small{font-size:13px}}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--blue)}
-.btn:hover{background:var(--yellow)}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.alt:hover{background:#fff;color:var(--blue)}
+.btn:hover{background:var(--yellow)}.btn.sec2{background:#fff}.btn.sec2:hover{background:var(--yellow)}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.alt[href]:hover{background:#fff;color:var(--blue)}.btn.alt:not([href]){color:#fff}
 
-.btn svg{width:24px;margin-right:10px;flex:none}.btn small{display:block;font-weight:400;font-size:15px;line-height:1.1}.btn span{line-height:1.15}
-.btn.alt:not([href]){color:#fff;background:none}
+.btn svg{width:24px;margin-right:10px;flex:none}.btn span{line-height:1.15}
 .hero .more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:700}
 .kanal{padding-top:clamp(48px,5vw,76px)}.kanal .two{align-items:end}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
-.duo a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:center;padding:clamp(24px,3vw,40px);border-radius:20px;text-decoration:none}
-.duo svg{width:clamp(56px,6vw,84px);grid-row:1/3}.duo h3{font-size:clamp(28px,3vw,38px);color:inherit;align-self:end}.duo p{align-self:start;color:inherit;font-size:19px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}@media(max-width:1080px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;padding:clamp(22px,2.2vw,32px);border-radius:20px;text-decoration:none}
+.duo svg{width:clamp(52px,4.5vw,64px);grid-row:1/3}.duo h3{font-size:clamp(26px,2.4vw,32px);color:inherit;align-self:end}.duo p{align-self:start;color:inherit;font-size:19px}
 .duo .act{grid-column:1/-1;margin-top:22px;justify-self:start;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;font-weight:700}
+.duo .yt{background:var(--teal);color:#fff}.yt h3{color:#fff}.yt .act{background:#fff;color:var(--teal)}
 .ig{background:var(--gold);color:var(--blue)}.ig .act{background:var(--blue);color:#fff}
-.duo .nl{background:var(--blue);color:#fff}.nl svg,.nl h3{color:var(--gold)}.nl .act{background:var(--gold);color:var(--blue)}
-.duo .nl:not([href]) .act{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.5)}
+.duo .nl{box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}.nl .act{background:var(--blue);color:#fff}
+.duo .nl:not([href]) .act{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--line)}
 .duo a[href]:hover .act{text-decoration:underline;text-underline-offset:.2em}
 .nav .ic svg{width:26px}.nav .ic span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .ic{position:relative;min-width:30px;justify-content:center}.nav .ic:not([href]){display:none}
 
@@ -93,10 +94,10 @@ a{color:var(--blue);text-underline-offset:.2em}
 /* lambang */
 .navy{background:var(--blue);color:#fff}.navy h2,.navy h3{color:var(--gold)}
 .emb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.emb .star{color:var(--gold);width:min(100%,480px);justify-self:center}
+.emb .star{color:var(--gold);width:min(100%,300px);justify-self:center}
 .emb li{padding-block:18px;border-top:1px solid rgb(255 255 255/.28)}.emb ul{margin-top:26px}
 /* halaman Tentang: hijau dan putih seperti lambang resmi. Teks putih berada di hijau tua agar terbaca */
-.hijau{background:linear-gradient(90deg,var(--green) 12%,var(--teal) 52%);color:#fff}.hijau :is(h2,h3,a,.star){color:#fff}.hijau .emb li{border-color:rgb(255 255 255/.4)}
+.hijau{background:linear-gradient(90deg,var(--green) 12%,var(--teal) 52%);color:#fff}.hijau :is(h2,h3,a,.star){color:#fff}.hijau .emb li{border-color:rgb(255 255 255/.4)}.hijau .buka summary{color:#fff}
 [data-page=tentang] .rows{--line:rgb(16 129 111/.35)}[data-page=tentang] .rows h3{color:var(--teal)}
 body:has([data-page=tentang]:not([hidden])) .join{background:linear-gradient(90deg,var(--blue),var(--steel))}
 
@@ -127,7 +128,6 @@ th,td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-alig
 .kon dt{font:600 23px var(--head);color:var(--blue)}.kon dd{margin-top:6px;overflow-wrap:anywhere}.kon dd a{display:inline-flex;min-height:44px;align-items:center}
 .sifat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,90px);margin-top:32px;counter-reset:s}.sifat li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding-block:18px;border-top:1px solid rgb(255 255 255/.28);font-size:20px;line-height:1.4}.sifat li::before{content:counter(s);font:600 30px/1 var(--head);color:var(--gold)}
 .buka{margin-top:22px}.buka summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:44px;display:list-item;align-content:center}.buka>div,.buka>ul{margin-top:18px}
-.buka .legal p{margin-top:1em}.legal .arab{font:400 27px/2.1 "Amiri","Scheherazade New","Geeza Pro",serif;text-align:right;max-width:none;color:var(--blue)}
 .butir{counter-reset:b}.butir li{counter-increment:b;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding-block:16px;border-top:1px solid var(--line)}.butir li::before{content:counter(b);font:600 26px/1 var(--head);color:var(--blue)}
 .nama>li{grid-template-columns:minmax(0,1fr)}.rows p span{display:block}.bab{margin-bottom:40px}.time h3{font-size:clamp(24px,2.4vw,30px)}
 .galeri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,16vw,230px);grid-auto-flow:dense;gap:16px;margin-top:32px}
@@ -144,10 +144,10 @@ th,td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-alig
 .legal{max-width:820px}.legal h2{font-size:26px;margin:40px 0 10px}.legal h2:first-child{margin-top:0}
 
 .join{background:linear-gradient(90deg,var(--teal),var(--steel));color:#fff}.join h2{color:#fff}.join p{margin-top:14px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center}
-.links a{display:flex;align-items:center;gap:16px;min-height:96px;padding:18px 22px;border-radius:14px;background:#fff;color:var(--blue);text-decoration:none;font-weight:700;font-size:20px;line-height:1.25}
-.links a[href]:hover{background:var(--gold)}.links svg{width:38px;flex:none}.links small{display:block;font-weight:400;font-size:16px;overflow-wrap:anywhere}
-a:not([href]){color:inherit;text-decoration:none;cursor:default}.links a:not([href]){color:var(--blue)}
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:center}
+.links a{display:flex;align-items:center;gap:16px;min-height:80px;padding:14px 22px;border-radius:14px;background:#fff;color:var(--blue);text-decoration:none;font-weight:700;font-size:20px;line-height:1.25}
+.links a[href]:hover{background:var(--gold)}.links a:first-child{background:var(--gold)}.links a:first-child:hover{background:var(--yellow)}.links a:last-child{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.links a[href]:last-child:hover{background:#fff;color:var(--blue)}.links svg{width:38px;flex:none}.links small{display:block;font-weight:400;font-size:16px;overflow-wrap:anywhere}
+a:not([href]){color:inherit;text-decoration:none;cursor:default}
 footer{background:var(--blue);color:#fff}
 footer .rib{height:8px;background:var(--warm)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.4fr));gap:36px;padding-block:52px 28px}
@@ -163,7 +163,7 @@ footer .end{grid-column:1/-1;font-size:16px;border-top:1px solid rgb(255 255 255
 .nav.open{display:flex}.nav a{min-height:50px;font-size:20px}.nav .ic{justify-content:flex-start;gap:12px}.nav .ic span{position:static;width:auto;height:auto;clip-path:none}}
 @media(max-width:760px){
 .two,.hero .in,.emb,.rows>li,.kon,.sifat{grid-template-columns:minmax(0,1fr)}
-.hijau{background:linear-gradient(var(--green) 120px,var(--teal) 400px)}.hero .star{width:min(74%,300px)}.hero .txt{padding-bottom:0}.sky{height:130px;margin-top:4px}
+.hijau{background:linear-gradient(var(--green) 120px,var(--teal) 400px)}.hero .star{width:min(74%,300px)}.emb .star{width:min(60%,220px)}.hero .txt{padding-bottom:0}.sky{height:130px;margin-top:4px}
 .road{grid-template-columns:minmax(0,1fr);row-gap:28px}.galeri{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:38vw;gap:12px}
 .cards,#vorstand{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards .card h3{font-size:19px}.cards .card>div:last-child{padding:10px 14px 20px}.maj{grid-template-columns:minmax(0,1fr);gap:32px}
 .time>li{grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:44px}
@@ -185,7 +185,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <a class="brand" href="#beranda"><span class="star" role="img" aria-label="Lambang Muhammadiyah"></span><span>Muhammadiyah<br>Deutschland e.V</span></a>
 <div class="lang" role="group" aria-label="Pilih bahasa"><button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button></div>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Utama"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#landasan">Landasan</a><a href="#sejarah">Sejarah</a><a href="#pengurus">Pengurus</a><a href="#program">Majelis dan program</a><a href="#kontak">Kontak</a><a class="ic" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="ic" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter</span></a></nav>
+<nav class="nav" id="nav" aria-label="Utama"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#program">Majelis dan program</a><a href="#pengurus">Pengurus</a><a href="#sejarah">Sejarah</a><a href="#kontak">Kontak</a><a class="ic" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="ic" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube</span></a><a class="ic" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter</span></a></nav>
 </div></header>
 
 <main id="isi" tabindex="-1">
@@ -196,7 +196,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <div class="wrap in">
 <div class="txt"><h1>Muhammadiyah Deutschland e.V.</h1>
 <p class="lead">Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman, bagian dari Persyarikatan Muhammadiyah.</p>
-<div class="cta"><a class="btn" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Ikuti di Instagram</span></a><a class="btn alt" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote></small></span></a></div><a class="more" href="#tentang">Kenali organisasi</a></div>
+<div class="cta"><a class="btn" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="btn sec2" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube</span></a><a class="btn alt" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote></small></span></a></div><a class="more" href="#tentang">Kenali organisasi</a></div>
 <span class="star" aria-hidden="true"></span>
 </div>
 <svg class="sky" viewBox="0 0 1400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Siluet bangunan kota-kota Jerman: Köln, Frankfurt, Berlin, München, dan Hamburg">
@@ -218,19 +218,22 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <div class="sign"><div class="bar">Frankfurt am Main</div><div class="tab"><svg viewBox="0 0 130 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C62 60 58 0 130 0V60Z" fill="#fff"/></svg><span>muhammadiyah.de</span></div></div>
 </section>
 
-<section class="kanal wrap"><div class="two"><h2>Instagram dan newsletter</h2></div>
+<section class="sec wrap"><div class="two"><h2>Kegiatan di Jerman</h2><div><p class="lead">Pembinaan keislaman dan pelayanan sosial untuk warga di Jerman dan Eropa.</p><a class="go" href="#program">Lihat majelis dan program</a></div></div>
+<div class="maj"><article><h3>Kajian dan pengajian</h3><p style="margin-top:10px">Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah.</p></article><article><h3>PENNA</h3><p style="margin-top:10px">Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa.</p></article><article><h3>Zakat fitrah dan kurban</h3><p style="margin-top:10px">Pengumpulan zakat fitrah dan kurban Iduladha.</p></article><article><h3>GIRO</h3><p style="margin-top:10px">Gerakan Infaq Satu Euro.</p></article><article><h3>Tapak Suci Jerman</h3><p style="margin-top:10px">Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa.</p></article><article><h3>Dialog antaragama</h3><p style="margin-top:10px">Kerja sama dengan lembaga lokal dan akademik di Jerman.</p></article></div></section>
+<section class="kanal wrap"><div class="two"><h2>Instagram, YouTube, dan newsletter</h2></div>
 <div class="duo">
 <a class="ig" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><h3>Instagram</h3><span class="act">Ikuti @pcim_jermanraya</span></a>
+<a class="yt" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><h3>YouTube</h3><span class="act">Tonton kajian kami</span></a>
 <a class="nl" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><h3>Newsletter</h3><span class="act" data-subnote>Berlangganan di Substack</span></a>
 </div></section>
 <section class="sec wrap">
 <div class="two"><h2>Cabang istimewa Muhammadiyah di Jerman</h2>
 <div><p class="lead">Kami bergerak dalam pembinaan keislaman dan pelayanan sosial, dengan perhatian khusus pada kehidupan masyarakat Jerman yang majemuk.</p>
-<p>Seperti Muhammadiyah di Indonesia, organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul.</p><a class="go" href="#tentang">Baca profil lengkap</a></div></div>
+<p>Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul.</p><a class="go" href="#tentang">Baca profil lengkap</a></div></div>
 <ol class="road">
-<li style="--c:var(--blue)"><b>1912</b>Muhammadiyah didirikan K.H. Ahmad Dahlan di Yogyakarta</li>
-<li style="--c:var(--teal)"><b>2007</b>PCIM Jerman berdiri pada 22 Januari</li>
-<li style="--c:var(--green)"><b>2021</b>Berbadan hukum sebagai Muhammadiyah Deutschland e.V.</li></ol>
+<li style="--c:var(--blue)"><b>2007</b>PCIM Jerman berdiri pada 22 Januari</li>
+<li style="--c:var(--teal)"><b>2021</b>Berbadan hukum sebagai Muhammadiyah Deutschland e.V.</li>
+<li style="--c:var(--green)"><b>2025</b>Kepengurusan masa khidmat 2025–2027</li></ol>
 </section>
 
 <section class="gold"><div class="sec wrap two"><h2>Visi</h2><blockquote>Mengamalkan nilai-nilai Islam untuk kebaikan (ma’ruf) dan menjauhi keburukan (munkar) di segala aspek kehidupan, sebagai rahmat bagi semesta alam.</blockquote></div></section>
@@ -244,9 +247,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <section class="ph" style="--bg:linear-gradient(90deg,var(--teal) 35%,var(--green))"><div class="wrap"><h1>Tentang Muhammadiyah Deutschland</h1></div>@@SIGN|--strip:var(--blue)|@@</section>
 <section class="sec wrap two"><h2>Siapa kami</h2><div>
 <p class="lead">Muhammadiyah Deutschland e.V. dikenal juga sebagai Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman.</p>
-<p>Induknya, Muhammadiyah, adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912. Watak modern itu tampak pada sistem pendidikan, layanan kesehatan, serta tata kelola dan kepemimpinannya.</p>
-<p>Di Jerman, kami menjalankan visi yang sama dengan penekanan pada konteks masyarakat yang majemuk. Kegiatan kami berpusat pada pembinaan keislaman dan pelayanan sosial, terutama pendidikan.</p><p>Muhammadiyah adalah gerakan pembaruan Islam terbesar di Indonesia, dengan lebih dari dua puluh juta anggota dan simpatisan (data 2017).</p></div></section>
-<section class="sec wrap two"><div><h2>Peran cabang istimewa</h2><p style="margin-top:16px">Cabang istimewa adalah kesatuan anggota dan simpatisan Muhammadiyah di luar Indonesia. Perannya diatur dalam Anggaran Rumah Tangga Muhammadiyah.</p></div>
+<p>Di Jerman, kami menjalankan visi yang sama dengan penekanan pada konteks masyarakat yang majemuk. Kegiatan kami berpusat pada pembinaan keislaman dan pelayanan sosial, terutama pendidikan.</p><p>Induknya, Muhammadiyah, adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912.</p></div></section>
+<section class="sec wrap two"><div><h2>Peran cabang istimewa</h2><p style="margin-top:16px">Cabang istimewa adalah kesatuan anggota dan simpatisan Muhammadiyah di luar Indonesia.</p></div>
 <ul class="rows">
 <li><h3>Silaturahmi</h3><p>Mempertemukan anggota, warga, dan simpatisan Muhammadiyah.</p></li>
 <li><h3>Penghubung</h3><p>Menjadi perantara antara Muhammadiyah dengan pemerintah dan lembaga setempat.</p></li>
@@ -259,48 +261,20 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <li><h3>Pelibatan mukimin</h3><p>Melibatkan warga yang menetap dalam berbagai kegiatan.</p></li>
 <li><h3>Status badan hukum</h3><p>Memanfaatkan status Muhammadiyah Deutschland e.V. untuk memperluas dakwah.</p></li>
 <li><h3>Cabang istimewa baru</h3><p>Menginisiasi cabang istimewa di negara-negara Eropa lain.</p></li></ul></section>
-<section class="wrap two" style="padding-bottom:clamp(56px,7vw,100px)"><div><h2>Keanggotaan</h2><p style="margin-top:16px">Menurut Anggaran Dasar Muhammadiyah, Pasal 8.</p></div>
-<ul class="rows">
-<li><h3>Anggota biasa</h3><p>Warga negara Indonesia yang beragama Islam.</p></li>
-<li><h3>Anggota luar biasa</h3><p>Orang Islam bukan warga negara Indonesia.</p></li>
-<li><h3>Anggota kehormatan</h3><p>Perorangan beragama Islam yang berjasa terhadap Muhammadiyah, atau yang karena kewibawaan dan keahliannya bersedia membantu.</p></li></ul></section>
-<section class="hijau"><div class="sec wrap emb"><span class="star" role="img" aria-label="Lambang Muhammadiyah: matahari bersinar dengan kaligrafi di tengahnya"></span><div><h2>Makna lambang</h2><ul>
+<section class="hijau"><div class="sec wrap emb"><span class="star" role="img" aria-label="Lambang Muhammadiyah: matahari bersinar dengan kaligrafi di tengahnya"></span><div><h2>Makna lambang</h2><details class="buka"><summary>Baca makna lambang</summary><ul>
 <li><h3>Pencipta</h3><p>Kiai Siraad Dahlan, putra K.H. Ahmad Dahlan, sekitar masa berdirinya Muhammadiyah.</p></li>
 <li><h3>Matahari</h3><p>K.H. Ahmad Dahlan ingin Muhammadiyah menyinari hati dan pikiran masyarakat di mana saja dengan ajaran Islam yang benar, berdasarkan Al-Qur’an dan Sunnah.</p></li>
 <li><h3>Kaligrafi di tengah</h3><p>Tulisan Arab “Muhammadiyah” di dalam lingkaran.</p></li>
 <li><h3>Kaligrafi yang melingkar</h3><p>Dua kalimat syahadat: tekad menegakkan kalimat tauhid di tengah masyarakat dan mengikuti Nabi Muhammad.</p></li>
 <li><h3>Dua belas sinar putih</h3><p>Berdakwah dengan niat yang bersih dan hati yang suci, tanpa pamrih, hanya mencari rida Allah.</p></li>
 <li><h3>Warna hijau</h3><p>Warna yang dijanjikan bagi orang beriman yang beramal saleh (QS Ar-Rahman 76, Al-Insan 21, Al-Kahfi 31). Kemudian dimaknai pula sebagai segar, sejuk, damai, teduh, dan menenteramkan hati.</p></li>
-<li><h3>Warna dan lagu organisasi</h3><p>Hijau daun. Lagunya Mars Sang Surya, ciptaan Djarnawi Hadikoesoemo. <a href="https://www.muhammadiyah.de/lagu-sang-surya/">Lirik lagu</a></p></li></ul><p style="margin-top:22px;font-size:16px">Sumber: <a href="https://muhammadiyah.or.id/2022/12/mengapa-logo-muhammadiyah-berlambang-matahari/">Mengapa Logo Muhammadiyah Berlambang Matahari?</a> (muhammadiyah.or.id). <span>Warna dan lagu organisasi:</span> <a href="https://www.muhammadiyah.de/ciri-khas/">Ciri Khas</a>.</p></div></div></section>
+<li><h3>Warna dan lagu organisasi</h3><p>Hijau daun. Lagunya Mars Sang Surya, ciptaan Djarnawi Hadikoesoemo. <a href="https://www.muhammadiyah.de/lagu-sang-surya/">Lirik lagu</a></p></li></ul><p style="margin-top:22px;font-size:16px">Sumber: <a href="https://muhammadiyah.or.id/2022/12/mengapa-logo-muhammadiyah-berlambang-matahari/">Mengapa Logo Muhammadiyah Berlambang Matahari?</a> (muhammadiyah.or.id). <span>Warna dan lagu organisasi:</span> <a href="https://www.muhammadiyah.de/ciri-khas/">Ciri Khas</a>.</p></details></div></div></section>
+<section class="sec wrap two"><h2>Induk organisasi</h2><div><p>Landasan, ciri gerakan, dan sifat Muhammadiyah sebagai induk organisasi.</p><a class="go" href="#landasan">Baca landasan Muhammadiyah</a></div></section>
 </div>
 
 <!-- LANDASAN -->
 <div data-page="landasan" data-title="Landasan">
 <section class="ph" style="--bg:linear-gradient(90deg,var(--blue),var(--steel) 55%,var(--teal))"><div class="wrap"><h1>Landasan</h1></div>@@SIGN|--strip:var(--teal)|@@</section>
-<section class="gold"><div class="sec wrap two"><h2>Maksud dan tujuan</h2><div><blockquote>Menegakkan dan menjunjung tinggi agama Islam sehingga terwujud masyarakat Islam yang sebenar-benarnya.</blockquote><p style="margin-top:22px">Anggaran Dasar Muhammadiyah, Pasal 6</p></div></div></section>
-<section class="sec wrap"><h2>Muqaddimah Anggaran Dasar</h2><details class="buka"><summary>Baca Muqaddimah lengkap</summary><div class="legal">
-<p class="arab" dir="rtl" lang="ar">بسم الله الرحمن الرحيم</p>
-<p class="arab" dir="rtl" lang="ar">الحمدلله ربّ العالمين (1) الرحمن الرحيم (2) ملك يوم الدين (3) إياك نعبد وإياك نستعين (4) اهدنا الصراط المستقيم (5)</p>
-<p class="arab" dir="rtl" lang="ar">صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضآلّين (6)</p>
-<p>“Dengan nama Allah Yang Maha Pemurah dan Penyayang. Segala puji bagi Allah yang mengasuh semua alam, yang Maha Pemurah dan Maha Penyayang, Yang memegang pengadilan pada hari kemudian. Hanya kepada Engkau hamba menyembah, dan hanya kepada Engkau, kami mohon pertolongan. Berilah petunjuk kepada hamba akan jalan yang lempang, jalan orang-orang yang telah Engkau beri kenikmatan, yang tidak dimurkai dan tidak tersesat.” (QS Al-Fatihah 1-6)</p>
-<p class="arab" dir="rtl" lang="ar">رضيت بالله ربّا وبالإسلام ديناً وبمحمد صلى الله عليه وسلّم نبيّا ورسولاً</p>
-<p>“Saya ridla: Ber-Tuhan kepada ALLAH, ber-Agama kepada ISLAM dan ber-Nabi kepada MUHAMMAD RASULULLAH Shalallahu ‘alaihi wassalam”.</p>
-<p>AMMA BAD’U, bahwa sesungguhnya ke-Tuhanan itu adalah hak Allah semata-mata. Ber-Tuhan dan ber’ibadah serta tunduk dan tha’at kepada Allah adalah satu-satunya ketentuan yang wajib atas tiap-tiap makhluk, terutama manusia.</p>
-<p>Hidup bermasyarakat itu adalah sunnah (hukum qudrat iradat) Allah atas kehidupan manusia di dunia ini.</p>
-<p>Masyarakat yang sejahtera, aman damai, makmur dan bahagia hanyalah dapat diwujudkan di atas keadilan, kejujuran, persaudaraan dan gotong-royong, bertolong-tolongan dengan bersendikan hukum Allah yang sebenar-benarnya, lepas dari pengaruh syaitan dan hawa nafsu.</p>
-<p>Agama Allah yang dibawa dan diajarkan oleh sekalian Nabi yang bijaksana dan berjiwa suci, adalah satu-satunya pokok hukum dalam masyarakat yang utama dan sebaik-baiknya.</p>
-<p>Menjunjung tinggi hukum Allah lebih daripada hukum yang manapun juga, adalah kewajiban mutlak bagi tiap-tiap orang yang mengaku ber-Tuhan kepada Allah.</p>
-<p>Agama Islam adalah Agama Allah yang dibawa oleh sekalian Nabi, sejak Nabi Adam sampai Nabi Muhammad saw, dan diajarkan kepada umatnya masing-masing untuk mendapatkan hidup bahagia Dunia dan Akhirat.</p>
-<p>Syahdan, untuk menciptakan masyarakat yang bahagia dan sentausa sebagai yang tersebut di atas itu, tiap-tiap orang, terutama umat Islam, umat yang percaya akan Allah dan Hari Kemudian, wajiblah mengikuti jejak sekalian Nabi yang suci: beribadah kepada Allah dan berusaha segiat-giatnya mengumpulkan segala kekuatan dan menggunakannya untuk menjelmakan masyarakat itu di Dunia ini, dengan niat yang murni-tulus dan ikhlas karena Allah semata-mata dan hanya mengharapkan karunia Allah dan ridha-Nya belaka, serta mempunyai rasa tanggung jawab di hadirat Allah atas segala perbuatannya, lagi pula harus sabar dan tawakal bertabah hati menghadapi segala kesukaran atau kesulitan yang menimpa dirinya, atau rintangan yang menghalangi pekerjaannya, dengan penuh pengharapan perlindungan dan pertolongan Allah Yang Maha Kuasa.</p>
-<p>Untuk melaksanakan terwujudnya masyarakat yang demikian itu, maka dengan berkat dan rahmat Allah didorong oleh firman Allah dalam Al-Qur’an:</p>
-<p class="arab" dir="rtl" lang="ar">وَلۡتَكُن مِّنكُمۡ أُمَّةٌ۬ يَدۡعُونَ إِلَى ٱلۡخَيۡرِ وَيَأۡمُرُونَ بِٱلۡمَعۡرُوفِ وَيَنۡهَوۡنَ عَنِ ٱلۡمُنكَرِ‌ۚ وَأُوْلَـٰٓٮِٕكَ هُمُ ٱلۡمُفۡلِحُونَ</p>
-<p>Adakanlah dari kamu sekalian, golongan yang mengajak kepada ke-Islaman, menyuruh kepada kebaikan dan mencegah daripada keburukan. Mereka itulah golongan yang beruntung berbahagia” (QS Ali-Imran:104)</p>
-<p>Pada tanggal 8 Dzulhijjah 1330 Hijriyah atau 18 Nopember 1912 Miladiyah, oleh almarhum KHA. Dahlan didirikan suatu persyarikatan sebagai ”gerakan Islam” dengan nama ”MUHAMMADIYAH” yang disusun dengan Majelis-Majelis (Bahagian-bahagian)-nya, mengikuti peredaran zaman serta berdasarkan ”syura” yang dipimpin oleh hikmah kebijaksanaan dalam permusyawaratan atau Muktamar.</p>
-<p>Kesemuanya itu perlu untuk menunaikan kewajiban mengamalkan perintah-perintah Allah dan mengikuti sunnah Rasul-Nya, Nabi Muhammad saw., guna mendapat karunia dan ridla-Nya di dunia dan akhirat, dan untuk mencapai masyarakat yang sentausa dan bahagia, disertai nikmat dan rahmat Allah yang melimpah-limpah, sehingga merupakan:</p>
-<p class="arab" dir="rtl" lang="ar">بَلۡدَةٌ۬ طَيِّبَةٌ۬ وَرَبٌّ غَفُورٌ۬</p>
-<p>“Suatu negara yang indah, bersih suci dan makmur di bawah perlindungan Tuhan Yang Maha Pengampun”.</p>
-<p>Maka dengan Muhammadiyah ini, mudah-mudahan ummat Islam dapatlah diantarkan ke pintu gerbang Syurga “Jannatun Na’im” dengan keridlaan Allah Yang Rahman dan Rahim.</p>
-</div></details></section>
 <section class="sec wrap"><h2>Ciri gerakan</h2><div class="maj"><article><h3>Gerakan Islam</h3><p style="margin-top:10px">Lahir dari pendalaman K.H. Ahmad Dahlan atas Al-Qur’an. Setiap geraknya bertujuan mewujudkan ajaran Islam yang dirasakan manfaatnya oleh semua.</p></article><article><h3>Gerakan dakwah</h3><p style="margin-top:10px">Mengajak kepada kebaikan dan mencegah kemungkaran, berpijak pada Surah Ali Imran ayat 104. Sekolah, universitas, dan panti asuhan adalah wujud nyatanya.</p></article><article><h3>Gerakan tajdid</h3><p style="margin-top:10px">Memurnikan ajaran sesuai Al-Qur’an dan Sunnah, sekaligus memperbarui cara menjalankannya dalam kehidupan bermasyarakat.</p></article></div></section>
 <section class="wrap two" style="padding-bottom:clamp(56px,7vw,100px)"><div><h2>Keyakinan dan cita-cita hidup</h2><p style="margin-top:16px">Rumusan Tanwir 1969 di Ponorogo, diubah atas kuasa Tanwir 1970 di Yogyakarta dan disesuaikan dengan Keputusan Muktamar ke-41 di Surakarta.</p></div>
 <div><ol class="butir"><li><span>Muhammadiyah adalah gerakan Islam dan dakwah amar ma’ruf nahi munkar, berakidah Islam dan bersumber pada Al-Qur’an dan Sunnah. Muhammadiyah bercita-cita dan bekerja untuk terwujudnya masyarakat utama, adil, dan makmur yang diridhai Allah, agar manusia menjalankan fungsinya sebagai hamba dan khalifah Allah di bumi.</span></li><li><span>Islam adalah agama Allah yang diwahyukan kepada para rasul sejak Nabi Adam hingga Nabi penutup Muhammad, sebagai hidayah dan rahmat sepanjang masa, dan menjamin kesejahteraan hidup lahir dan batin, dunia dan akhirat.</span></li><li><span>Muhammadiyah mengamalkan Islam berdasarkan Al-Qur’an, kitab Allah yang diwahyukan kepada Nabi Muhammad, dan Sunnah Rasul, penjelasan dan pelaksanaan ajaran Al-Qur’an, dengan menggunakan akal pikiran sesuai jiwa ajaran Islam.</span></li><li><span>Muhammadiyah bekerja untuk terlaksananya ajaran Islam di bidang akidah, akhlak, ibadah, dan muamalah duniawiyah.</span></li><li><span>Muhammadiyah mengajak segenap lapisan bangsa Indonesia untuk bersama-sama menjadikan negara yang berdasar Pancasila dan UUD 1945 sebagai negara yang adil, makmur, dan diridhai Allah: baldatun thayyibatun wa rabbun ghafur.</span></li></ol></div></section>
@@ -318,13 +292,17 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <section class="navy"><div class="sec wrap"><h2>Sepuluh sifat Muhammadiyah</h2><ol class="sifat"><li><span>Beramal dan berjuang untuk perdamaian dan kesejahteraan</span></li><li><span>Memperbanyak kawan dan mengamalkan ukhuwah Islamiyah</span></li><li><span>Lapang dada dan luas pandangan, dengan memegang teguh ajaran Islam</span></li><li><span>Bersifat keagamaan dan kemasyarakatan</span></li><li><span>Mengindahkan hukum, undang-undang, dan dasar negara yang sah</span></li><li><span>Mengajak kepada kebaikan, mencegah kemungkaran, dan menjadi teladan</span></li><li><span>Aktif dalam perkembangan masyarakat untuk perbaikan dan pembangunan</span></li><li><span>Bekerja sama dengan golongan Islam mana pun</span></li><li><span>Membantu pemerintah dan bekerja sama dengan golongan lain demi masyarakat yang adil dan makmur</span></li><li><span>Bersikap adil dan bijaksana, ke dalam maupun ke luar</span></li></ol></div></section>
 <section class="sec wrap two"><div><h2>Organisasi otonom</h2><p style="margin-top:16px">Dibentuk Muhammadiyah untuk membina kelompok dan bidang tertentu, dengan hak mengatur rumah tangganya sendiri.</p></div>
 <ul class="rows nama"><li><h3>Aisyiyah</h3></li><li><h3>Pemuda Muhammadiyah</h3></li><li><h3>Nasyiatul Aisyiyah</h3></li><li><h3>Ikatan Pelajar Muhammadiyah</h3></li><li><h3>Ikatan Mahasiswa Muhammadiyah</h3></li><li><h3>Tapak Suci Putera Muhammadiyah</h3></li><li><h3>Hizbul Wathan</h3></li></ul></section>
-<section class="wrap two" style="padding-bottom:clamp(56px,7vw,100px)"><h2>Dokumen lengkap</h2><div><p>Dokumen tersedia dalam bahasa Indonesia.</p><ul style="margin-top:8px"><li><a class="go" href="https://www.muhammadiyah.de/anggaran-dasar/">Anggaran Dasar Muhammadiyah</a></li><li><a class="go" href="https://www.muhammadiyah.de/anggaran-rumah-tangga/">Anggaran Rumah Tangga Muhammadiyah</a></li></ul></div></section>
 </div>
 
 <!-- SEJARAH -->
 <div data-page="sejarah" data-title="Sejarah">
 <section class="ph" style="--bg:linear-gradient(90deg,var(--red) 45%,var(--orange) 78%,var(--gold))"><div class="wrap"><h1>Sejarah</h1></div>@@SIGN||Sejak 22 Januari 2007@@</section>
-<section class="sec wrap"><h2 class="bab">Muhammadiyah di Indonesia</h2><ol class="time">
+<section class="sec wrap"><h2 class="bab">Di Jerman</h2><ol class="time">
+<li style="--c:var(--orange)"><time>2007</time><div class="b"><h3>PCIM Jerman berdiri</h3><p>Cabang istimewa di Jerman hadir sejak 22 Januari 2007, dan dikenal sebagai PCIM Jerman Raya.</p><p>Program unggulannya: kajian dan pengajian oleh tokoh-tokoh Muhammadiyah, PENNA, GIRO, serta pengumpulan zakat fitrah dan kurban. Tapak Suci Jerman turut mengembangkan dakwah di Eropa.</p></div></li>
+<li style="--c:var(--green)"><time>2021</time><div class="b"><h3>Resmi berbadan hukum</h3><p>PCIM Jerman Raya resmi menjadi organisasi berbadan hukum di Jerman dengan nama Muhammadiyah Deutschland e.V.</p></div></li>
+</ol></section>
+<section class="sec wrap" style="padding-top:0"><h2>Muhammadiyah di Indonesia</h2><details class="buka"><summary>Baca sejarah induk organisasi</summary><div>
+<ol class="time">
 <li style="--c:var(--red)"><time>1868</time><div class="b"><h3>Kelahiran K.H. Ahmad Dahlan</h3><p>Lahir di Kauman, Yogyakarta, dengan nama Muhammad Darwis. Ayahnya, K.H. Abu Bakar, adalah imam dan khatib Masjid Besar Kauman.</p></div></li>
 <li style="--c:var(--red)"><time>1890</time><div class="b"><h3>Berguru hingga Mekkah</h3><p>Ahmad Dahlan menunaikan haji pada 1890 dan 1903. Ia berguru antara lain kepada Syekh Ahmad Khatib dan Kyai Nawawi, serta membaca karya Ibnu Taimiyah, Muhammad Abduh, dan Rasyid Ridha.</p></div></li>
 <li style="--c:var(--orange)"><time>1898</time><div class="b"><h3>Persoalan arah kiblat</h3><p>Ia mengundang 17 ulama untuk memusyawarahkan arah kiblat yang benar. Gagasan pembaruannya sempat ditentang keras.</p></div></li>
@@ -336,18 +314,15 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <li style="--c:var(--blue)"><time>1922</time><div class="b"><h3>Pergantian kepemimpinan</h3><p>K.H. Ahmad Dahlan memimpin sejak 1912 hingga 1922. K.H. Ibrahim meneruskannya hingga 1934.</p></div></li>
 <li style="--c:var(--blue)"><time>1926</time><div class="b"><h3>Menuju Muktamar</h3><p>Rapat tahunan berubah menjadi kongres tahunan, lalu Muktamar tiga tahunan, dan kini lima tahunan.</p></div></li>
 <li style="--c:var(--blue)"><time>2000</time><div class="b"><h3>Asas Islam kembali</h3><p>Pada 1985 asas Islam diganti dengan Pancasila karena undang-undang keormasan Orde Baru. Muktamar ke-44 di Jakarta mengembalikannya.</p></div></li>
-</ol></section>
-<section class="wrap two" style="padding-bottom:clamp(56px,7vw,100px)"><div><h2>Mengapa Muhammadiyah lahir</h2></div>
+</ol>
+<h3 class="bab">Mengapa Muhammadiyah lahir</h3>
 <ul class="rows">
 <li><h3>Pemurnian ajaran</h3><p>Banyak praktik syirik, bid’ah, dan khurafat bercampur dengan ajaran Islam.</p></li>
 <li><h3>Persatuan</h3><p>Umat Islam belum bersatu dan belum memiliki organisasi yang kuat.</p></li>
 <li><h3>Pendidikan</h3><p>Sebagian lembaga pendidikan Islam tidak lagi memenuhi tuntutan zaman.</p></li>
 <li><h3>Keterbukaan berpikir</h3><p>Sikap taklid buta dan fanatisme sempit perlu ditinggalkan.</p></li>
-<li><h3>Amal sosial</h3><p>Pelajaran Surah Al-Ma’un melahirkan Penolong Kesengsaraan Oemoem (PKU).</p></li></ul></section>
-<section class="sec wrap" style="padding-top:0"><h2 class="bab">Di Jerman</h2><ol class="time">
-<li style="--c:var(--orange)"><time>2007</time><div class="b"><h3>PCIM Jerman berdiri</h3><p>Cabang istimewa di Jerman hadir sejak 22 Januari 2007, dan dikenal sebagai PCIM Jerman Raya.</p><p>Program unggulannya: kajian dan pengajian oleh tokoh-tokoh Muhammadiyah, PENNA, GIRO, serta pengumpulan zakat fitrah dan kurban. Tapak Suci Jerman turut mengembangkan dakwah di Eropa.</p></div></li>
-<li style="--c:var(--green)"><time>2021</time><div class="b"><h3>Resmi berbadan hukum</h3><p>PCIM Jerman Raya resmi menjadi organisasi berbadan hukum di Jerman dengan nama Muhammadiyah Deutschland e.V.</p></div></li>
-</ol></section>
+<li><h3>Amal sosial</h3><p>Pelajaran Surah Al-Ma’un melahirkan Penolong Kesengsaraan Oemoem (PKU).</p></li></ul>
+</div></details></section>
 </div>
 
 <!-- PENGURUS -->
@@ -364,7 +339,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <li><h3>PENNA</h3><p>Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa.</p></li>
 <li><h3>GIRO</h3><p>Gerakan Infaq Satu Euro.</p></li>
 <li><h3>Zakat fitrah dan kurban</h3><p>Pengumpulan zakat fitrah dan kurban Iduladha.</p></li>
-<li><h3>Kajian dan pengajian</h3><p>Kajian bersama tokoh-tokoh Muhammadiyah.</p></li>
+<li><h3>Kajian dan pengajian</h3><p>Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah.</p></li>
 <li><h3>Tapak Suci Jerman</h3><p>Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa.</p></li>
 <li><h3>Dialog antaragama</h3><p>Kerja sama dengan lembaga lokal dan akademik di Jerman.</p></li></ul></section>
 <section class="navy"><div class="sec wrap two"><div><h2>Enam majelis</h2><a class="go" href="#pengurus/majelis">Lihat koordinator dan anggota</a></div><ul id="maj"></ul></div></section>
@@ -386,9 +361,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <section class="sec wrap"><dl class="kon">
 <div><dt>Email</dt><dd><a href="mailto:pcim.jerman@gmail.com">pcim.jerman@gmail.com</a><br><a href="mailto:redaksi@muhammadiyah.de">redaksi@muhammadiyah.de</a></dd></div>
 <div><dt>Alamat</dt><dd>Muhammadiyah Deutschland e.V.<br>Eisenacher Weg 5a<br>65931 Frankfurt am Main</dd></div>
-<div><dt>Media sosial dan newsletter</dt><dd><a href="https://www.instagram.com/pcim_jermanraya/">Instagram @pcim_jermanraya</a><br><a data-substack>Newsletter di Substack</a><br><a href="https://facebook.com/PCIMuhammadiyahJermanRaya/">Facebook PCIMuhammadiyahJermanRaya</a></dd></div>
-<div><dt>Pimpinan Pusat</dt><dd><a href="https://muhammadiyah.or.id">muhammadiyah.or.id</a></dd></div></dl></section>
-<section class="sec wrap" style="padding-top:0"><h2>Kantor Pimpinan Pusat</h2><dl class="kon" style="margin-top:28px"><div><dt>Yogyakarta</dt><dd>Jalan Cik Ditiro 23, Yogyakarta 55262<br>Tel. 0274 553132 ext. 300<br>Fax 0274 553134</dd></div><div><dt>Jakarta</dt><dd>Jalan Menteng Raya No. 62, Jakarta 10340<br>Tel. +62 21 3903021<br>Fax +62 21 3903024</dd></div><div><dt>Email</dt><dd><a href="mailto:redaksi@muhammadiyah.id">redaksi@muhammadiyah.id</a></dd></div></dl></section>
+<div><dt>Media sosial dan newsletter</dt><dd><a href="https://www.instagram.com/pcim_jermanraya/">Instagram @pcim_jermanraya</a><br><a href="https://www.youtube.com/@PCIMJermanRaya">YouTube @PCIMJermanRaya</a><br><a data-substack>Newsletter di Substack</a><br><a href="https://facebook.com/PCIMuhammadiyahJermanRaya/">Facebook PCIMuhammadiyahJermanRaya</a></dd></div></dl></section>
+<section class="sec wrap" style="padding-top:0"><details class="buka"><summary>Kantor Pimpinan Pusat di Indonesia</summary><dl class="kon" style="margin-top:28px"><div><dt>Yogyakarta</dt><dd>Jalan Cik Ditiro 23, Yogyakarta 55262<br>Tel. 0274 553132 ext. 300<br>Fax 0274 553134</dd></div><div><dt>Jakarta</dt><dd>Jalan Menteng Raya No. 62, Jakarta 10340<br>Tel. +62 21 3903021<br>Fax +62 21 3903024</dd></div><div><dt>Email</dt><dd><a href="mailto:redaksi@muhammadiyah.id">redaksi@muhammadiyah.id</a></dd></div><div><dt>Situs web</dt><dd><a href="https://muhammadiyah.or.id">muhammadiyah.or.id</a></dd></div></dl></details></section>
 </div>
 
 <!-- IMPRESSUM -->
@@ -403,19 +377,20 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <!-- PRIVASI -->
 <div data-page="privasi" data-title="Privasi">
 <section class="ph" style="--bg:var(--blue)"><div class="wrap"><h1>Privasi</h1><p class="lead">Perlindungan data (Datenschutz) di situs ini.</p></div>@@SIGN|--strip:var(--teal)|Informasi hukum@@</section>
-<section class="sec wrap"><div class="legal"><h2>Rancangan isi</h2><p>Situs ini hanya menampilkan informasi. Tidak ada akun, komentar, maupun formulir. Pilihan bahasa disimpan di browser Anda.</p><p>Instagram dan Substack adalah layanan luar dengan aturan privasi masing-masing.</p><p class="blank">Belum diisi: penyedia hosting, catatan server, dan hak pengguna menurut DSGVO</p></div></section>
+<section class="sec wrap"><div class="legal"><h2>Rancangan isi</h2><p>Situs ini hanya menampilkan informasi. Tidak ada akun, komentar, maupun formulir. Pilihan bahasa disimpan di browser Anda.</p><p>Instagram, YouTube, dan Substack adalah layanan luar dengan aturan privasi masing-masing.</p><p class="blank">Belum diisi: penyedia hosting, catatan server, dan hak pengguna menurut DSGVO</p></div></section>
 </div>
 </main>
-<aside class="join" id="join"><div class="sec wrap two"><div><h2>Instagram dan newsletter</h2></div><div class="links">
+<aside class="join" id="join"><div class="sec wrap two"><div><h2>Instagram, YouTube, dan newsletter</h2></div><div class="links">
 <a href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram<small>@pcim_jermanraya</small></span></a>
+<a href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube<small>@PCIMJermanRaya</small></span></a>
 <a data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote>Substack</small></span></a></div></div></aside>
 
 
 <footer><div class="rib"></div><div class="wrap">
 <div><a class="brand" href="#beranda"><span class="star" aria-hidden="true"></span><span>Muhammadiyah<br>Deutschland e.V</span></a></div>
-<ul><li><a href="#tentang">Tentang</a></li><li><a href="#landasan">Landasan</a></li><li><a href="#sejarah">Sejarah</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#program">Majelis dan program</a></li></ul>
+<ul><li><a href="#tentang">Tentang</a></li><li><a href="#program">Majelis dan program</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#sejarah">Sejarah</a></li><li><a href="#landasan">Landasan</a></li></ul>
 <ul><li><a href="#kontak">Kontak</a></li><li><a href="#impressum">Impressum</a></li><li><a href="#privasi">Privasi</a></li></ul>
-<ul><li><a href="https://www.instagram.com/pcim_jermanraya/">Instagram</a></li><li><a data-substack>Newsletter<small data-subnote></small></a></li></ul>
+<ul><li><a href="https://www.instagram.com/pcim_jermanraya/">Instagram</a></li><li><a href="https://www.youtube.com/@PCIMJermanRaya">YouTube</a></li><li><a data-substack>Newsletter<small data-subnote></small></a></li></ul>
 <p class="end">Prototype desain. Data pengurus dan informasi hukum perlu diperiksa sebelum situs terbit.</p></div></footer>
 
 <script>
