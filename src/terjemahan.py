@@ -12,7 +12,7 @@ Beranda | Startseite | Home
 Tentang | Über uns | About us
 Sejarah | Geschichte | History
 Pengurus | Leitung | Leadership
-Program dan galeri | Programme und Galerie | Programmes and gallery
+Program & Galeri | Programme & Galerie | Programmes & Gallery
 Kontak | Kontakt | Contact
 Menu | Menü | Menu
 Tutup | Schließen | Close
@@ -87,6 +87,8 @@ Situs ini hanya menampilkan informasi. Tidak ada akun, komentar, maupun formulir
 Belum diisi: penyedia hosting, catatan server, dan hak pengguna menurut DSGVO | Noch offen: Hosting-Anbieter, Server-Protokolle und Rechte der Nutzenden nach der DSGVO | Not yet filled in: hosting provider, server logs and user rights under the GDPR
 Newsletter di Substack | Newsletter auf Substack | Newsletter on Substack
 Newsletter | Newsletter | Newsletter
+Berita | Aktuelles | News
+dibuka di tab baru | öffnet in neuem Tab | opens in a new tab
 Segera hadir | Demnächst | Coming soon
 Ikuti @pcim_jermanraya | @pcim_jermanraya folgen | Follow @pcim_jermanraya
 Berlangganan di Substack | Auf Substack abonnieren | Subscribe on Substack

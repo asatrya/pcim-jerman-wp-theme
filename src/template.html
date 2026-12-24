@@ -13,6 +13,7 @@
 --blue:#2C368B;--steel:#1D5F82;--teal:#10816F;--green:#01A54D;--lime:#7CB947;--yellow:#FAED21;--gold:#F4CE2A;--amber:#F1B12D;--orange:#EC782E;--red:#E8242A;
 --cool:linear-gradient(45deg,var(--blue),var(--steel) 38%,var(--teal) 72%,var(--green));
 --warm:linear-gradient(90deg,var(--gold),var(--orange) 55%,var(--red));
+--ig:#E1306C;--yt:#FF0000;--sub:#FF6719;
 --ink:rgb(0 0 0/.82);--soft:rgb(0 0 0/.64);--line:rgb(44 54 139/.2);
 --head:"El Messiri",Georgia,serif;--sans:"LT Internet","Alegreya Sans","Gill Sans",sans-serif;
 --gut:max(5vw,20px);--star:url(data:image/png;base64,@@STAR@@)}
@@ -37,8 +38,8 @@ a{color:var(--blue);text-underline-offset:.2em}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 20px/1.12 var(--head);color:var(--blue)}
 .brand .star{width:60px;color:var(--green)}
-.nav{display:flex;gap:clamp(14px,2vw,30px)}
-.nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;border-block:3px solid transparent}
+.nav{display:flex;gap:clamp(14px,1.1vw,18px)}
+.nav a{display:flex;align-items:center;min-height:44px;white-space:nowrap;font-size:17px;text-decoration:none;font-weight:700;border-block:3px solid transparent}
 .nav a:hover{border-bottom-color:var(--gold)}.nav a[aria-current]{border-bottom-color:var(--green)}
 .lang{display:flex;order:3;border:2px solid var(--blue);border-radius:8px;overflow:hidden;flex:none}.lang button{font:700 16px var(--sans);min-width:42px;min-height:40px;border:0;background:#fff;color:var(--blue);cursor:pointer}.lang button[aria-pressed=true]{background:var(--blue);color:#fff}.lang button:focus-visible{outline-offset:-5px}
 .nav{margin-left:auto}.burger{order:4}
@@ -61,7 +62,7 @@ a{color:var(--blue);text-underline-offset:.2em}
 .hero .txt{container-type:inline-size}.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;gap:12px;margin-top:30px}.cta .btn{justify-content:center;text-align:center;min-height:60px;padding:6px 10px}.cta small{display:block;font-weight:400;font-size:15px;line-height:1.1}
 @container (max-width:470px){.cta{gap:8px}.cta .btn{flex-direction:column;justify-content:flex-start;padding:10px 2px;font-size:16px}.cta .btn svg{margin:0 0 6px}.cta small{font-size:13px}}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--blue)}
-.btn:hover{background:var(--yellow)}.btn.sec2{background:#fff}.btn.sec2:hover{background:var(--yellow)}.btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn.alt[href]:hover{background:#fff;color:var(--blue)}.btn.alt:not([href]){color:#fff}
+.btn:hover{background:var(--yellow)}
 
 .btn svg{width:24px;margin-right:10px;flex:none}.btn span{line-height:1.15}
 .hero .more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#fff;font-weight:700}
@@ -70,12 +71,10 @@ a{color:var(--blue);text-underline-offset:.2em}
 .duo a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;padding:clamp(22px,2.2vw,32px);border-radius:20px;text-decoration:none}
 .duo svg{width:clamp(52px,4.5vw,64px);grid-row:1/3}.duo h3{font-size:clamp(26px,2.4vw,32px);color:inherit;align-self:end}.duo p{align-self:start;color:inherit;font-size:19px}
 .duo .act{grid-column:1/-1;margin-top:22px;justify-self:start;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;font-weight:700}
-.duo .yt{background:var(--teal);color:#fff}.yt h3{color:#fff}.yt .act{background:#fff;color:var(--teal)}
-.ig{background:var(--gold);color:var(--blue)}.ig .act{background:var(--blue);color:#fff}
-.duo .nl{box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue)}.nl .act{background:var(--blue);color:#fff}
-.duo .nl:not([href]) .act{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--line)}
+.duo .act{background:#fff}.ig .act{color:var(--ig)}.yt .act{color:var(--yt)}.nl .act{color:var(--sub)}
+.duo .nl:not([href]) .act{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
 .duo a[href]:hover .act{text-decoration:underline;text-underline-offset:.2em}
-.nav .ic svg{width:26px}.nav .ic span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .ic{position:relative;min-width:30px;justify-content:center}.nav .ic:not([href]){display:none}
+.nav .luar{gap:6px}.nav .luar svg{width:16px;flex:none}.nav .luar:not([href]){display:none}
 
 /* judul halaman dalam */
 .ph{color:#fff;background:var(--bg)}
@@ -160,12 +159,13 @@ th,td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-alig
 .legal{max-width:820px}.legal h2{font-size:26px;margin:40px 0 10px}.legal h2:first-child{margin-top:0}
 
 .join{background:linear-gradient(90deg,var(--teal),var(--steel));color:#fff}.join h2{color:#fff}.join p{margin-top:14px}
-.join .duo .yt{background:#fff;color:var(--teal)}.join .yt h3{color:var(--teal)}.join .yt .act{background:var(--teal);color:#fff}
-.join .duo .nl{box-shadow:inset 0 0 0 2px #fff;color:#fff}.join .nl .act{background:#fff;color:var(--blue)}
-.join .duo .nl:not([href]) .act{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
 .links{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:center}
-.links a{display:flex;align-items:center;gap:16px;min-height:80px;padding:14px 22px;border-radius:14px;background:#fff;color:var(--blue);text-decoration:none;font-weight:700;font-size:20px;line-height:1.25}
-.links a[href]:hover{background:var(--gold)}.links a:first-child{background:var(--gold)}.links a:first-child:hover{background:var(--yellow)}.links a:last-child{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.links a[href]:last-child:hover{background:#fff;color:var(--blue)}.links svg{width:38px;flex:none}.links small{display:block;font-weight:400;font-size:16px;overflow-wrap:anywhere}
+.links a{display:flex;align-items:center;gap:16px;min-height:80px;padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:700;font-size:20px;line-height:1.25}
+.links svg{width:38px;flex:none}.links small{display:block;font-weight:400;font-size:16px;overflow-wrap:anywhere}
+/* warna brand layanan luar (di luar palet Muhammadiyah) */
+.ig,.btn.ig:hover{background:var(--ig);color:#fff}
+.yt,.btn.yt:hover{background:var(--yt);color:#fff}.nl,.btn.nl:hover{background:var(--sub);color:#fff}
+:is(.ig,.yt,.nl)[href]:hover{filter:brightness(.9)}
 a:not([href]){color:inherit;text-decoration:none;cursor:default}
 footer{background:var(--blue);color:#fff}
 footer .rib{height:8px;background:var(--warm)}
@@ -179,7 +179,7 @@ footer .end{grid-column:1/-1;font-size:16px;border-top:1px solid rgb(255 255 255
 @media(max-width:1080px){.pimp{grid-template-columns:minmax(0,1fr);row-gap:48px}#vorstand{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1320px){
 .burger{display:block}.lang{margin-left:auto}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;padding:6px var(--gut) 18px;border-bottom:6px solid var(--green)}
-.nav.open{display:flex}.nav a{min-height:50px;font-size:20px}.nav .ic{justify-content:flex-start;gap:12px}.nav .ic span{position:static;width:auto;height:auto;clip-path:none}}
+.nav.open{display:flex}.nav a{min-height:50px;font-size:20px}}
 @media(max-width:760px){
 .two,.hero .in,.emb,.rows>li,.kon,.sifat{grid-template-columns:minmax(0,1fr)}
 .hijau{background:linear-gradient(var(--green) 120px,var(--teal) 400px)}.hero .star{width:min(74%,300px)}.emb .star{width:min(60%,200px)}.emb ul{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.sky{height:130px;margin-top:4px}
@@ -205,7 +205,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <a class="brand" href="#beranda"><span class="star" role="img" aria-label="Lambang Muhammadiyah"></span><span>Muhammadiyah<br>Deutschland e.V</span></a>
 <div class="lang" role="group" aria-label="Pilih bahasa"><button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button></div>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Utama"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#program">Program dan galeri</a><a href="#pengurus">Pengurus</a><a href="#sejarah">Sejarah</a><a href="#kontak">Kontak</a><a class="ic" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter</span></a></nav>
+<nav class="nav" id="nav" aria-label="Utama"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#sejarah">Sejarah</a><a href="#pengurus">Pengurus</a><a href="#program">Program &amp; Galeri</a><a class="luar" data-substack>Berita<svg viewBox="0 0 24 24" role="img" aria-label="dibuka di tab baru"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a href="#kontak">Kontak</a></nav>
 </div></header>
 
 <main id="isi" tabindex="-1">
@@ -216,7 +216,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <div class="wrap in">
 <div class="txt"><h1>Muhammadiyah Deutschland e.V.</h1>
 <p class="lead">Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman, bagian dari Persyarikatan Muhammadiyah.</p>
-<div class="cta"><a class="btn" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="btn sec2" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube</span></a><a class="btn alt" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote></small></span></a></div><a class="more" href="#tentang">Kenali organisasi</a></div>
+<div class="cta"><a class="btn ig" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="btn yt" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube</span></a><a class="btn nl" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote></small></span></a></div><a class="more" href="#tentang">Kenali organisasi</a></div>
 <span class="star" aria-hidden="true"></span>
 </div>
 <svg class="sky" viewBox="0 0 1400 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Siluet bangunan kota-kota Jerman: Köln, Frankfurt, Berlin, München, dan Hamburg">
@@ -345,8 +345,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 </div>
 
 <!-- PROGRAM -->
-<div data-page="program" data-title="Program dan galeri">
-<section class="ph" style="--bg:linear-gradient(90deg,var(--teal),var(--steel) 60%,var(--blue))"><div class="wrap"><h1>Program dan galeri</h1></div>@@SIGN|--strip:var(--blue)|@@</section>
+<div data-page="program" data-title="Program &amp; Galeri">
+<section class="ph" style="--bg:linear-gradient(90deg,var(--teal),var(--steel) 60%,var(--blue))"><div class="wrap"><h1>Program &amp; Galeri</h1></div>@@SIGN|--strip:var(--blue)|@@</section>
 <section class="sec wrap two"><h2>Program</h2><ul class="rows">
 <li><h3>PENNA</h3><p>Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa.</p></li>
 <li><h3>GIRO</h3><p>Gerakan Infaq Satu Euro.</p></li>
@@ -385,14 +385,14 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 </div>
 </main>
 <aside class="join" id="join"><div class="sec wrap two"><div><h2>Instagram, YouTube, dan newsletter</h2></div><div class="links">
-<a href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram<small>@pcim_jermanraya</small></span></a>
-<a href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube<small>@PCIMJermanRaya</small></span></a>
-<a data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote>Substack</small></span></a></div></div></aside>
+<a class="ig" href="https://www.instagram.com/pcim_jermanraya/"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg><span>Instagram<small>@pcim_jermanraya</small></span></a>
+<a class="yt" href="https://www.youtube.com/@PCIMJermanRaya"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.8l5.5 3.2-5.5 3.2z"/></svg><span>YouTube<small>@PCIMJermanRaya</small></span></a>
+<a class="nl" data-substack><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h18v2.6H3zM3 6.7h18v2.6H3zM3 11.4h18V22l-9-5-9 5z"/></svg><span>Newsletter<small data-subnote>Substack</small></span></a></div></div></aside>
 
 
 <footer><div class="rib"></div><div class="wrap">
 <div><a class="brand" href="#beranda"><span class="star" aria-hidden="true"></span><span>Muhammadiyah<br>Deutschland e.V</span></a></div>
-<ul><li><a href="#tentang">Tentang</a></li><li><a href="#program">Program dan galeri</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#sejarah">Sejarah</a></li><li><a href="#landasan">Landasan</a></li></ul>
+<ul><li><a href="#tentang">Tentang</a></li><li><a href="#program">Program &amp; Galeri</a></li><li><a href="#pengurus">Pengurus</a></li><li><a href="#sejarah">Sejarah</a></li><li><a href="#landasan">Landasan</a></li></ul>
 <ul><li><a href="#kontak">Kontak</a></li><li><a href="#impressum">Impressum</a></li><li><a href="#privasi">Privasi</a></li></ul>
 <ul><li><a href="https://www.instagram.com/pcim_jermanraya/">Instagram</a></li><li><a href="https://www.youtube.com/@PCIMJermanRaya">YouTube</a></li><li><a data-substack>Newsletter<small data-subnote></small></a></li></ul>
 <p class="end">Prototype desain. Data pengurus dan informasi hukum perlu diperiksa sebelum situs terbit.</p></div></footer>
@@ -402,7 +402,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <script>
 {
 /* ===== Data yang mudah diganti ===== */
-const SUBSTACK=''; // isi alamat newsletter, contoh: 'https://nama.substack.com'
+const SUBSTACK='https://muhammadiyahjerman.substack.com'; // alamat newsletter
 const ketuaVorstand="Diyah Nahdiyati";
 const harian=[["Alda K. Yuda","Ketua"],["Fachri Aidulsyah","Wakil ketua"],["Muhammad Taqiyuddin Ar Rofi","Sekretaris"],["Yosi Ayu Aulia","Bendahara"]];
 // contoh: {nama:"Kaderisasi",koordinator:"Nama",anggota:["Nama","Nama"]}
@@ -421,6 +421,8 @@ $('#sekilas').innerHTML=[[ketuaVorstand,'Ketua Vorstand'],...harian].map((x,i)=>
 const kosong='<span class="blank">Belum diisi</span>';
 $('#majelis').innerHTML=majelis.map((m,i)=>`<article id="majelis-${i+1}"><h3>${m.nama}</h3><dl><dt>Koordinator</dt><dd>${m.koordinator||kosong}</dd><dt>Anggota</dt><dd>${m.anggota.length?m.anggota.map(a=>`<div>${a}</div>`).join(''):kosong}</dd></dl></article>`).join('');
 document.querySelectorAll('[data-substack]').forEach(a=>{if(SUBSTACK)a.href=SUBSTACK;else{const n=a.querySelector('[data-subnote]');if(n)n.textContent='Segera hadir'}});
+// link ke luar situs dibuka di tab baru
+document.querySelectorAll('a[href^="http"],a[href^="mailto:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 /* ===== Bahasa ===== */
 const DE=@@DE@@;
 let lang='id';
@@ -454,7 +456,7 @@ const show=first=>{const [id,bagian]=location.hash.slice(1).split('/');if(id==='
 const p=pages.find(x=>x.dataset.page===id)||pages[0];
 pages.forEach(x=>x.hidden=x!==p);
 document.title=(p===pages[0]?'':tr(p.dataset.title)+' | ')+'Muhammadiyah Deutschland e.V.';
-nav.querySelectorAll('a:not(.ic)').forEach(a=>a.hash==='#'+p.dataset.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+nav.querySelectorAll('a:not(.luar)').forEach(a=>a.hash==='#'+p.dataset.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 $('#join').hidden=p===pages[0];
 const tuju=bagian&&p.querySelector('#'+CSS.escape(bagian));document.querySelectorAll('.tuju').forEach(e=>e.classList.remove('tuju'));
 menu(false);scrollTo(0,tuju?(tuju.tagName==='ARTICLE'?tuju:tuju.closest('section')).getBoundingClientRect().top+scrollY-(tuju.tagName==='ARTICLE'?130:60):0);if(tuju&&tuju.tagName==='ARTICLE')tuju.classList.add('tuju');if(first!==true)$('#isi').focus({preventScroll:true})};

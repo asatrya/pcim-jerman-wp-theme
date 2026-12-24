@@ -14,7 +14,7 @@
 | Über uns | About us | Tentang |
 | Geschichte | History | Sejarah |
 | Leitung | Leadership | Pengurus |
-| Programme und Galerie | Programmes and gallery | Program dan galeri |
+| Programme & Galerie | Programmes & Gallery | Program & Galeri |
 | Kontakt | Contact | Kontak |
 | Menü | Menu | Menu |
 | Schließen | Close | Tutup |
@@ -89,6 +89,8 @@
 | Noch offen: Hosting-Anbieter, Server-Protokolle und Rechte der Nutzenden nach der DSGVO | Not yet filled in: hosting provider, server logs and user rights under the GDPR | Belum diisi: penyedia hosting, catatan server, dan hak pengguna menurut DSGVO |
 | Newsletter auf Substack | Newsletter on Substack | Newsletter di Substack |
 | Newsletter | Newsletter | Newsletter |
+| Aktuelles | News | Berita |
+| öffnet in neuem Tab | opens in a new tab | dibuka di tab baru |
 | Demnächst | Coming soon | Segera hadir |
 | @pcim_jermanraya folgen | Follow @pcim_jermanraya | Ikuti @pcim_jermanraya |
 | Auf Substack abonnieren | Subscribe on Substack | Berlangganan di Substack |
