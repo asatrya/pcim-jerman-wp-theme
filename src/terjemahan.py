@@ -22,18 +22,27 @@ Lambang Muhammadiyah | Emblem der Muhammadiyah | Muhammadiyah emblem
 Kenali organisasi | Mehr über uns | More about us
 Siluet bangunan kota-kota Jerman: Köln, Frankfurt, Berlin, München, dan Hamburg | Silhouette bekannter Bauwerke in Köln, Frankfurt, Berlin, München und Hamburg | Silhouette of well-known buildings in Cologne, Frankfurt, Berlin, Munich and Hamburg
 Cabang istimewa Muhammadiyah di Jerman | Der Auslandszweig der Muhammadiyah in Deutschland | Muhammadiyah's overseas branch in Germany
-Kami bergerak dalam pembinaan keislaman dan pelayanan sosial, dengan perhatian khusus pada kehidupan masyarakat Jerman yang majemuk. | Wir widmen uns der islamischen Bildung und der sozialen Arbeit, mit besonderem Blick auf das Leben in der vielfältigen Gesellschaft Deutschlands. | We are dedicated to Islamic education and social work, with particular attention to life in Germany's diverse society.
+Kami memajukan ilmu pengetahuan, toleransi, dan saling pengertian antarbangsa, serta mendukung integrasi masyarakat Islam yang menjunjung perdamaian, kemajuan, keadilan, dan kemanusiaan. | Wir fördern Wissenschaft, Toleranz und Völkerverständigung und unterstützen die Integration einer islamischen Gesellschaft, die sich an die Werte des Friedens, des Fortschritts, der Gerechtigkeit und der Menschlichkeit hält. | We promote science, tolerance and understanding between peoples, and support the integration of an Islamic community committed to the values of peace, progress, justice and humanity.
 Baca profil lengkap | Zum vollständigen Profil | Read the full profile
 PCIM Jerman berdiri pada 22 Januari | Gründung des PCIM Deutschland am 22. Januar | PCIM Germany is founded on 22 January
 Berbadan hukum sebagai Muhammadiyah Deutschland e.V. | Eigene Rechtsform als Muhammadiyah Deutschland e.V. | Legal entity as Muhammadiyah Deutschland e.V.
-Visi | Vision | Vision
-Mengamalkan nilai-nilai Islam untuk kebaikan (ma’ruf) dan menjauhi keburukan (munkar) di segala aspek kehidupan, sebagai rahmat bagi semesta alam. | Die Werte des Islam leben: das Gute (maʿrūf) tun und das Schlechte (munkar) meiden, in allen Lebensbereichen und als Barmherzigkeit für alle Welten. | Living the values of Islam: doing good (ma'ruf) and avoiding evil (munkar), in all areas of life and as a mercy to all the worlds.
 Lihat semua pengurus dan majelis | Gesamte Leitung und alle Bereiche ansehen | See all officers and divisions
 Pendidikan | Bildung | Education
 Tentang Muhammadiyah Deutschland | Über Muhammadiyah Deutschland | About Muhammadiyah Deutschland
 Siapa kami | Wer wir sind | Who we are
 Muhammadiyah Deutschland e.V. dikenal juga sebagai Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman. | Muhammadiyah Deutschland e.V. ist auch unter dem indonesischen Namen Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman bekannt. | Muhammadiyah Deutschland e.V. is also known by its Indonesian name, Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman.
-Di Jerman, kami menjalankan visi yang sama dengan penekanan pada konteks masyarakat yang majemuk. Kegiatan kami berpusat pada pembinaan keislaman dan pelayanan sosial, terutama pendidikan. | In Deutschland verfolgen wir dieselbe Vision und legen besonderen Wert auf das Zusammenleben in einer pluralen Gesellschaft. Im Mittelpunkt stehen islamische Bildung und soziale Arbeit, vor allem im Bildungsbereich. | In Germany we pursue the same vision, with particular emphasis on living together in a plural society. Our focus is Islamic education and social work, above all in education.
+Perkumpulan ini berkedudukan di Frankfurt am Main dan mengejar tujuan nirlaba menurut hukum pajak Jerman. | Der Verein hat seinen Sitz in Frankfurt am Main und verfolgt gemeinnützige Zwecke im Sinne der Abgabenordnung. | The association is based in Frankfurt am Main and pursues non-profit purposes within the meaning of the German Fiscal Code.
+Tujuan perkumpulan | Zweck des Vereins | Purpose of the association
+Menurut pasal 2 Anggaran Dasar (Satzung) Muhammadiyah Deutschland e.V. | Nach § 2 der Vereinssatzung der Muhammadiyah Deutschland e.V. | According to § 2 of the articles of association of Muhammadiyah Deutschland e.V.
+Ilmu dan riset | Wissenschaft und Forschung | Science and research
+Memajukan ilmu pengetahuan dan penelitian. | Förderung von Wissenschaft und Forschung. | Promoting science and research.
+Saling pengertian antarbangsa | Völkerverständigung | Understanding between peoples
+Memajukan wawasan internasional, toleransi di semua bidang kebudayaan, dan saling pengertian antarbangsa. | Förderung internationaler Gesinnung, der Toleranz auf allen Gebieten der Kultur und des Völkerverständigungsgedankens. | Promoting an international outlook, tolerance in all areas of culture and understanding between peoples.
+Integrasi | Integration | Integration
+Mendukung integrasi dan orientasi masyarakat Islam yang berpegang pada nilai perdamaian, kemajuan, keadilan, dan kemanusiaan. | Förderung der Integration und Orientierung einer islamischen Gesellschaft, die sich an die Werte des Friedens, des Fortschritts, der Gerechtigkeit und der Menschlichkeit hält. | Supporting the integration and orientation of an Islamic community that holds to the values of peace, progress, justice and humanity.
+Budaya Indonesia | Indonesische Kultur | Indonesian culture
+Kerja sama | Zusammenarbeit | Cooperation
+Ibadah dan sosial | Religiöses und Soziales | Worship and social work
 Lambang Muhammadiyah: matahari bersinar dengan kaligrafi di tengahnya | Emblem der Muhammadiyah: strahlende Sonne mit Kalligrafie in der Mitte | Muhammadiyah emblem: radiant sun with calligraphy at its centre
 Makna lambang | Bedeutung des Emblems | Meaning of the emblem
 Matahari | Die Sonne | The sun
@@ -182,7 +191,6 @@ Tonton kajian kami | Unsere Vorträge ansehen | Watch our lectures
 Instagram, YouTube, dan newsletter | Instagram, YouTube und Newsletter | Instagram, YouTube and newsletter
 Instagram, YouTube, dan Substack adalah layanan luar dengan aturan privasi masing-masing. | Instagram, YouTube und Substack sind externe Dienste mit eigenen Datenschutzregeln. | Instagram, YouTube and Substack are external services with their own privacy rules.
 Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah. | Vortragsreihe zur Prophetenbiografie (Sira), Ramadan-Vorträge und Vorträge mit Persönlichkeiten der Muhammadiyah. | Lecture series on the Prophet’s biography (Sira), Ramadan lectures and lectures with Muhammadiyah figures.
-Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul. | Die Organisation wird kollektiv und kollegial geleitet und steht allen Mitgliedern offen, unabhängig von Ethnie oder Herkunft. | The organisation is led collectively and collegially, and is open to all members regardless of ethnicity or origin.
 Kepengurusan masa khidmat 2025–2027 | Vorstand für die Amtszeit 2025–2027 | Board for the 2025–2027 term
 Cabang istimewa adalah kesatuan anggota dan simpatisan Muhammadiyah di luar Indonesia. | Ein Auslandszweig vereint Mitglieder und Interessierte der Muhammadiyah außerhalb Indonesiens. | An overseas branch unites members and sympathisers of Muhammadiyah outside Indonesia.
 Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912. | Die Muhammadiyah in Indonesien ist eine moderne islamische Bewegung, die K.H. Ahmad Dahlan 1912 in Yogyakarta gründete. | Muhammadiyah in Indonesia is a modern Islamic movement founded by K.H. Ahmad Dahlan in Yogyakarta in 1912.

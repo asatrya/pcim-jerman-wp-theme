@@ -84,11 +84,19 @@ a{color:var(--blue);text-underline-offset:.2em}
 .road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,64px)}
 .road li{padding:22px 26px 0 0;border-top:6px solid var(--c)}
 .road b{display:block;font:600 clamp(34px,3.6vw,50px)/1.1 var(--head);color:var(--blue)}
-.gold{background:var(--gold);color:var(--blue)}.gold h2,.gold p{color:var(--blue)}
+.gold{background:var(--gold);color:var(--blue)}.gold h2,.gold p{color:var(--blue)}.gold .card p{color:#fff}
 .gold blockquote{margin:0;font:500 clamp(25px,3vw,40px)/1.3 var(--head);text-wrap:balance}
 .rows>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 32px;padding-block:22px;border-top:1px solid var(--line)}
 .rows>li:last-child{border-bottom:1px solid var(--line)}
 .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-top:14px}
+/* program: panel berwarna per kelompok, lebar-sempit berselang */
+.prog{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.prog article{grid-column:span 5;border-radius:20px;padding:clamp(24px,2.6vw,38px);background:var(--b);color:var(--t,#fff)}.prog .lebar{grid-column:span 7}
+.prog h3{font:700 18px/1.3 var(--sans);color:inherit;padding-bottom:16px;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.prog ul{display:grid;gap:28px clamp(24px,3vw,44px);margin-top:28px}.prog .lebar ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prog h4{margin:0;font:600 clamp(25px,2.2vw,31px)/1.15 var(--head);text-wrap:balance}.prog p{margin-top:10px}
+@media(max-width:900px){.prog article,.prog .lebar{grid-column:1/-1}}
+@media(max-width:560px){.prog{gap:14px}.prog .lebar ul{grid-template-columns:minmax(0,1fr)}.prog ul{margin-top:22px}}
 
 /* lambang */
 .navy{background:var(--blue);color:#fff}.navy h2,.navy h3{color:var(--gold)}
@@ -240,18 +248,15 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 
 <section class="sec wrap">
 <div class="two"><h2>Cabang istimewa Muhammadiyah di Jerman</h2>
-<div><p class="lead">Kami bergerak dalam pembinaan keislaman dan pelayanan sosial, dengan perhatian khusus pada kehidupan masyarakat Jerman yang majemuk.</p>
-<p>Organisasi ini dipimpin secara kolektif dan kolegial, dan terbuka bagi semua anggota tanpa membedakan suku maupun asal-usul.</p><a class="go" href="#tentang">Baca profil lengkap</a></div></div>
+<div><p class="lead">Kami memajukan ilmu pengetahuan, toleransi, dan saling pengertian antarbangsa, serta mendukung integrasi masyarakat Islam yang menjunjung perdamaian, kemajuan, keadilan, dan kemanusiaan.</p><a class="go" href="#tentang">Baca profil lengkap</a></div></div>
 <ol class="road">
 <li style="--c:var(--blue)"><b>2007</b>PCIM Jerman berdiri pada 22 Januari</li>
 <li style="--c:var(--teal)"><b>2021</b>Berbadan hukum sebagai Muhammadiyah Deutschland e.V.</li>
 <li style="--c:var(--green)"><b>2025</b>Kepengurusan masa khidmat 2025–2027</li></ol>
 </section>
 
-<section class="gold"><div class="sec wrap two"><h2>Visi</h2><blockquote>Mengamalkan nilai-nilai Islam untuk kebaikan (ma’ruf) dan menjauhi keburukan (munkar) di segala aspek kehidupan, sebagai rahmat bagi semesta alam.</blockquote></div></section>
-
-<section class="sec wrap"><div class="two"><h2>Pengurus</h2><div><p>Pimpinan Muhammadiyah Deutschland e.V. masa khidmat 2025–2027.</p><a class="go" href="#pengurus">Lihat semua pengurus dan majelis</a></div></div>
-<div class="cards sekilas" id="sekilas"></div></section>
+<section class="gold"><div class="sec wrap"><div class="two"><h2>Pengurus</h2><div><p>Pimpinan Muhammadiyah Deutschland e.V. masa khidmat 2025–2027.</p><a class="go" href="#pengurus">Lihat semua pengurus dan majelis</a></div></div>
+<div class="cards sekilas" id="sekilas"></div></div></section>
 
 <section class="kanal join"><div class="sec wrap"><div class="two"><h2>Instagram, YouTube, dan newsletter</h2></div>
 <div class="duo">
@@ -266,7 +271,12 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <section class="ph" style="--bg:linear-gradient(90deg,var(--teal) 35%,var(--green))"><div class="wrap"><h1>Tentang Muhammadiyah Deutschland</h1></div>@@SIGN|--strip:var(--blue)|@@</section>
 <section class="sec wrap two"><h2>Siapa kami</h2><div>
 <p class="lead">Muhammadiyah Deutschland e.V. dikenal juga sebagai Pimpinan Cabang Istimewa Muhammadiyah (PCIM) Jerman.</p>
-<p>Di Jerman, kami menjalankan visi yang sama dengan penekanan pada konteks masyarakat yang majemuk. Kegiatan kami berpusat pada pembinaan keislaman dan pelayanan sosial, terutama pendidikan.</p><p>Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912.</p></div></section>
+<p>Perkumpulan ini berkedudukan di Frankfurt am Main dan mengejar tujuan nirlaba menurut hukum pajak Jerman.</p><p>Muhammadiyah di Indonesia adalah gerakan Islam modern yang didirikan K.H. Ahmad Dahlan di Yogyakarta pada 1912.</p></div></section>
+<section class="wrap two" style="padding-bottom:clamp(56px,7vw,100px)"><div><h2>Tujuan perkumpulan</h2><p style="margin-top:16px">Menurut pasal 2 Anggaran Dasar (Satzung) Muhammadiyah Deutschland e.V.</p></div>
+<ul class="rows">
+<li><h3>Ilmu dan riset</h3><p>Memajukan ilmu pengetahuan dan penelitian.</p></li>
+<li><h3>Saling pengertian antarbangsa</h3><p>Memajukan wawasan internasional, toleransi di semua bidang kebudayaan, dan saling pengertian antarbangsa.</p></li>
+<li><h3>Integrasi</h3><p>Mendukung integrasi dan orientasi masyarakat Islam yang berpegang pada nilai perdamaian, kemajuan, keadilan, dan kemanusiaan.</p></li></ul></section>
 <section class="sec wrap two"><div><h2>Peran cabang istimewa</h2><p style="margin-top:16px">Cabang istimewa adalah kesatuan anggota dan simpatisan Muhammadiyah di luar Indonesia.</p></div>
 <ul class="rows">
 <li><h3>Silaturahmi</h3><p>Mempertemukan anggota, warga, dan simpatisan Muhammadiyah.</p></li>
@@ -347,13 +357,19 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <!-- PROGRAM -->
 <div data-page="program" data-title="Program &amp; Galeri">
 <section class="ph" style="--bg:linear-gradient(90deg,var(--teal),var(--steel) 60%,var(--blue))"><div class="wrap"><h1>Program &amp; Galeri</h1></div>@@SIGN|--strip:var(--blue)|@@</section>
-<section class="sec wrap two"><h2>Program</h2><ul class="rows">
-<li><h3>PENNA</h3><p>Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa.</p></li>
-<li><h3>GIRO</h3><p>Gerakan Infaq Satu Euro.</p></li>
-<li><h3>Zakat fitrah dan kurban</h3><p>Pengumpulan zakat fitrah dan kurban Iduladha.</p></li>
-<li><h3>Kajian dan pengajian</h3><p>Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah.</p></li>
-<li><h3>Tapak Suci Jerman</h3><p>Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa.</p></li>
-<li><h3>Dialog antaragama</h3><p>Kerja sama dengan lembaga lokal dan akademik di Jerman.</p></li></ul></section>
+<section class="sec wrap"><h2 class="bab">Program</h2>
+<div class="prog">
+<article class="lebar" style="--b:var(--blue)"><h3>Ilmu dan riset</h3><ul>
+<li><h4>PENNA</h4><p>Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa.</p></li>
+<li><h4>Kajian dan pengajian</h4><p>Kajian Sirah Nabawiyah, kajian Ramadan, dan kajian bersama tokoh-tokoh Muhammadiyah.</p></li></ul></article>
+<article style="--b:var(--gold);--t:var(--blue)"><h3>Budaya Indonesia</h3><ul>
+<li><h4>Tapak Suci Jerman</h4><p>Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa.</p></li></ul></article>
+<article style="--b:var(--steel)"><h3>Kerja sama</h3><ul>
+<li><h4>Dialog antaragama</h4><p>Kerja sama dengan lembaga lokal dan akademik di Jerman.</p></li></ul></article>
+<article class="lebar" style="--b:var(--teal)"><h3>Ibadah dan sosial</h3><ul>
+<li><h4>GIRO</h4><p>Gerakan Infaq Satu Euro.</p></li>
+<li><h4>Zakat fitrah dan kurban</h4><p>Pengumpulan zakat fitrah dan kurban Iduladha.</p></li></ul></article>
+</div></section>
 <section class="sec wrap" style="padding-top:0"><h2>Galeri foto</h2><!-- Daftar foto ada di src/galeri.py -->
 <div class="galeri">
 @@GALERI@@
