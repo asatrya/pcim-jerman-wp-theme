@@ -56,21 +56,24 @@
 | Offiziell mit eigener Rechtsform | Officially a legal entity | Resmi berbadan hukum |
 | Die Leitung von Muhammadiyah Deutschland e.V. in der Amtszeit 2025–2027. | The leadership of Muhammadiyah Deutschland e.V. for the 2025–2027 term. | Pimpinan Muhammadiyah Deutschland e.V. masa khidmat 2025–2027. |
 | Amtszeit 2025–2027 | 2025–2027 term | Masa khidmat 2025–2027 |
-| Vorstandsvorsitz | Chair of the board | Ketua Vorstand |
-| Geschäftsführende Leitung | Executive committee | Pengurus harian |
+| Vorsitzender | Chair of the board | Vorsitzender |
+| Geschäftsführende Leitung | Executive committee | Pimpinan harian |
 | Vorsitz | Chair | Ketua |
-| Stellvertretender Vorsitz | Deputy chair | Wakil ketua |
+| Stellvertretender Vorsitz I | Deputy chair I | Wakil ketua I |
+| Stellvertretender Vorsitz II | Deputy chair II | Wakil ketua II |
 | Schriftführung | Secretary | Sekretaris |
+| Schriftführung I | Secretary I | Sekretaris I |
 | Kassenführung | Treasurer | Bendahara |
+| Beirat | Advisory board | Penasehat |
 | Bereiche | Departments | Majelis |
-| Jeder Bereich hat eine koordinierende Person und weitere Mitglieder. | Each department has a coordinator and further members. | Setiap majelis dipimpin seorang koordinator bersama para anggotanya. |
-| Koordination | Coordinator | Koordinator |
+| Jeder Bereich hat einen Vorsitz. | Each department has a chair. | Setiap majelis dipimpin seorang ketua. |
 | Mitglieder | Members | Anggota |
-| Daʿwa und Islamstudien | Da'wa and Islamic studies | Dakwah dan kajian Islam |
-| Bildung und Wissenschaft | Education and knowledge | Pendidikan dan pengembangan ilmu |
+| Bildung, Wissenschaft und Technologie | Education, science and technology | Pendidikan dan pengembangan iptek |
+| Nachwuchs- und Persönlichkeitsentwicklung | Member and human development | Perkaderan dan pengembangan manusia |
+| Stärkung von Frauen | Women's empowerment | Pemberdayaan perempuan |
+| Wirtschaftliche Förderung | Economic empowerment | Pemberdayaan ekonomi |
+| Öffentlichkeitsarbeit und internationale Zusammenarbeit | Public relations and international cooperation | Hubungan masyarakat dan kerja sama internasional |
 | Nachwuchsförderung | Developing future members | Kaderisasi |
-| Kunst und Kultur | Arts and culture | Seni dan budaya |
-| Ehrenamt | Volunteering | Kerelawanan |
 | Programme | Programmes | Program |
 | Europaweite Online-Vorträge zum Islam und zum Leben in Europa. | Europe-wide online lectures on Islam and life in Europe. | Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa. |
 | Die Ein-Euro-Spendenaktion (Gerakan Infaq Satu Euro). | The one-euro donation campaign (Gerakan Infaq Satu Euro). | Gerakan Infaq Satu Euro. |

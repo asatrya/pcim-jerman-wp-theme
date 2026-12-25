@@ -59,9 +59,10 @@ These are near the top of the `<script>` block in `src/template.html`:
 
 | Name | Content |
 |---|---|
-| `ketuaVorstand` | Name of the Ketua Vorstand |
-| `harian` | Other board members, as `["Name","Role"]` |
-| `majelis` | Departments, with `koordinator` and `anggota` (members). Empty values show as "Belum diisi" |
+| `vorsitzender` | Names of the Vorsitzender (Pengawas) |
+| `harian` | Other board members, as `["Name","Role"]`. The home page shows everyone in `vorsitzender` and `harian` once, with all their roles |
+| `penasehat` | Names of the advisers |
+| `majelis` | Departments, with `ketua` (chair) and `anggota` (members). An empty `ketua` shows as "Belum diisi"; an empty `anggota` is left out |
 | `SUBSTACK` | Newsletter address. While empty, the page shows "Segera hadir" |
 
 ### Photos
