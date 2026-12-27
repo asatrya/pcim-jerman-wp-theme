@@ -15,6 +15,6 @@ def figure(f,c):
 t=t.replace('@@GALERI@@','\n'.join(figure(f,c) for f,c,_,_ in sorted(FOTO,reverse=True)))
 ROWS=list(dict.fromkeys(ROWS+[x[1:] for x in FOTO]))
 t=t.replace('@@STAR@@',base64.b64encode((d/'lambang.png').read_bytes()).decode())
-t=t.replace('@@DE@@',json.dumps({a:b for a,b,_ in ROWS},ensure_ascii=False).replace('</','<\\/'))
+t=t.replace('@@TEKS@@',json.dumps({a:[b,c] for a,b,c in ROWS},ensure_ascii=False).replace('</','<\\/'))
 (d.parent/'terjemahan-jerman-inggris.md').write_text('# Teks Jerman dan terjemahan Inggris\n\n| Deutsch | English | Indonesia |\n|---|---|---|\n'+''.join(f'| {b} | {c} | {a} |\n' for a,b,c in ROWS))
 (d.parent/'index.html').write_text(t)

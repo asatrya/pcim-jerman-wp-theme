@@ -200,7 +200,12 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 .sign .bar{font-size:16px}.sign svg{width:80px}.sign .tab{background-size:calc(100% - 79px) 100%,auto}.sign .tab span{font-size:16px}
 .top .wrap{min-height:74px}.brand .star{width:48px}.top .wrap{gap:10px}.top .brand{font-size:17px;gap:8px}.lang button{min-width:36px}.burger{padding:0 12px}.links,.duo{grid-template-columns:minmax(0,1fr)}}
 .top .brand{white-space:nowrap}
-@media(max-width:400px){.top .wrap{gap:8px}.top .brand{font-size:15px;gap:6px}.top .brand .star{width:40px}.burger{padding:0 9px;font-size:16px}}
+/* ponsel: tombol menu menjadi ikon supaya tiga tombol bahasa muat */
+@media(max-width:480px){.top .wrap{gap:8px}.top .brand{font-size:15px;gap:6px}.top .brand .star{width:40px}
+.burger{flex:none;width:44px;padding:0;font-size:0}.burger::before{content:"";display:block;width:20px;height:14px;margin:auto;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/100% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+.burger[aria-expanded=true]::before{content:"✕";font-size:20px;line-height:20px;height:20px;background:none}}
+@media(max-width:400px){.top .brand .star{width:34px}.lang button{min-width:28px;padding:0;font-size:15px}}
+@media(max-width:350px){.top .brand .star{display:none}}
 /* Cuplikan pengurus di beranda */
 .cards.sekilas{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.cards.sekilas .foto{aspect-ratio:1/1}
 .cards .card p{hyphens:auto;overflow-wrap:break-word}.cards .card p+p{margin-top:0}
@@ -211,7 +216,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>:fir
 <a class="skip" href="#isi">Langsung ke isi</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="#beranda"><span class="star" role="img" aria-label="Lambang Muhammadiyah"></span><span>Muhammadiyah<br>Deutschland e.V</span></a>
-<div class="lang" role="group" aria-label="Pilih bahasa"><button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button></div>
+<div class="lang" role="group" aria-label="Pilih bahasa"><button type="button" data-lang="id" lang="id" aria-label="Bahasa Indonesia">ID</button><button type="button" data-lang="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></div>
 <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Utama"><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#sejarah">Sejarah</a><a href="#pengurus">Pengurus</a><a href="#program">Program &amp; Galeri</a><a class="luar" data-substack>Berita<svg viewBox="0 0 24 24" role="img" aria-label="dibuka di tab baru"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a href="#kontak">Kontak</a></nav>
 </div></header>
@@ -445,15 +450,16 @@ document.querySelectorAll('[data-substack]').forEach(a=>{if(SUBSTACK)a.href=SUBS
 // link ke luar situs dibuka di tab baru
 document.querySelectorAll('a[href^="http"],a[href^="mailto:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 /* ===== Bahasa ===== */
-const DE=@@DE@@;
+const TEKS=@@TEKS@@; // Indonesia: [Deutsch, English]
+const BAHASA=['de','en'];
 let lang='id';
-const tr=s=>lang==='de'&&DE[s]||s;
+const tr=s=>TEKS[s]?.[BAHASA.indexOf(lang)]||s;
 const items=[];
 const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.data.trim()?2:1);
-while(walk.nextNode()){const n=walk.currentNode,s=n.data.trim().replace(/\s+/g,' ');if(DE[s]){const[,x,y]=n.data.match(/^(\s*)[\s\S]*?(\s*)$/);items.push(v=>n.data=x+v+y,s)}}
-for(const at of ['aria-label','alt'])document.querySelectorAll(`[${at}]`).forEach(e=>{const s=e.getAttribute(at);if(DE[s])items.push(v=>e.setAttribute(at,v),s)});
+while(walk.nextNode()){const n=walk.currentNode,s=n.data.trim().replace(/\s+/g,' ');if(TEKS[s]){const[,x,y]=n.data.match(/^(\s*)[\s\S]*?(\s*)$/);items.push(v=>n.data=x+v+y,s)}}
+for(const at of ['aria-label','alt'])document.querySelectorAll(`[${at}]`).forEach(e=>{const s=e.getAttribute(at);if(TEKS[s])items.push(v=>e.setAttribute(at,v),s)});
 const meta=$('meta[name=description]');items.push(v=>meta.content=v,meta.content);
-const setLang=l=>{lang=l==='de'?'de':'id';document.documentElement.lang=lang;
+const setLang=l=>{lang=BAHASA.includes(l)?l:'id';document.documentElement.lang=lang;
 for(let i=0;i<items.length;i+=2)items[i](tr(items[i+1]));
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));};
 /* ===== Galeri: muat bertahap ===== */

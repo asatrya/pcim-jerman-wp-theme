@@ -3,12 +3,13 @@
 | Deutsch | English | Indonesia |
 |---|---|---|
 | Die Muhammadiyah soll überall Herz und Verstand der Menschen erhellen, mit der wahren Lehre des Islam auf der Grundlage von Koran und Sunna. | Muhammadiyah is meant to illuminate people’s hearts and minds everywhere with the true teachings of Islam, based on the Qur’an and Sunnah. | Muhammadiyah diharapkan menyinari hati dan pikiran masyarakat di mana saja dengan ajaran Islam yang benar, berdasarkan Al-Qur’an dan Sunnah. |
-| Der arabische Schriftzug „Muhammadiyah“ im Kreis. | The Arabic lettering "Muhammadiyah" inside the circle. | Tulisan Arab “Muhammadiyah” di dalam lingkaran. |
+| Der arabische Schriftzug „Muhammadiyah“ im Kreis. | The Arabic lettering “Muhammadiyah” inside the circle. | Tulisan Arab “Muhammadiyah” di dalam lingkaran. |
 | Das zweiteilige Glaubensbekenntnis: der Wille, den Glauben an den einen Gott in der Gesellschaft zu stärken und dem Propheten Muhammad zu folgen. | The two testimonies of faith: the resolve to uphold belief in the one God in society and to follow the Prophet Muhammad. | Dua kalimat syahadat: tekad menegakkan kalimat tauhid di tengah masyarakat dan mengikuti Nabi Muhammad. |
 | Zwölf weiße Strahlen | Twelve white rays | Dua belas sinar putih |
 | Daʿwa mit reiner Absicht und reinem Herzen, ohne Eigennutz, allein um Gottes Wohlgefallen zu erlangen. | Da’wa with a clean intention and a pure heart, without self-interest, seeking only God’s pleasure. | Berdakwah dengan niat yang bersih dan hati yang suci, tanpa pamrih, hanya mencari rida Allah. |
 | Die Farbe, die den Gläubigen verheißen ist, die Gutes tun (Koran 55,76; 76,21; 18,31). Später wurde sie auch als frisch, kühl, friedlich, schützend und beruhigend gedeutet. | The colour promised to believers who do good deeds (Qur’an 55:76, 76:21, 18:31). It was later also understood as fresh, cool, peaceful, sheltering and calming to the heart. | Warna yang dijanjikan bagi orang beriman yang beramal saleh (QS Ar-Rahman 76, Al-Insan 21, Al-Kahfi 31). Kemudian dimaknai pula sebagai segar, sejuk, damai, teduh, dan menenteramkan hati. |
 | Noch offen | Not yet filled in | Belum diisi |
+| Platz für Foto | Photo area | Area foto |
 | Zum Inhalt springen | Skip to content | Langsung ke isi |
 | Startseite | Home | Beranda |
 | Über uns | About us | Tentang |
@@ -23,12 +24,12 @@
 | Emblem der Muhammadiyah | Muhammadiyah emblem | Lambang Muhammadiyah |
 | Mehr über uns | More about us | Kenali organisasi |
 | Silhouette bekannter Bauwerke in Köln, Frankfurt, Berlin, München und Hamburg | Silhouette of well-known buildings in Cologne, Frankfurt, Berlin, Munich and Hamburg | Siluet bangunan kota-kota Jerman: Köln, Frankfurt, Berlin, München, dan Hamburg |
-| Der Auslandszweig der Muhammadiyah in Deutschland | Muhammadiyah's overseas branch in Germany | Cabang istimewa Muhammadiyah di Jerman |
+| Der Auslandszweig der Muhammadiyah in Deutschland | Muhammadiyah’s overseas branch in Germany | Cabang istimewa Muhammadiyah di Jerman |
 | Wir fördern Wissenschaft, Toleranz und Völkerverständigung und unterstützen die Integration einer islamischen Gesellschaft, die sich an die Werte des Friedens, des Fortschritts, der Gerechtigkeit und der Menschlichkeit hält. | We promote science, tolerance and understanding between peoples, and support the integration of an Islamic community committed to the values of peace, progress, justice and humanity. | Kami memajukan ilmu pengetahuan, toleransi, dan saling pengertian antarbangsa, serta mendukung integrasi masyarakat Islam yang menjunjung perdamaian, kemajuan, keadilan, dan kemanusiaan. |
 | Zum vollständigen Profil | Read the full profile | Baca profil lengkap |
 | Gründung des PCIM Deutschland am 22. Januar | PCIM Germany is founded on 22 January | PCIM Jerman berdiri pada 22 Januari |
 | Eigene Rechtsform als Muhammadiyah Deutschland e.V. | Legal entity as Muhammadiyah Deutschland e.V. | Berbadan hukum sebagai Muhammadiyah Deutschland e.V. |
-| Gesamte Leitung und alle Bereiche ansehen | See all officers and divisions | Lihat semua pengurus dan majelis |
+| Gesamte Leitung und alle Bereiche ansehen | See all officers and departments | Lihat semua pengurus dan majelis |
 | Bildung | Education | Pendidikan |
 | Über Muhammadiyah Deutschland | About Muhammadiyah Deutschland | Tentang Muhammadiyah Deutschland |
 | Wer wir sind | Who we are | Siapa kami |
@@ -70,7 +71,7 @@
 | Mitglieder | Members | Anggota |
 | Bildung, Wissenschaft und Technologie | Education, science and technology | Pendidikan dan pengembangan iptek |
 | Nachwuchs- und Persönlichkeitsentwicklung | Member and human development | Perkaderan dan pengembangan manusia |
-| Stärkung von Frauen | Women's empowerment | Pemberdayaan perempuan |
+| Stärkung von Frauen | Women’s empowerment | Pemberdayaan perempuan |
 | Wirtschaftliche Förderung | Economic empowerment | Pemberdayaan ekonomi |
 | Öffentlichkeitsarbeit und internationale Zusammenarbeit | Public relations and international cooperation | Hubungan masyarakat dan kerja sama internasional |
 | Nachwuchsförderung | Developing future members | Kaderisasi |
@@ -78,7 +79,7 @@
 | Europaweite Online-Vorträge zum Islam und zum Leben in Europa. | Europe-wide online lectures on Islam and life in Europe. | Pengajian Online Uni-Eropa, dengan tema keislaman dan kehidupan di Eropa. |
 | Die Ein-Euro-Spendenaktion (Gerakan Infaq Satu Euro). | The one-euro donation campaign (Gerakan Infaq Satu Euro). | Gerakan Infaq Satu Euro. |
 | Tapak Suci Deutschland | Tapak Suci Germany | Tapak Suci Jerman |
-| Kampfkunst, die zur Arbeit der Muhammadiyah in Europa beiträgt. | Martial art that contributes to Muhammadiyah's work in Europe. | Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa. |
+| Kampfkunst, die zur Arbeit der Muhammadiyah in Europa beiträgt. | Martial art that contributes to Muhammadiyah’s work in Europe. | Seni bela diri yang turut mengembangkan dakwah Muhammadiyah di Eropa. |
 | Interreligiöser Dialog | Interreligious dialogue | Dialog antaragama |
 | Zusammenarbeit mit lokalen und akademischen Einrichtungen in Deutschland. | Cooperation with local and academic institutions in Germany. | Kerja sama dengan lembaga lokal dan akademik di Jerman. |
 | Bibliothek und Information | Library and information | Pustaka dan informasi |
@@ -220,7 +221,7 @@
 | Der Islam ist eine Religion der Zivilisation. Neben der Festigung von Glaubenslehre, Gottesdienst und Charakter gehört die Erneuerung der weltlichen Angelegenheiten dazu. Grundlage sind Koran 3,104 und 3,110 sowie 2,143. | Islam is a religion of civilisation. Besides strengthening creed, worship and character, renewal extends to worldly affairs. It rests on Qur’an 3:104, 3:110 and 2:143. | Islam adalah agama peradaban. Pembaruan mencakup urusan dunia, di samping peneguhan akidah, ibadah, dan akhlak. Landasannya Surah Ali Imran ayat 104 dan 110 serta Al-Baqarah ayat 143. |
 | Der Weg der Mitte: ein eigenes Profil, ohne andere islamische Bewegungen abzuwerten, und die Pflege von Geschwisterlichkeit, Toleranz und Zusammenwirken. | The middle way: a distinct character without dismissing other Islamic movements, while nurturing brotherhood, tolerance and cooperation. | Bersikap tengahan: memiliki ciri khas tanpa menafikan gerakan Islam lain, dengan merawat ukhuwah, toleransi, dan sinergi. |
 | Zusammengefasst nach | Summarised from | Diringkas dari |
-| „Sejarah Muhammadiyah“ auf muhammadiyah.or.id | "Sejarah Muhammadiyah" on muhammadiyah.or.id | Sejarah Muhammadiyah di muhammadiyah.or.id |
+| „Sejarah Muhammadiyah“ auf muhammadiyah.or.id | “Sejarah Muhammadiyah” on muhammadiyah.or.id | Sejarah Muhammadiyah di muhammadiyah.or.id |
 | Amtseinführung der PRIM Österreich | Inauguration of PRIM Austria | Pengukuhan PRIM Austria |
 | Besuch bei der Zentralleitung der Muhammadiyah | Visit to the Muhammadiyah Central Board | Kunjungan ke Pimpinan Pusat Muhammadiyah |
 | Gruppenfoto | Group photo | Foto bersama |

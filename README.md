@@ -1,6 +1,6 @@
 # Muhammadiyah Deutschland e.V. website
 
-A single-page website (PCIM Jerman) in Indonesian and German, published to
+A single-page website (PCIM Jerman) in Indonesian, German and English, published to
 <https://asatrya.github.io/pcim-jerman-wp-theme/>.
 
 ## Files
@@ -30,7 +30,7 @@ Open the result in a browser (macOS):
 open index.html
 ```
 
-Add `?lang=de` to the address, or use the language buttons, to check the German version.
+Add `?lang=de` or `?lang=en` to the address, or use the language buttons, to check the German and English versions.
 
 ## Edit
 
@@ -43,15 +43,15 @@ holds one text in three languages:
 Indonesia | Deutsch | English
 ```
 
-The page finds the German text by matching the Indonesian text exactly. So:
+The page finds the German and English text by matching the Indonesian text exactly. So:
 
 - When you change Indonesian text in the template, change the first column of its line too.
-- When you add text, add a line for it. Without one, it stays Indonesian in the German version.
+- When you add text, add a line for it. Without one, it stays Indonesian in the other versions.
 - A tag inside a sentence (`<b>`, `<a>`, ...) splits it into pieces. Each piece needs its own line.
 - Do not use ` | ` inside a text, because it separates the columns. The build stops if a line does not have three columns.
 
-The page itself uses Indonesian and German only. The English column appears in
-`terjemahan-jerman-inggris.md`.
+The build also writes the German and English texts side by side to
+`terjemahan-jerman-inggris.md`, for review.
 
 ### Leadership, departments and newsletter
 
