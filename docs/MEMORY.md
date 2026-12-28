@@ -1,19 +1,25 @@
 # Project Memory
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 ## Status
 
 - The prototype is complete and published on GitHub Pages.
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
-- TASK-030 and TASK-031 are not started. The live site has not been touched.
-- The GitHub workflow `package.yml` has never run. The test suites have not been run together on the final code.
+- TASK-030 passed on 2026-12-29 on a clean ZIP install.
+- TASK-031 is not started. The live site has not been touched.
+- The GitHub workflow `package.yml` has never run.
 
 ## Next Step
 
-1. Run `docs/TEST_PLAN.md` (TASK-030) on a clean install from the ZIP files.
-2. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
+1. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
+
+## Running the Test Suites
+
+- The suites need different site states, which not every file says: `tests/tema-dasar` needs a site without imported content (on an imported site, 3 tests fail and 1 class is skipped), `tests/bahasa` and `tests/galeri` need the import, `tests/impor` needs a fresh site.
+- Use Python 3.10 or newer. With the Python 3.9 of macOS, `tests/artikel-404` leaves its test posts and must-use plugin behind. `impor`, `pengaturan` and `pola` clean up the same way (not checked).
+- A front page that lists latest posts (before the import) has no "/page/N/". Polylang adds `post_type=post` to the query of `/de/` and `/en/`, so `inc/fallback.php` reads the post type that the URL asks for, not the query.
 
 ## Open Defects
 

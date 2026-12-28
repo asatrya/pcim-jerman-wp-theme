@@ -283,6 +283,7 @@ class NotFound(Base):
 
     def test_lists_and_further_pages_are_closed(self):
         self.each([("/?post_type=attachment", "id"), ("/de/?post_type=attachment", "de"), ("/?post_type=post", "id"),
+                   ("/de/?post_type=post", "de"), ("/en/?post_type=post", "en"),
                    ("/page/2/", "id"), ("/en/page/2/", "en"), (path_of("laman-de") + "page/2/", "de")])
 
     def test_drafted_page_is_gone(self):
@@ -295,6 +296,26 @@ class NotFound(Base):
     def test_removed_sitemaps(self):
         self.each([("/wp-sitemap-users-1.xml", "id"), ("/wp-sitemap-taxonomies-category-1.xml", "id"),
                    ("/?sitemap=users", "id")])
+
+
+class LatestPostsFront(Base):
+    """A front page that lists the latest posts, as on a site before the import."""
+
+    def test_the_language_homes_answer_and_the_lists_are_closed(self):
+        front = wp("eval", "echo get_option( 'show_on_front' ) . ' ' . (int) get_option( 'page_on_front' );").split()
+        show = ("update_option( 'show_on_front', '%s' ); update_option( 'page_on_front', %s );"
+                " PLL()->model->clean_languages_cache();")
+        self.addCleanup(wp, "eval", show % tuple(front))
+        wp("eval", show % ("posts", 0))
+        for lang, path in HOMES.items():
+            with self.subTest(path=path):
+                r = get(path)
+                self.assertEqual((r.status, r.lang), (200, lang))
+        # Only the status: after an import, the home button still names the page "beranda".
+        for lang, path in HOMES.items():
+            with self.subTest(path=f"{path}?post_type=post"):
+                r = get(f"{path}?post_type=post")
+                self.assertEqual((r.status, r.lang, r.headers.get("Location")), (404, lang, None))
 
 
 class NeverRedirect(Base):

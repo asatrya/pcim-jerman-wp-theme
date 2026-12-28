@@ -33,10 +33,12 @@ function mude_buang_peta_situs( $penyedia, string $nama ) {
  * not even to a page with a similar slug, a new slug, another language or the login.
  */
 function mude_tutup_url(): void {
-	global $wp_query;
+	global $wp, $wp_query;
 	if ( is_archive() || is_search() || is_feed() || is_attachment() || $wp_query->is_posts_page
-		|| ( is_home() && get_query_var( 'post_type' ) ) // Lists by "?post_type=".
-		|| ( is_singular() && get_query_var( 'paged' ) > 1 ) // A static front page answers any "/page/N/".
+		// Lists by "?post_type=". Only what the URL asks counts: Polylang adds a post type to "/de/".
+		|| ( isset( $wp->query_vars['post_type'] ) && ! is_singular() )
+		// No page has further pages: "/page/N/". A sitemap counts its own pages this way.
+		|| ( ( is_singular() || is_home() ) && ! get_query_var( 'sitemap' ) && get_query_var( 'paged' ) > 1 )
 		|| mude_bahasa_keliru()
 		|| in_array( get_query_var( 'sitemap' ), array( 'users', 'taxonomies' ), true ) ) {
 		$wp_query->set_404();

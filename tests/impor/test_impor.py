@@ -591,7 +591,9 @@ class AfterTheEditorsWork(unittest.TestCase):
             }
             $page = static fn( $slug ) => get_page_by_path( $slug )->ID;
             wp_update_post( array( 'ID' => $page( 'tentang' ), 'post_title' => 'Diubah editor', 'post_name' => 'profil',
-                'post_content' => 'Teks editor' ) );
+                // A change of text only: an Editor cannot change the blocks of the page.
+                'post_content' => wp_slash( preg_replace( '/(<p[^>]*>)/', '$1Teks editor ',
+                    get_post( $page( 'tentang' ) )->post_content, 1 ) ) ) );
             wp_trash_post( $page( 'sejarah' ) );
             wp_delete_post( $page( 'kontak' ), true );
             wp_delete_attachment( get_posts( array( 'post_type' => 'attachment', 'numberposts' => 1,

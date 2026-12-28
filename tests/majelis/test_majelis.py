@@ -583,7 +583,7 @@ class Access(unittest.TestCase):
             self.assertEqual(status, 404, path)
             self.assertNotIn(CHAIR_TAG, page, path)
         for path, control in ((f"/?mude_majelis={self.pid}", "</html>"), (f"/?s={TAG}", "</html>"),
-                              ("/?post_type=mude_majelis", "</html>"), ("/?feed=rss2&post_type=mude_majelis", "<rss"),
+                              ("/?post_type=mude_majelis", "</html>"), ("/?feed=rss2&post_type=mude_majelis", "Halaman tidak ditemukan"),
                               ("/?rest_route=/", "routes"), ("/?sitemap=index", "<sitemapindex"),
                               (f"/?rest_route=/wp/v2/search&search={TAG}", "[]")):
             _, page = visitor.request(path)
