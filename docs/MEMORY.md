@@ -9,7 +9,7 @@ Last updated: 2026-12-29
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 passed on 2026-12-29 on a clean ZIP install.
 - TASK-031 is not started. The live site has not been touched.
-- The GitHub workflow `package.yml` has never run.
+- The GitHub workflow `package.yml` runs on pull requests and passed on PR #1. It has not run for a `v*` tag.
 
 ## Next Step
 
