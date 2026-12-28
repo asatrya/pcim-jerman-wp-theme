@@ -1,0 +1,88 @@
+<?php
+/**
+ * The 404 and article fallbacks (ADR-007): their title, and the URLs that the site does not have.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_filter( 'comments_open', '__return_false' );
+add_filter( 'pings_open', '__return_false' );
+// The "?p=<id>" shortlink of a page answers 404, so it is not advertised.
+remove_action( 'wp_head', 'wp_shortlink_wp_head', 10 );
+remove_action( 'template_redirect', 'wp_shortlink_header', 11 );
+remove_action( 'wp_head', 'feed_links_extra', 3 ); // It would link feeds that answer 404.
+add_filter( 'wp_sitemaps_add_provider', 'mude_buang_peta_situs', 10, 2 );
+// Priority 1: before Polylang (4) and WordPress (10) redirect.
+add_action( 'template_redirect', 'mude_tutup_url', 1 );
+add_filter( 'document_title_parts', 'mude_judul_404' );
+
+/**
+ * Removes the sitemaps that list URLs which answer 404.
+ *
+ * @param WP_Sitemaps_Provider|false $penyedia Sitemap provider.
+ * @param string                     $nama     Name of the provider.
+ * @return WP_Sitemaps_Provider|false
+ */
+function mude_buang_peta_situs( $penyedia, string $nama ) {
+	return in_array( $nama, array( 'users', 'taxonomies' ), true ) ? false : $penyedia;
+}
+
+/**
+ * Answers 404 for archives, author pages, search, feeds, attachment pages and the removed sitemaps:
+ * the site has none of them, and they would show user names. No 404 URL may redirect (ADR-008),
+ * not even to a page with a similar slug, a new slug, another language or the login.
+ */
+function mude_tutup_url(): void {
+	global $wp_query;
+	if ( is_archive() || is_search() || is_feed() || is_attachment() || $wp_query->is_posts_page
+		|| ( is_home() && get_query_var( 'post_type' ) ) // Lists by "?post_type=".
+		|| ( is_singular() && get_query_var( 'paged' ) > 1 ) // A static front page answers any "/page/N/".
+		|| mude_bahasa_keliru()
+		|| in_array( get_query_var( 'sitemap' ), array( 'users', 'taxonomies' ), true ) ) {
+		$wp_query->set_404();
+		$wp_query->is_feed = false; // set_404() keeps it.
+		status_header( 404 );
+		nocache_headers();
+		// WordPress has already announced the content type of a feed.
+		header( 'Content-Type: ' . get_option( 'html_type' ) . '; charset=' . get_option( 'blog_charset' ) );
+		header_remove( 'ETag' );
+	}
+	if ( ! is_404() ) {
+		return;
+	}
+	$wp_query->is_embed = false; // Or ".../embed/" shows the embed page of WordPress.
+	// Without this, "?author=1" would still redirect to the URL with the user name.
+	remove_action( 'template_redirect', 'redirect_canonical' );
+	remove_action( 'template_redirect', 'wp_old_slug_redirect' );
+	remove_action( 'template_redirect', 'wp_redirect_admin_locations', 1000 ); // "/login" and "/admin".
+	add_filter( 'pll_check_canonical_url', '__return_false' );
+}
+
+/**
+ * Tells whether the URL asks for a page or article in a language it is not written in.
+ */
+function mude_bahasa_keliru(): bool {
+	if ( ! function_exists( 'pll_get_post_language' ) || ! is_singular() ) {
+		return false;
+	}
+	$id     = get_queried_object_id();
+	$bahasa = pll_get_post_language( $id );
+	if ( ! $bahasa || mude_bahasa() === $bahasa || ( is_preview() && current_user_can( 'edit_post', $id ) ) ) {
+		return false;
+	}
+	// The shortlinks of WordPress ("/?p=1") name no language: they keep their redirect.
+	return 'id' !== mude_bahasa() || ! ( isset( $_GET['p'] ) || isset( $_GET['page_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+}
+
+/**
+ * Page title of the 404 page. WordPress has its own, which needs a language pack.
+ *
+ * @param array<string,string> $bagian Title parts.
+ * @return array<string,string>
+ */
+function mude_judul_404( array $bagian ): array {
+	if ( is_404() ) {
+		$bagian['title'] = mude_teks( 'Halaman tidak ditemukan' );
+	}
+	return $bagian;
+}

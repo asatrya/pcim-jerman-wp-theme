@@ -24,12 +24,12 @@ jobs:
           python-version: "3.13"
 
       - name: Build index.html
-        run: python src/build.py
+        run: python prototype/src/build.py
 
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html galeri _site/
+          cp -r prototype/index.html prototype/galeri _site/
 
       - uses: actions/upload-pages-artifact@v5
         with:
