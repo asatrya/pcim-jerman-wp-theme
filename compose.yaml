@@ -1,0 +1,106 @@
+name: mude
+
+x-wordpress-env: &wordpress-env
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
+  WORDPRESS_DEBUG: "1"
+  WORDPRESS_CONFIG_EXTRA: |
+    define( 'WP_DEBUG_LOG', true );
+    define( 'WP_DEBUG_DISPLAY', false );
+    define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    define( 'AUTOMATIC_UPDATER_DISABLED', true );
+
+services:
+  db:
+    image: mariadb:11.4
+    entrypoint: ["bash", "/skrip/db.sh"]
+    # MariaDB 11.4 creates an RSA key at every start. That is slow under emulation, and nothing here needs it.
+    command: ["--skip-ssl"]
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
+      MARIADB_ROOT_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
+      MUDE_PROJECT: ${COMPOSE_PROJECT_NAME}
+    volumes:
+      - db:/var/lib/mysql
+      - ./bin/docker:/skrip:ro
+    healthcheck:
+      # Logs in over TCP, as WordPress does. Only a finished setup has this user and database.
+      test: ["CMD-SHELL", "test ! -e /var/lib/mysql/.mude-setup-unfinished && MYSQL_PWD=\"$$MARIADB_PASSWORD\" mariadb --skip-ssl -h127.0.0.1 -u\"$$MARIADB_USER\" -e 'SELECT 1' \"$$MARIADB_DATABASE\""]
+      interval: 5s
+      timeout: 30s
+      retries: 30
+      # The first setup takes minutes on a slow machine. Failures in this time do not count.
+      start_period: 10m
+
+  web:
+    image: wordpress:php8.5-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *wordpress-env
+    ports:
+      - "127.0.0.1:${MUDE_PORT:-8088}:80"
+    volumes:
+      - wordpress:/var/www/html
+      - ./wp-content/themes/mude:/var/www/html/wp-content/themes/mude:ro
+      - ./wp-content/plugins/mude-core:/var/www/html/wp-content/plugins/mude-core:ro
+      # The ZIP holds these photos too: bin/paket.sh adds them.
+      - ./prototype/galeri:/var/www/html/wp-content/plugins/mude-core/data/galeri:ro
+    configs:
+      - source: php
+        target: /usr/local/etc/php/conf.d/zz-mude.ini
+    healthcheck:
+      # A static file: WordPress may not be installed yet.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/license.txt"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  cli:
+    image: wordpress:cli-php8.5
+    # www-data is 33 in the Apache image and 82 in this Alpine image. Both write to the same volume.
+    user: "33:33"
+    # Stays up, so that a WP-CLI call is an exec and not a new container.
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      <<: *wordpress-env
+      HOME: /tmp
+      MUDE_URL: http://localhost:${MUDE_PORT:-8088}
+      MUDE_ADMIN_PASSWORD: ${MUDE_ADMIN_PASSWORD:?run bin/mulai.sh}
+      MUDE_EDITOR_PASSWORD: ${MUDE_EDITOR_PASSWORD:?run bin/mulai.sh}
+    volumes:
+      - wordpress:/var/www/html
+      - ./wp-content/themes/mude:/var/www/html/wp-content/themes/mude:ro
+      - ./wp-content/plugins/mude-core:/var/www/html/wp-content/plugins/mude-core:ro
+      # The ZIP holds these photos too: bin/paket.sh adds them.
+      - ./prototype/galeri:/var/www/html/wp-content/plugins/mude-core/data/galeri:ro
+      - ./bin/docker:/skrip:ro
+    configs:
+      - source: php-cli
+        target: /usr/local/etc/php/conf.d/zz-mude.ini
+
+configs:
+  php:
+    content: |
+      opcache.revalidate_freq=0
+      upload_max_filesize=32M
+      post_max_size=32M
+  # Caches compiled code between WP-CLI calls. Without it every call takes several seconds under emulation.
+  php-cli:
+    content: |
+      opcache.enable_cli=1
+      opcache.file_cache=/tmp
+      opcache.file_cache_only=1
+      opcache.revalidate_freq=0
+
+volumes:
+  db:
+  wordpress:

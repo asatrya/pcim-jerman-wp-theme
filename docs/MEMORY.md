@@ -1,0 +1,67 @@
+# Project Memory
+
+Last updated: 2026-12-29
+
+## Status
+
+- The prototype is complete and published on GitHub Pages.
+- The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
+- TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
+- TASK-030 passed on 2026-12-29 on a clean ZIP install.
+- TASK-031 is not started. The live site has not been touched.
+- The GitHub workflow `package.yml` has never run.
+
+## Next Step
+
+1. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
+
+## Running the Test Suites
+
+- The suites need different site states, which not every file says: `tests/tema-dasar` needs a site without imported content (on an imported site, 3 tests fail and 1 class is skipped), `tests/bahasa` and `tests/galeri` need the import, `tests/impor` needs a fresh site.
+- Use Python 3.10 or newer. With the Python 3.9 of macOS, `tests/artikel-404` leaves its test posts and must-use plugin behind. `impor`, `pengaturan` and `pola` clean up the same way (not checked).
+- A front page that lists latest posts (before the import) has no "/page/N/". Polylang adds `post_type=post` to the query of `/de/` and `/en/`, so `inc/fallback.php` reads the post type that the URL asks for, not the query.
+
+## Open Defects
+
+- Photos: an animated PNG keeps only its first frame. A truncated JPEG is accepted, with the missing part blank.
+- Photos without Imagick: a PNG about 200000 pixels wide still crashes. A locked `memory_limit` makes answers near the limit vary. The first upload after a restart, and a second large photo in one WP-CLI run, can be rejected.
+- Departments: bulk publish gives no reason for a draft. `<` or `>` in the member list merges lines. A very long name is lost without a message. A password-protected entry is still shown.
+- Settings: text such as `<mail@example.org>` or `%20` is removed from the fields.
+- Board: a role typed only in Indonesian gets no hint to add German and English. Editors see the legal-data warning, which they cannot fix.
+- Languages: the import screen uses English Polylang names, which differ in an Indonesian wp-admin. A drafted front page gives 404 for its language.
+- Pages: an Editor can still change a locked page with hand-made REST markup inside a block. Retyping a link inside running text (Kontak, Sejarah) can remove the link.
+- Without `mude-core`, some texts read "masa khidmat ." and data headings are empty.
+
+## For the Owner to Decide
+
+- Editors can draft, trash or password-protect pages, which gives 404 for visitors.
+- Editors can store scripts in page content (WordPress default for Editors).
+
+## Not Tested
+
+- iOS Safari (Xcode is not installed), Safari, Firefox and real devices.
+- ImageMagick 6, real phone photos and upload time on real hosting.
+- The real hosting, its cache, and the old site with JNews, Elementor and GTranslate.
+
+## Facts About the Live Site (checked 2026-12-28 from public pages)
+
+- WordPress with the JNews theme, Elementor and GTranslate
+- 36 published pages, 103 media files, no published posts
+- About 15 pages are empty or hold only leftover text
+- Some pages were edited in November 2026, so other people still work on it
+
+## Open Items
+
+- Does the hosting plan include staging?
+- Current editors still need to be told about the replacement.
+- Impressum data: Vorstand names in the register, register court and number, person responsible for the content
+- Privacy page: the hosting provider and other missing details
+- Backup administrator
+- Confirm the translated slugs. Only the slugs of Tentang were agreed. The others are built and can still change
+
+## Do Not Forget
+
+- The repository is public.
+- `photos/` holds original photos and stays local.
+- A push to `main` deploys the prototype.
+- The editor lock uses a WordPress internal filter (`__unstable`). After a WordPress update, run `tests/pola/uji_browser.js` and `tests/pola/uji_acak.js` again. Both passed on WordPress 7.2.

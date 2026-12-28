@@ -1,0 +1,233 @@
+# Decisions
+
+All decisions were accepted by the owner on 2026-12-28, in a planning session for the WordPress conversion. Add new ones at the end. To change one, add a new decision that replaces it.
+
+## ADR-001: Replace the current theme on muhammadiyah.de
+
+Status: Accepted
+
+**Context:** The association already runs WordPress there with JNews, Elementor and GTranslate.
+
+**Decision:** The new theme replaces JNews on the existing installation. It is built and tested locally first, then on staging.
+
+**Alternatives:**
+
+- New WordPress installation: a second site to maintain and a domain move
+
+**Consequences:** The domain and hosting stay. The old setup must be retired carefully.
+
+**Revisit when:** The hosting cannot run the theme.
+
+## ADR-002: Editors change content, the design stays locked
+
+Status: Accepted
+
+**Context:** The prototype needs a code change for every edit. Editors are not technical.
+
+**Decision:** Editors change routine data and page text in wp-admin. Layout and design stay in code.
+
+**Alternatives:**
+
+- Code only: little gain over GitHub Pages
+- Free layout editing: the design breaks easily
+
+**Consequences:** Layout changes need a developer.
+
+**Revisit when:** Editors regularly need new page layouts.
+
+## ADR-003: Match the prototype 1:1
+
+Status: Accepted
+
+**Context:** The design and text are already approved.
+
+**Decision:** Convert without redesign. Only technical changes are allowed: real URLs and self-hosted fonts. The resulting small differences are listed in `docs/PRD.md`.
+
+**Alternatives:**
+
+- Redesign during the conversion: no fixed reference to test against
+
+**Consequences:** Design wishes wait until after launch.
+
+**Revisit when:** The site is live.
+
+## ADR-004: Hybrid theme
+
+Status: Accepted
+
+**Context:** The layout must be locked, the text editable, and the header and footer translated.
+
+**Decision:** PHP templates for header, footer and layout. The block editor with locked patterns for page text.
+
+**Alternatives:**
+
+- Full block theme: translating template parts [needs Polylang Pro](https://polylang.pro/doc/site-editor/)
+- Elementor: the design is easy to change by accident, and the site depends on the plugin
+
+**Consequences:** Header and footer changes need code.
+
+**Revisit when:** Polylang Pro is bought, or editors need the Site Editor.
+
+## ADR-005: Polylang free, with a URL per language
+
+Status: Accepted
+
+**Context:** The prototype swaps text in the browser, so search engines see one URL. Reviewed translations exist.
+
+**Decision:** Indonesian at `/`, German at `/de/`, English at `/en/`, with translated slugs. A missing translation leads to that language's home page. The URL alone decides the language: no cookie and no automatic redirect.
+
+**Alternatives:**
+
+- GTranslate: machine translation instead of the reviewed text
+- German as default: only better if the main audience is the German public
+
+**Consequences:** Each page has three versions to maintain. The site does not remember the visitor's language.
+
+**Revisit when:** The main audience changes, or a needed feature exists only in Polylang Pro.
+
+## ADR-006: Structured data in the plugin mude-core
+
+Status: Accepted
+
+**Context:** Board, departments and gallery must survive a later theme change.
+
+**Decision:** A small companion plugin holds this data and its forms, plus the term of office and legal data. No ACF Pro. Only the current board is kept; the term is one setting.
+
+**Alternatives:**
+
+- Data in the theme: lost from view when the theme changes
+- ACF Pro: a paid dependency
+
+**Consequences:** We maintain our own forms. There is no history of earlier boards.
+
+**Revisit when:** The association wants an archive of boards.
+
+## ADR-007: News stays on Substack
+
+Status: Accepted
+
+**Context:** The newsletter already runs on Substack.
+
+**Decision:** "Berita" links to Substack. The theme has only a simple article template as a fallback.
+
+**Alternatives:**
+
+- News in WordPress: a second channel to maintain
+
+**Consequences:** News articles do not bring visitors directly to the site.
+
+**Revisit when:** The association wants to publish articles on its own site.
+
+## ADR-008: Old pages become drafts and old URLs return 404
+
+Status: Accepted
+
+**Context:** The old site has 36 pages, many of them empty.
+
+**Decision:** All old pages become drafts, including Anggaran Dasar, Anggaran Rumah Tangga and Sang Surya. Nothing is deleted. Old URLs are not redirected.
+
+**Alternatives:**
+
+- 301 redirects to matching pages: recommended at first, declined by the owner
+- Keep the unique documents online: declined by the owner
+
+**Consequences:** Old links and search results stop working. The content can be restored from the drafts.
+
+**Revisit when:** Visitors or partners miss old pages after launch.
+
+## ADR-009: Placeholders for missing legal data
+
+Status: Accepted
+
+**Context:** Impressum and privacy data are incomplete.
+
+**Decision:** The site may launch with placeholders. They read "Belum diisi", never a value that looks real, and wp-admin shows a warning.
+
+**Alternatives:**
+
+- Block the launch until the data is complete: declined by the owner
+
+**Consequences:** The launch does not wait for the data. An incomplete Impressum is a legal risk in Germany.
+
+**Revisit when:** The data is available: fill it in at once.
+
+## ADR-010: One-time import, then WordPress owns the content
+
+Status: Accepted
+
+**Context:** The text in three languages, the board data and 34 photos already exist in the prototype.
+
+**Decision:** The button "Impor isi awal" imports them. It never overwrites existing content. Afterwards WordPress is the source of truth.
+
+**Alternatives:**
+
+- Manual entry: slow and prone to errors
+- Keep syncing from the repository: would overwrite the editors' work
+
+**Consequences:** Later changes in the prototype do not reach the site.
+
+**Revisit when:** None expected.
+
+## ADR-011: Manual ZIP deployment and staged cutover
+
+Status: Accepted
+
+**Context:** Updates will be rare, and the repository is public.
+
+**Decision:** GitHub Actions builds ZIP files and the administrator uploads them. Order: Docker, backup, staging or a site copy in Docker, owner approval, live. The old theme and plugins are deleted after 30 days without problems.
+
+**Alternatives:**
+
+- Automatic SFTP deployment: needs server access stored in GitHub
+
+**Consequences:** Each release needs a manual step.
+
+**Revisit when:** Updates become frequent.
+
+## ADR-012: Editor role for the board
+
+Status: Accepted
+
+**Context:** Several board members will edit the site.
+
+**Decision:** Board members are Editors. Only the owner and one backup are Administrators.
+
+**Alternatives:**
+
+- Administrator for everyone: too many people could break the site
+
+**Consequences:** Theme, plugin and settings changes go through the administrators.
+
+**Revisit when:** The responsibilities change.
+
+## ADR-013: No blurring or consent checkbox for new photos
+
+Status: Accepted
+
+**Context:** Faces in the existing gallery photos are blurred.
+
+**Decision:** New photos do not have to be blurred and the form has no consent checkbox. Existing photos keep the blurred versions. Resizing and removing location data are automatic.
+
+**Alternatives:**
+
+- Required checkbox for blurring or consent: declined by the owner
+
+**Consequences:** Uploading is simple. The uploader is responsible for permission from the people shown.
+
+**Revisit when:** Someone objects to a photo.
+
+## ADR-014: Keep one repository, prototype as reference
+
+Status: Accepted
+
+**Context:** The repository is already named `pcim-jerman-wp-theme`.
+
+**Decision:** Theme and plugin go into `wp-content/`, the prototype moves to `prototype/`. GitHub Pages stays on until launch and is then turned off.
+
+**Alternatives:**
+
+- Separate repository: splits the reference from the code
+
+**Consequences:** The build and workflow paths change with the move.
+
+**Revisit when:** The theme or plugin is used by another site.

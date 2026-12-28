@@ -1,0 +1,208 @@
+"""Checks of the theme and plugin ZIP files and of the workflow that builds them.
+
+Run: python3 tests/paket/test_paket.py
+"""
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKFLOW = ROOT / ".github/workflows/package.yml"
+THEME = "wp-content/themes/mude"
+PLUGIN = "wp-content/plugins/mude-core"
+
+# Stands in for PHP, so the result does not depend on the machine.
+FAKE_PHP = """#!/bin/sh
+[ "$1" = "-l" ] || exit 0
+if grep -q SYNTAX_ERROR "$2"; then echo "Errors parsing $2"; exit 255; fi
+"""
+
+
+class Repo(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name)
+        self.repo = self.temp / "repo"
+        shutil.copytree(ROOT / "bin", self.repo / "bin")
+        php = self.temp / "path/php"
+        php.parent.mkdir()
+        php.write_text(FAKE_PHP)
+        php.chmod(0o755)
+
+    def write(self, path, text=""):
+        target = self.repo / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text)
+        return target
+
+    def small_source(self):
+        self.write(f"{THEME}/style.css", "/*\nTheme Name: Mude\nVersion: 1.2.3\n*/\n")
+        self.write(f"{THEME}/index.php", "<?php\n")
+        self.write(f"{PLUGIN}/mude-core.php", "<?php\n/**\n * Version: 1.2.3\n */\n")
+        self.write(f"{PLUGIN}/includes/foto.php", "<?php\n")
+        self.write("prototype/galeri/2026-01-01-01-a.webp", "foto")
+
+    def build(self):
+        path = f"{self.temp / 'path'}{os.pathsep}{os.environ['PATH']}"
+        return subprocess.run(
+            ["bash", "bin/paket.sh"], cwd=self.repo, env={**os.environ, "PATH": path},
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60,
+        )
+
+    def names(self, package):
+        with zipfile.ZipFile(self.repo / "dist" / package) as opened:
+            return opened.namelist()
+
+    def zips(self):
+        return sorted(p.name for p in self.repo.glob("dist/*"))
+
+
+class Contents(Repo):
+    def test_only_production_files_are_packed(self):
+        self.small_source()
+        for path in ("assets/huruf.woff2", "theme.json", "LICENSE",
+                     ".DS_Store", ".git/config", ".env", "README.md", "skrip.js.map",
+                     "alat.py", "tests/uji.php", "node_modules/x/x.js", "__pycache__/a.pyc"):
+            self.write(f"{THEME}/{path}")
+        for path in (".htaccess", "includes/.rahasia.php", "tests/uji.php", "data/awal.json"):
+            self.write(f"{PLUGIN}/{path}")
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(sorted(self.names("mude.zip")), [
+            "mude/LICENSE", "mude/assets/huruf.woff2", "mude/index.php",
+            "mude/style.css", "mude/theme.json",
+        ])
+        self.assertEqual(sorted(self.names("mude-core.zip")), [
+            "mude-core/data/awal.json", "mude-core/data/galeri/2026-01-01-01-a.webp",
+            "mude-core/includes/foto.php", "mude-core/mude-core.php",
+        ])
+
+    def test_real_source_gives_two_installable_packages(self):
+        ignore = shutil.ignore_patterns(".DS_Store")
+        shutil.copytree(ROOT / "wp-content", self.repo / "wp-content", ignore=ignore)
+        shutil.copytree(ROOT / "prototype/galeri", self.repo / "prototype/galeri", ignore=ignore)
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertEqual(self.zips(), ["mude-core.zip", "mude.zip"])
+        for package, folder, source, needed in (
+            ("mude.zip", "mude", THEME, {"mude/style.css", "mude/index.php", "mude/functions.php"}),
+            ("mude-core.zip", "mude-core", PLUGIN,
+             {"mude-core/mude-core.php", "mude-core/includes/bahasa.php"}),
+        ):
+            with self.subTest(package), zipfile.ZipFile(self.repo / "dist" / package) as opened:
+                self.assertIsNone(opened.testzip())
+                names = opened.namelist()
+                self.assertLessEqual(needed, set(names))
+                self.assertEqual(len(names), len(set(names)))
+                for name in names:
+                    self.assertTrue(name.startswith(f"{folder}/"), name)
+                    self.assertNotIn("/.", name)
+                    self.assertNotRegex(name, r"\.(md|py|pyc|map|sh)$|/(tests|node_modules)/")
+                    inner = name.split("/", 1)[1]
+                    original = (ROOT / "prototype/galeri" / Path(inner).name
+                                if inner.startswith("data/galeri/") else ROOT / source / inner)
+                    self.assertEqual(opened.read(name), original.read_bytes(), name)
+                if folder == "mude-core":
+                    self.assertEqual(sum(n.startswith("mude-core/data/galeri/") for n in names), 34)
+
+    def test_same_source_gives_same_bytes(self):
+        self.small_source()
+        builds = []
+        for stamp, mode in ((1_000_000_000, 0o600), (1_700_000_000, 0o755)):
+            for path in (self.repo / "wp-content").rglob("*.*"):
+                if path.is_file():
+                    path.chmod(mode)
+                    os.utime(path, (stamp, stamp))
+            self.assertEqual(self.build().returncode, 0)
+            builds.append([(self.repo / "dist" / n).read_bytes() for n in ("mude.zip", "mude-core.zip")])
+        self.assertEqual(builds[0], builds[1])
+
+
+class Failures(Repo):
+    def setUp(self):
+        super().setUp()
+        self.small_source()
+        self.assertEqual(self.build().returncode, 0)
+        self.assertEqual(self.zips(), ["mude-core.zip", "mude.zip"])
+
+    def assert_stops(self, *messages):
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        for message in messages:
+            self.assertIn(message, result.stdout)
+        self.assertEqual(self.zips(), [], "an old package is left in dist/")
+
+    def test_php_syntax_errors_are_all_listed(self):
+        # More files than parallel checks, so a check that stops early misses some.
+        broken = [f"{folder}/salah{i}.php" for folder in (THEME, PLUGIN) for i in range(12)]
+        for path in broken:
+            self.write(path, "SYNTAX_ERROR")
+        self.assert_stops(*broken)
+
+    def test_missing_gallery_photos(self):
+        shutil.rmtree(self.repo / "prototype")
+        self.assert_stops("no files", "galeri")
+
+    def test_missing_theme_version(self):
+        self.write(f"{THEME}/style.css", "/*\nTheme Name: Mude\nVersion:\n*/\n")
+        self.assert_stops("no version", "style.css")
+
+    def test_missing_plugin_version(self):
+        self.write(f"{PLUGIN}/mude-core.php", "<?php\n/**\n * Plugin Name: Mude Core\n */\n")
+        self.assert_stops("no version", "mude-core.php")
+
+    def test_missing_header_file(self):
+        (self.repo / THEME / "style.css").unlink()
+        self.assert_stops("style.css")
+
+    def test_unknown_file_type_in_the_theme(self):
+        self.write(f"{THEME}/cadangan.sql")
+        self.assert_stops("unknown file type", "cadangan.sql")
+
+    def test_unknown_file_type_in_the_plugin(self):
+        self.write(f"{PLUGIN}/data/cadangan.zip")
+        self.assert_stops("unknown file type", "cadangan.zip")
+
+    def test_symbolic_link(self):
+        secret = self.write("rahasia.txt", "x")
+        (self.repo / THEME / "tautan.txt").symlink_to(secret)
+        self.assert_stops("symbolic link", "tautan.txt")
+
+
+class Workflow(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        cls.text = re.sub(r"(?m)^\s*#.*\n", "", text)
+
+    def test_does_not_run_on_a_push_to_a_branch(self):
+        triggers = re.search(r"(?ms)^on:\n(.*?)^\S", self.text)[1]
+        self.assertEqual(
+            [line.strip() for line in triggers.splitlines() if line.strip()],
+            ["pull_request:", "push:", 'tags: ["v*"]', "workflow_dispatch:"],
+        )
+
+    def test_can_only_read(self):
+        self.assertEqual(re.findall(r"(?m)^( *)permissions:\n((?:\1 +.*\n)+)", self.text),
+                         [("", "  contents: read\n")])
+        self.assertNotRegex(self.text, r"write|secrets\.|deploy|environment:")
+
+    def test_uploads_each_package_without_a_second_zip(self):
+        uploads = re.findall(r"uses: actions/upload-artifact@v(\d+)\n\s+with:\n((?: {10}.*\n?)+)", self.text)
+        self.assertEqual(len(uploads), 2)
+        for (version, inputs), path in zip(uploads, ("dist/mude.zip", "dist/mude-core.zip")):
+            self.assertGreaterEqual(int(version), 7)
+            self.assertEqual(
+                {line.strip() for line in inputs.splitlines() if line.strip()},
+                {f"path: {path}", "archive: false", "if-no-files-found: error"},
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
