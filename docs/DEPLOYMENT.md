@@ -12,7 +12,7 @@ GitHub Actions builds one ZIP for the theme and one for the plugin. The administ
 
 ### Get the ZIP files
 
-`.github/workflows/paket.yml` builds them for every pull request, for every tag that starts with `v`, and on demand. It deploys nothing.
+`.github/workflows/package.yml` builds them for every pull request, for every tag that starts with `v`, and on demand. It deploys nothing.
 
 1. Raise `Version` in `wp-content/themes/mude/style.css` and `wp-content/plugins/mude-core/mude-core.php`, so that wp-admin shows which version is installed.
 2. On GitHub, open **Actions > Build theme and plugin packages** and select the run. Sign in first: GitHub offers artifacts only to signed-in users.

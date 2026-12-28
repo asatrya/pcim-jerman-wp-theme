@@ -9,7 +9,7 @@ Last updated: 2026-12-28
 - TASK-001 to 003, 010 to 014, 020 and 022 to 025 passed an independent test.
 - TASK-021 has a second fix that no independent tester has checked.
 - TASK-030 and TASK-031 are not started. The live site has not been touched.
-- The GitHub workflow `paket.yml` has never run. The test suites have not been run together on the final code.
+- The GitHub workflow `package.yml` has never run. The test suites have not been run together on the final code.
 
 ## Next Step
 

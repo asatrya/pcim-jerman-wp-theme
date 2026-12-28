@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github/workflows/paket.yml"
+WORKFLOW = ROOT / ".github/workflows/package.yml"
 THEME = "wp-content/themes/mude"
 PLUGIN = "wp-content/plugins/mude-core"
 
