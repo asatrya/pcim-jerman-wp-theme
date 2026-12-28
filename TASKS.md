@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-28: 13 of 19 tasks are done. A ticked task passed an independent test. An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-28: 14 of 19 tasks are done. A ticked task passed an independent test. An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -33,8 +33,7 @@ Status on 2026-12-28: 13 of 19 tasks are done. A ticked task passed an independe
 ## Phase 3: Theme `mude`
 
 - [x] TASK-020 Base: header, footer, menu, language switcher, self-hosted fonts
-- [ ] TASK-021 Locked patterns for the text sections
-  - Status: fixed, not tested. The second fix passes the tests of its author. No independent tester has checked it.
+- [x] TASK-021 Locked patterns for the text sections
 - [x] TASK-022 The nine pages, matched to the prototype
 - [x] TASK-023 Gallery with "load more" and photo popup
 - [x] TASK-024 Simple article template and a 404 page in three languages
@@ -43,7 +42,7 @@ Status on 2026-12-28: 13 of 19 tasks are done. A ticked task passed an independe
 ## Phase 4: Verification and launch
 
 - [ ] TASK-030 Run `docs/TEST_PLAN.md` in Docker
-  - Status: not started. TASK-021 comes first.
+  - Status: not started.
 - [ ] TASK-031 Test on a copy of the site in Docker
   - Status: not started. It needs a backup of the live site from the owner.
 - [ ] TASK-032 Cutover, following `docs/DEPLOYMENT.md` (owner approval needed)

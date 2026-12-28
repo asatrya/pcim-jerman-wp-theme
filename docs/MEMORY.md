@@ -6,16 +6,14 @@ Last updated: 2026-12-28
 
 - The prototype is complete and published on GitHub Pages.
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
-- TASK-001 to 003, 010 to 014, 020 and 022 to 025 passed an independent test.
-- TASK-021 has a second fix that no independent tester has checked.
+- TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 and TASK-031 are not started. The live site has not been touched.
 - The GitHub workflow `package.yml` has never run. The test suites have not been run together on the final code.
 
 ## Next Step
 
-1. Test the second fix of TASK-021 (`tests/pola/`).
-2. Run `docs/TEST_PLAN.md` (TASK-030) on a clean install from the ZIP files.
-3. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
+1. Run `docs/TEST_PLAN.md` (TASK-030) on a clean install from the ZIP files.
+2. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
 
 ## Open Defects
 
@@ -60,3 +58,4 @@ Last updated: 2026-12-28
 - The repository is public.
 - `photos/` holds original photos and stays local.
 - A push to `main` deploys the prototype.
+- The editor lock uses a WordPress internal filter (`__unstable`). After a WordPress update, run `tests/pola/uji_browser.js` and `tests/pola/uji_acak.js` again. Both passed on WordPress 7.2.
