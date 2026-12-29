@@ -21,7 +21,7 @@ echo mude_b_bagian(
 		. $kontak( $t( 'Alamat' ), 'Muhammadiyah Deutschland e.V.<br>Eisenacher Weg 5a<br>65931 Frankfurt am Main' )
 		. $kontak(
 			$t( 'Media sosial dan newsletter' ),
-			'<a href="https://www.instagram.com/pcim_jermanraya/">Instagram @pcim_jermanraya</a><br><a href="https://www.youtube.com/@PCIMJermanRaya">YouTube @PCIMJermanRaya</a><br><a href="' . MUDE_SUBSTACK . '">' . $t( 'Newsletter di Substack' ) . '</a>'
+			'<a href="https://www.instagram.com/pcim_jermanraya/">Instagram @pcim_jermanraya</a><br><a href="https://www.youtube.com/@PCIMJermanRaya">YouTube @PCIMJermanRaya</a><br><a href="' . MUDE_KANAL_AWAL['substack'] . '">' . $t( 'Newsletter di Substack' ) . '</a>'
 		)
 	)
 );

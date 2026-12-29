@@ -1,0 +1,36 @@
+/*
+ * Hanya untuk editor halaman, di atas mude.css: apa yang dapat diubah, dan catatan untuk area data.
+ */
+.editor-visual-editor__post-title-wrapper{display:none}
+
+/* Yang dapat diubah bergaris putus. Yang lain tidak bergaris. */
+[data-mude-label]{outline:1px dashed rgb(34 113 177/.55);outline-offset:1px;border-radius:2px}
+:is(.ph,.hero,.navy,.hijau,.prog article,.kanal) [data-mude-label]{outline-color:rgb(255 255 255/.6)}
+[data-mude-label].is-selected,[data-mude-label]:focus{outline:2px solid #2271b1;outline-offset:2px}
+/* Pita nama dan kartu media sosial punya bagian tetap: hanya teksnya yang bergaris. */
+.sign[data-mude-label],.duo[data-mude-label]{outline:none}
+.sign[data-mude-label] .bar>*,.duo[data-mude-label] .act{outline:1px dashed rgb(255 255 255/.7);outline-offset:3px}
+[data-mude-label].is-selected::after{content:attr(data-mude-label);position:absolute;inset:auto;top:-28px;left:-6px;width:auto;height:auto;margin:0;padding:6px 8px;border:0;border-radius:3px;background:#2271b1;box-shadow:none;opacity:1;color:#fff;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap;pointer-events:none;z-index:6}
+
+.mude-catatan{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;max-width:1280px;margin:20px 0;padding:10px 14px;background:#fcf9e8;border-left:4px solid #dba617;color:#1e1e1e;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.mude-catatan a{color:#2271b1;font-weight:600;cursor:pointer;pointer-events:auto}
+.mude-kosong{color:#646970;font:italic 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+
+/* Tombol di bawah setiap daftar. Garis bawah daftar tetap ada walaupun butir terakhir bukan anak terakhir. */
+mude-tambah{display:block;grid-column:1/-1;flex-basis:100%;margin:12px 0 0;text-align:left;pointer-events:auto}
+mude-tambah button{min-height:36px;padding:8px 14px;background:#fff;border:1px dashed #2271b1;border-radius:3px;color:#2271b1;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+mude-tambah button:hover,mude-tambah button:focus-visible{border-style:solid;background:#f0f6fc}
+.rows>li:has(+mude-tambah){border-bottom:1px solid var(--line)}
+
+/* Klik di mana pun dalam kotak tahun beranda menaruh kursor di teksnya. */
+.road li{display:flex;flex-direction:column}
+.road li>.block-editor-rich-text__editable{flex:1}
+
+/* Kotak tahun beranda yang berisi kode masa khidmat: angkanya seperti di situs, kodenya kecil di bawahnya. */
+.road li[data-mude-kode]>.block-editor-rich-text__editable::before{content:var(--mude-kode);display:block;font:600 clamp(34px,3.6vw,50px)/1.1 var(--head);color:var(--blue)}
+.road li[data-mude-kode] b{font:400 12px/1.6 ui-monospace,monospace;color:#646970}
+
+/* Area dari menu lain: tampil seperti di situs, tidak dapat diubah di sini. */
+.mude-pratinjau,.mude-isi{display:contents}
+.mude-isi{pointer-events:none}
+.mude-data>*{outline:2px dashed #dba617;outline-offset:8px}

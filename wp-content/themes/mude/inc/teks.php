@@ -10,7 +10,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function mude_bahasa(): string {
 	$kode = function_exists( 'pll_current_language' ) ? pll_current_language( 'slug' ) : false;
-	return in_array( $kode, array( 'id', 'de', 'en' ), true ) ? $kode : 'id';
+	// The editor preview renders in the language of the page (inc/editor.php).
+	return (string) apply_filters( 'mude_bahasa', in_array( $kode, array( 'id', 'de', 'en' ), true ) ? $kode : 'id' );
 }
 
 /**

@@ -8,17 +8,21 @@ Last updated: 2026-12-29
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 passed on 2026-12-29 on a clean ZIP install.
-- TASK-031 is not started. The live site has not been touched.
-- The GitHub workflow `package.yml` has never run.
+- TASK-027 is built and checked by its author, not yet by an independent test: the editor looks like the site, the menu "Butir" adds, moves and removes items, a button below each list adds one (mouse and touch only), and the layout is locked for Administrators too (ADR-016).
+- TASK-015 is done: the links to Instagram, YouTube and Substack are settings of `mude-core`. It passed a separate check on 2026-12-29.
+- TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
+- The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
+- The GitHub workflow `package.yml` runs on pull requests and passed on PR #1. It has not run for a `v*` tag.
 
 ## Next Step
 
-1. TASK-031 needs a backup of the live site from the owner. Without it, only a rehearsal with a simulated old site is possible.
+1. The owner backs up the live site (database export and `wp-content`). Then run `bin/salinan.sh pulihkan <dump> <wp-content>` and `python3 tests/salinan/test_latihan.py`.
 
 ## Running the Test Suites
 
 - The suites need different site states, which not every file says: `tests/tema-dasar` needs a site without imported content (on an imported site, 3 tests fail and 1 class is skipped), `tests/bahasa` and `tests/galeri` need the import, `tests/impor` needs a fresh site.
 - Use Python 3.10 or newer. With the Python 3.9 of macOS, `tests/artikel-404` leaves its test posts and must-use plugin behind. `impor`, `pengaturan` and `pola` clean up the same way (not checked).
+- `tests/salinan` needs a copy that `bin/salinan.sh` has just built. It uses up the copy.
 - A front page that lists latest posts (before the import) has no "/page/N/". Polylang adds `post_type=post` to the query of `/de/` and `/en/`, so `inc/fallback.php` reads the post type that the URL asks for, not the query.
 
 ## Open Defects
@@ -27,9 +31,11 @@ Last updated: 2026-12-29
 - Photos without Imagick: a PNG about 200000 pixels wide still crashes. A locked `memory_limit` makes answers near the limit vary. The first upload after a restart, and a second large photo in one WP-CLI run, can be rejected.
 - Departments: bulk publish gives no reason for a draft. `<` or `>` in the member list merges lines. A very long name is lost without a message. A password-protected entry is still shown.
 - Settings: text such as `<mail@example.org>` or `%20` is removed from the fields.
+- Channel links: after a link changes, the editor of the home and contact pages can still show the default account name or link. Visitors see the new one.
 - Board: a role typed only in Indonesian gets no hint to add German and English. Editors see the legal-data warning, which they cannot fix.
 - Languages: the import screen uses English Polylang names, which differ in an Indonesian wp-admin. A drafted front page gives 404 for its language.
-- Pages: an Editor can still change a locked page with hand-made REST markup inside a block. Retyping a link inside running text (Kontak, Sejarah) can remove the link.
+- Pages: retyping a link inside running text (Kontak, Sejarah) can remove the link.
+- Editor: `[mude_masa_khidmat]` shows as code inside a text, with no explanation (the owner had the note removed). Only the year box of the home page shows the year. An item added in one language must be added in the other two by hand.
 - Without `mude-core`, some texts read "masa khidmat ." and data headings are empty.
 
 ## For the Owner to Decide
@@ -39,9 +45,11 @@ Last updated: 2026-12-29
 
 ## Not Tested
 
-- iOS Safari (Xcode is not installed), Safari, Firefox and real devices.
+- iOS Safari (Xcode is not installed), Safari, Firefox and real devices. The editor was checked in Google Chrome only, the phone as an emulated 390px screen.
 - ImageMagick 6, real phone photos and upload time on real hosting.
 - The real hosting, its cache, and the old site with JNews, Elementor and GTranslate.
+- The rehearsal compares the visible text of the old pages, not their look, menus or widgets.
+- The wp-admin screens of the rollback and the second try. They ran through code.
 
 ## Facts About the Live Site (checked 2026-12-28 from public pages)
 
@@ -49,6 +57,8 @@ Last updated: 2026-12-29
 - 36 published pages, 103 media files, no published posts
 - About 15 pages are empty or hold only leftover text
 - Some pages were edited in November 2026, so other people still work on it
+- Read on 2026-12-29: WordPress 7.2, PHP 8.5.14, front page ID 104, the address is `www.muhammadiyah.de`, a Varnish cache is in front
+- Only 42 of the 103 media files are public
 
 ## Open Items
 
@@ -64,4 +74,4 @@ Last updated: 2026-12-29
 - The repository is public.
 - `photos/` holds original photos and stays local.
 - A push to `main` deploys the prototype.
-- The editor lock uses a WordPress internal filter (`__unstable`). After a WordPress update, run `tests/pola/uji_browser.js` and `tests/pola/uji_acak.js` again. Both passed on WordPress 7.2.
+- The editor lock uses a WordPress internal filter (`__unstable`), and the item menu replaces the block list of the parent, which the template lock does not check. After a WordPress update, run `tests/pola/uji_browser.js` and `tests/pola/uji_acak.js` again. Both passed on WordPress 7.2.

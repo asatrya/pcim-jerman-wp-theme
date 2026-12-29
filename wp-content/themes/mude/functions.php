@@ -12,6 +12,8 @@ require __DIR__ . '/inc/teks.php';
 require __DIR__ . '/inc/halaman.php';
 require __DIR__ . '/inc/bagian.php';
 require __DIR__ . '/inc/blok.php';
+require __DIR__ . '/inc/kunci.php';
+require __DIR__ . '/inc/editor.php';
 require __DIR__ . '/inc/isi-awal.php';
 require __DIR__ . '/inc/fallback.php';
 

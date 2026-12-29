@@ -52,10 +52,18 @@ The content stays available when the theme is replaced, because the plugin owns 
 
 ## Locked Pages
 
-- A page with the meta `mude_kunci` has a locked layout for every user who is not an Administrator.
-- The editor script `assets/js/blok.js` prevents a change first: on a locked page no block can be inserted. The template lock stops removing and moving.
-- The server refuses a change of the block structure on every save by a signed-in non-Administrator (`wp_insert_post`). Cron and WP-CLI without a user are not checked.
-- Data areas are server-rendered blocks `mude/*`. Links that must not be lost are the block `mude/tautan`.
+- A page with the meta `mude_kunci` has a locked layout for every user, Administrators too.
+- An **item** is a block that may repeat inside its section: a list line, an event, an explanation, a card, a contact or a paragraph. The table `MUDE_BUTIR` in `inc/kunci.php` names them. The editor gets the same table, so both sides agree. Everything else is layout.
+- The editor (`assets/js/kunci.js`) lets no block be inserted, and the template lock stops removing and moving. The menu "Butir" in the block toolbar adds, moves and removes an item, and the button below a list adds one at its end. There is no other way. A new item is a copy of the selected or the last one without its text. The last item of a run stays.
+- The server compares the new content with the stored one on every save by a signed-in user (`wp_insert_post`). The block names, settings and wrapper markup must be equal. Each item must have the shape of an item at the same place. It may also match the page pattern, so that a revision can bring an item back. A text may hold only the formats of `MUDE_FORMAT`. The editor removes other markup as it appears: a browser adds some when a deletion crosses a part of a text that the site shows on its own line. Cron and WP-CLI without a user are not checked.
+- The editor shows the page with `assets/css/mude.css` and `assets/css/editor.css` (`inc/editor.php`). Elements that the server renders for a class, such as `ul` or `time`, are set the same way in the editor.
+- Data areas are server-rendered blocks `mude/*`. The editor shows their HTML in the language of the page, with a link to the menu that fills them. Links that must not be lost are the block `mude/tautan`.
+
+## Channel Links
+
+- The links to Instagram, YouTube and Substack are settings of `mude-core`. The theme holds the same defaults (`MUDE_KANAL_AWAL`) and works without the plugin.
+- The account name is not stored. It comes from the link, so the two cannot differ.
+- Imported pages keep the default links in their content. The theme replaces them when a page is shown (`mude_tautan_kanal`), so no page needs a new import. A link to any other address stays as written.
 
 ## Old and Unknown URLs
 

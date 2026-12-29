@@ -47,7 +47,16 @@ Text is black at 82% opacity, soft text at 64%.
 
 ## Editing
 
-Editors change text, not structure. Colours, spacing and order of sections stay in the theme.
+Editors change text and the items of a section, not the layout. Colours, spacing and order of sections stay in the theme.
+
+The editing screen (approved on 2026-12-29):
+
+- The page looks as on the site. The page title is not repeated above it.
+- A dashed blue outline marks each text that can change (white on dark colours). The selected one has a solid outline and an Indonesian label.
+- An empty text shows its label in grey.
+- The menu "Butir" in the block toolbar adds, moves and removes items.
+- A button "＋ Tambah …" below each list adds an item at its end. The owner asked for it after trying the screen. Plain paragraphs have no button. The button is for the mouse and touch; the keyboard uses the menu.
+- A data area has a yellow dashed outline and a yellow note with a link to its menu.
 
 ## Accessibility
 

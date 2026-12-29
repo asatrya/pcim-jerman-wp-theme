@@ -1,4 +1,4 @@
-// TASK-021, optional: what only the block editor shows. Needs Playwright and Google Chrome.
+// TASK-021 and TASK-027, optional: what only the block editor shows. Needs Playwright and Google Chrome.
 //
 //     MUDE_URL=http://localhost:8088 NODE_PATH=<folder with playwright>/node_modules \
 //       node tests/pola/uji_browser.js [part of a check name ...]
@@ -17,6 +17,7 @@ const ROOT = path.resolve( __dirname, '../..' );
 const URL_SITE = ( process.env.MUDE_URL || 'http://localhost:8088' ).replace( /\/$/, '' );
 const TAG = 'b' + Date.now().toString( 36 );
 const MARK = 'Ubah77';
+const VIEWPORT = { width: 1400, height: 1000 };
 
 function password( name ) {
 	if ( process.env[ name ] ) {
@@ -81,6 +82,61 @@ async function save( page, id ) {
 }
 
 const TEXT_BLOCKS = '[data-type="core/paragraph"], [data-type="core/heading"], [data-type="core/list-item"]';
+// The texts of the theme blocks, typed in place.
+const THEME_FIELDS = '[data-type^="mude/"] [contenteditable="true"]';
+
+// The runs of items of the page in the editor, by the table of inc/kunci.php.
+const runs = ( page ) => page.evaluate( () => {
+	const rules = window.wp.data.select( 'core/editor' ).getEditorSettings().mude.butir;
+	const classes = ( b ) => String( b.attributes.className || '' ).split( /\s+/ ).filter( Boolean );
+	const fits = ( want, b ) => want === '*' || ( want === '' ? ! classes( b ).length : classes( b ).includes( want ) );
+	const kind = ( parent, child ) => rules.findIndex( ( r ) => parent.name === r[ 0 ] && child.name === r[ 2 ] && fits( r[ 1 ], parent ) && fits( r[ 3 ], child ) );
+	const text = ( b ) => [ 'core/paragraph', 'core/heading', 'core/list-item' ].includes( b.name ) ? b.clientId : b.innerBlocks.map( text ).find( Boolean );
+	const out = [];
+	const walk = ( parent ) => {
+		const here = [];
+		let last = -1;
+		for ( const child of parent.innerBlocks ) {
+			const k = kind( parent, child );
+			if ( k >= 0 ) {
+				if ( k !== last ) {
+					here.push( { parent: parent.clientId, name: rules[ k ][ 4 ], first: text( child ), size: 0 } );
+				}
+				Object.assign( here[ here.length - 1 ], { last: text( child ), size: here[ here.length - 1 ].size + 1 } );
+			}
+			last = k;
+		}
+		out.push( ...here );
+		parent.innerBlocks.forEach( walk );
+	};
+	window.wp.data.select( 'core/block-editor' ).getBlocks().forEach( walk );
+	return out;
+} );
+
+// Clicks a text and picks an entry of the menu "Butir". False if the entry is disabled.
+async function menu( page, id, name ) {
+	// The toolbar of the selected block covers the text above it, so drop the selection first.
+	await page.evaluate( () => {
+		const document_ = document.querySelector( 'iframe[name="editor-canvas"]' ).contentDocument;
+		document_.getSelection().removeAllRanges();
+		document_.activeElement.blur();
+		window.wp.data.dispatch( 'core/block-editor' ).clearSelectedBlock();
+	} );
+	const block = page.frame( { name: 'editor-canvas' } ).locator( '#block-' + id );
+	await block.evaluate( ( element ) => element.scrollIntoView( { block: 'center' } ) );
+	await page.mouse.move( 5, 5 );
+	await block.click( { timeout: 10000 } );
+	await page.mouse.move( 420, 90 );
+	await page.getByRole( 'button', { name: /^Butir/ } ).first().click( { timeout: 10000 } );
+	const item = page.getByRole( 'menuitem', { name } ).first();
+	if ( await item.isDisabled() ) {
+		await page.keyboard.press( 'Escape' );
+		return false;
+	}
+	await item.click();
+	await page.waitForTimeout( 500 );
+	return true;
+}
 
 const checks = {
 	async 'no invalid block in any of the 27 pages'( { page, pages } ) {
@@ -117,10 +173,13 @@ const checks = {
 				await page.keyboard.press( 'End' );
 				await page.keyboard.type( MARK );
 			}
-			const fields = frame.locator( 'input.components-text-control__input' );
+			const fields = frame.locator( THEME_FIELDS );
 			const extra = await fields.count();
 			for ( let i = 0; i < extra; i++ ) {
-				await fields.nth( i ).fill( ( await fields.nth( i ).inputValue() ) + MARK );
+				await fields.nth( i ).scrollIntoViewIfNeeded();
+				await fields.nth( i ).click();
+				await page.keyboard.press( 'End' );
+				await page.keyboard.type( MARK );
 			}
 			await page.waitForTimeout( 500 );
 			const changed = ( await serialized( page ) ).split( MARK ).length - 1;
@@ -193,7 +252,7 @@ const checks = {
 		const frame = await edit( page, one.id );
 		const link = frame.locator( '[data-type="mude/tautan"]' ).nth( 1 );
 		await link.scrollIntoViewIfNeeded();
-		const field = link.locator( 'input.components-text-control__input' );
+		const field = link.locator( '[contenteditable="true"]' );
 		await field.click();
 		for ( const key of [ 'Meta+a', 'Backspace' ] ) {
 			await page.keyboard.press( key );
@@ -344,7 +403,7 @@ const checks = {
 			const frame = await edit( page, one.id );
 			assert.equal( await frame.locator( '.block-editor-warning' ).count(), 0 );
 			const before = await shape( page );
-			const field = frame.locator( '[data-type="mude/tautan"]' ).first().locator( 'input' );
+			const field = frame.locator( '[data-type="mude/tautan"]' ).first().locator( '[contenteditable="true"]' );
 			await field.fill( typed );
 			assert.equal( await shape( page ), before );
 			assert.equal( await save( page, one.id ), 200 );
@@ -365,6 +424,95 @@ const checks = {
 		await page.waitForFunction( () => window.wp?.blocks?.getBlockType( 'mude/tautan' ) && window.wp.data.select( 'core/block-editor' )?.getInserterItems().length > 0 );
 		const offered = await page.evaluate( () => window.wp.data.select( 'core/block-editor' ).getInserterItems().map( ( i ) => i.id ).filter( ( id ) => id.startsWith( 'mude/' ) ) );
 		assert.deepEqual( offered, [] );
+	},
+
+	// TASK-027: the page looks as on the site, and every text that can change is marked.
+	async 'a page shows the site styles and a label on each text'( { page, pages } ) {
+		const frame = await edit( page, pages.find( ( p ) => p.key === 'sejarah' && p.language === 'id' ).id );
+		assert.match( await frame.locator( 'h1[data-type]' ).evaluate( ( e ) => e.ownerDocument.defaultView.getComputedStyle( e ).fontFamily ), /El Messiri/ );
+		assert.equal( await frame.locator( '.editor-visual-editor__post-title-wrapper' ).isVisible(), false, 'the title appears twice' );
+		assert.equal( await frame.locator( TEXT_BLOCKS ).evaluateAll( ( all ) => all.filter( ( e ) => ! e.dataset.mudeLabel ).length ), 0 );
+		assert.equal( await frame.locator( 'ol.time > li time' ).count(), 2, 'the editor draws the elements of the site' );
+		// The year box that holds the code of the term shows its year too.
+		const home = await edit( page, pages.find( ( p ) => p.key === 'beranda' && p.language === 'id' ).id );
+		assert.match( await home.locator( '.road li[data-mude-kode] [contenteditable]' ).evaluate( ( e ) => e.ownerDocument.defaultView.getComputedStyle( e, '::before' ).content ), /^"20\d\d"$/ );
+	},
+
+	async 'the menu Butir adds an item to every run of the nine pages and removes it'( { page, visitor, pages } ) {
+		const failures = [];
+		for ( const one of pages.filter( ( p ) => p.language === 'id' ) ) {
+			await edit( page, one.id );
+			const before = await runs( page );
+			if ( ! before.length ) {
+				continue;
+			}
+			try {
+				for ( const [ i, run ] of before.entries() ) {
+					assert.ok( await menu( page, run.first, /Tambah .* di bawah/ ), 'add is disabled' );
+					await page.keyboard.type( `Butir${ i }x` );
+				}
+				assert.equal( await save( page, one.id ), 200 );
+				await visitor.goto( one.url );
+				const html = await visitor.content();
+				assert.deepEqual( before.map( ( run, i ) => i ).filter( ( i ) => ! html.includes( `Butir${ i }x` ) ), [], 'new texts on the site' );
+				await edit( page, one.id );
+				for ( let i = 0; i < ( await runs( page ) ).length; i++ ) {
+					for ( let guard = 60; guard > 0; guard-- ) {
+						const run = ( await runs( page ) )[ i ];
+						if ( ! run || run.size < 2 || ! await menu( page, run.last, new RegExp( '^Hapus ' + run.name ) ) ) {
+							break;
+						}
+					}
+				}
+				assert.deepEqual( ( await runs( page ) ).filter( ( run ) => run.size !== 1 ), [], 'the last item stays' );
+				assert.equal( await save( page, one.id ), 200 );
+				console.log( `   ${ one.key }: ${ before.length } runs` );
+			} catch ( error ) {
+				failures.push( `${ one.key }: ${ error.message.split( '\n' )[ 0 ] }` );
+			}
+		}
+		assert.deepEqual( failures, [] );
+	},
+
+	async 'the button below each list adds an item that saves, also on a phone'( { page, visitor, pages } ) {
+		const failures = [];
+		let total = 0;
+		for ( const one of pages.filter( ( p ) => p.language === 'id' ) ) {
+			const frame = await edit( page, one.id );
+			const before = ( await runs( page ) ).filter( ( run ) => run.name !== 'paragraf' );
+			try {
+				const buttons = frame.locator( 'mude-tambah button' );
+				assert.deepEqual( ( await buttons.allInnerTexts() ).sort(), before.map( ( run ) => `＋ Tambah ${ run.name }` ).sort(), 'one button for each list' );
+				for ( let i = 0; i < before.length; i++ ) {
+					await buttons.nth( i ).click();
+					await page.waitForTimeout( 500 );
+					await page.keyboard.type( `Tombol${ i }x` );
+				}
+				if ( ! before.length ) {
+					continue;
+				}
+				await page.setViewportSize( { width: 390, height: 844 } );
+				await page.waitForTimeout( 800 );
+				const phone = await frame.evaluate( () => ( {
+					overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+					small: [ ...document.querySelectorAll( 'mude-tambah button' ) ].filter( ( b ) => b.offsetHeight < 36 || ! b.offsetWidth ).length,
+				} ) );
+				await page.setViewportSize( VIEWPORT );
+				assert.deepEqual( phone, { overflow: 0, small: 0 }, 'phone width' );
+				assert.equal( await save( page, one.id ), 200 );
+				await visitor.goto( one.url );
+				const html = await visitor.content();
+				assert.deepEqual( before.map( ( run, i ) => i ).filter( ( i ) => ! html.includes( `Tombol${ i }x` ) ), [], 'new texts on the site' );
+				assert.ok( ! html.includes( 'mude-tambah' ), 'no button on the site' );
+				total += before.length;
+			} catch ( error ) {
+				await page.setViewportSize( VIEWPORT );
+				failures.push( `${ one.key }: ${ error.message.split( '\n' )[ 0 ] }` );
+			}
+		}
+		assert.deepEqual( failures, [] );
+		assert.ok( total > 0, 'buttons were found' );
+		console.log( `   ${ total } buttons` );
 	},
 
 	// Runs last: it changes every page.
@@ -393,7 +541,7 @@ const checks = {
 	const browser = await chromium.launch( { channel: 'chrome' } );
 	try {
 		assert.equal( pages.length, 27 );
-		const context = await browser.newContext( { viewport: { width: 1400, height: 1000 }, permissions: [ 'clipboard-read', 'clipboard-write' ] } );
+		const context = await browser.newContext( { viewport: VIEWPORT, permissions: [ 'clipboard-read', 'clipboard-write' ] } );
 		await context.request.get( URL_SITE + '/wp-login.php', { timeout: 180000 } );
 		const login = await context.request.post( URL_SITE + '/wp-login.php', {
 			form: { log: 'editor', pwd: password( 'MUDE_EDITOR_PASSWORD' ), testcookie: '1' },

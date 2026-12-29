@@ -1,4 +1,4 @@
-"""TASK-021: locked patterns of the text sections, against a running site.
+"""TASK-021 and TASK-027: locked layout and free items of the text sections, against a running site.
 
     bin/mulai.sh
     python3 tests/pola/test_pola.py
@@ -12,8 +12,6 @@ prototype/src/template.html and prototype/src/terjemahan.py.
 
 tests/pola/uji_browser.js covers what only the block editor shows.
 
-Tests marked expectedFailure record gaps of the lock that need a crafted request.
-Every other failing test is something an Editor can run into.
 """
 
 import base64
@@ -387,16 +385,21 @@ class EditorText(unittest.TestCase):
 
 
 def structure_changes(content):
-    """Name => content with a changed structure or design. Made from the page 'tentang'."""
+    """Name => content with a changed layout or design. Made from the page 'tentang'."""
     first = content.index("<!-- wp:group", 10)
     paragraph = re.search(r"<!-- wp:paragraph -->\n<p>.*?</p>\n<!-- /wp:paragraph -->\n", content).group(0)
+    heading = re.search(r"<!-- wp:heading -->\n<h2.*?</h2>\n<!-- /wp:heading -->\n", content, re.S).group(0)
     sections = re.findall(r"<!-- wp:group \{\"tagName\":\"section\".*?</section>\s*<!-- /wp:group -->", content, re.S)
     if len(sections) < 3:
         raise AssertionError(f"found {len(sections)} sections in the page, the test needs 3")
     changes = {
         "everything removed": "",
-        "block removed": content.replace(paragraph, "", 1),
-        "block added": content.replace(paragraph, paragraph * 2, 1),
+        "heading removed": content.replace(heading, "", 1),
+        "heading added": content.replace(heading, heading * 2, 1),
+        "section added": content.replace(sections[0], sections[0] * 2, 1),
+        "item with its own colour added": content.replace(paragraph, paragraph + paragraph.replace("<!-- wp:paragraph -->", '<!-- wp:paragraph {"style":{"color":{"text":"#f00"}}} -->'), 1),
+        "colour inside a text": content.replace("<p>", '<p><span style="color:#f00">x</span>', 1),
+        "box inside a text": content.replace("<p>", "<p><div>x</div>", 1),
         "HTML added after the page": content + "\n<div style='height:999px'>x</div>",
         "custom HTML block added": content + "\n<!-- wp:html -->\n<marquee>x</marquee>\n<!-- /wp:html -->",
         "sections swapped": content.replace(sections[1], "@@").replace(sections[2], sections[1]).replace("@@", sections[2]),
@@ -427,6 +430,84 @@ class Timeline(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<li[^>]*><b>2008</b> baris baru</li>", visit(page["url"]))), 3)
 
 
+# Changes the items of every run of a page the way the menu of the editor does.
+ITEMS = r"""
+$ubah = function ( array $blok, string $cara ) use ( &$ubah ) {
+	$deret = array();
+	foreach ( $blok['innerBlocks'] as $anak ) {
+		$jenis = mude_jenis_butir( $blok, $anak );
+		$anak  = $ubah( $anak, $cara );
+		$akhir = count( $deret ) - 1;
+		if ( null !== $jenis && $akhir >= 0 && $deret[ $akhir ][0] === $jenis ) {
+			$deret[ $akhir ][1][] = $anak;
+		} else {
+			$deret[] = array( $jenis, array( $anak ) );
+		}
+	}
+	$jumlah = array();
+	$dalam  = array();
+	foreach ( $deret as list( $jenis, $butir ) ) {
+		if ( null !== $jenis ) {
+			if ( 'tambah' === $cara ) {
+				$butir[] = $butir[0];
+			} elseif ( 'sisakan' === $cara ) {
+				$butir = array( $butir[0] );
+			} else {
+				$butir = array_reverse( $butir );
+			}
+		}
+		$jumlah[] = count( $butir );
+		$dalam    = array_merge( $dalam, $butir );
+	}
+	if ( $deret ) {
+		$teks = array_values( array_filter( $blok['innerContent'], 'is_string' ) );
+		$blok['innerContent'] = array_merge( array( $teks[0] ?? '' ), array_fill( 0, count( $dalam ), null ), array( count( $teks ) > 1 ? end( $teks ) : '' ) );
+		$blok['innerBlocks']  = $dalam;
+	}
+	return $blok;
+};
+return serialize_blocks( array_map( static fn( $b ) => $ubah( $b, $cara ), parse_blocks( $isi ) ) );
+"""
+
+
+def with_items(content, how):
+    """The content with one item more ('tambah'), one item left ('sisakan') or reversed ('balik') in every run."""
+    return php(f"$isi = {literal(content)}; $cara = '{how}'; " + ITEMS)
+
+
+class Items(unittest.TestCase):
+    """TASK-027: the number and order of the items of a section are free."""
+
+    def save(self, page, content):
+        self.addCleanup(restore, page)
+        status, body = EDITOR.rest("POST", f"/wp/v2/pages/{page['id']}", {"content": content})
+        self.assertEqual(status, 200, body.get("message"))
+        return visit(page["url"])
+
+    def test_editor_adds_reorders_and_removes_items_on_every_page(self):
+        changed = 0
+        for (key, language), page in PAGES.items():
+            for how in ("tambah", "balik", "sisakan"):
+                with self.subTest(page=key, language=language, how=how):
+                    content = with_items(page["content"], how)
+                    changed += content != page["content"]
+                    self.save(page, content)
+        self.assertGreater(changed, 40)
+
+    def test_visitors_see_a_new_event(self):
+        page = PAGES["sejarah", "id"]
+        before = visit(page["url"])
+        after = self.save(page, with_items(page["content"], "tambah"))
+        self.assertGreater(after.count("<li"), before.count("<li"))
+
+    def test_a_revision_brings_back_an_item_shape_that_was_removed(self):
+        page = PAGES["program", "id"]
+        few = with_items(page["content"], "sisakan")
+        self.save(page, few)
+        self.save(page, page["content"])
+        self.assertEqual(stored(page), page["content"])
+
+
 class Lock(unittest.TestCase):
     def setUp(self):
         self.page = PAGES["tentang", "id"]
@@ -447,10 +528,11 @@ class Lock(unittest.TestCase):
         self.assertIn(body.get("code", body.get("responses", [{}])[0].get("status")), (403, "rest_batch_not_allowed"))
         self.assertEqual(stored(self.page), self.page["content"])
 
-    def test_administrator_can_change_the_structure(self):
+    def test_administrator_cannot_change_the_structure_either(self):
         admin = Client("admin", password("MUDE_ADMIN_PASSWORD"))
         status, _ = admin.rest("POST", f"/wp/v2/pages/{self.page['id']}", {"content": "<!-- wp:paragraph -->\n<p>x</p>\n<!-- /wp:paragraph -->"})
-        self.assertEqual(status, 200)
+        self.assertEqual(status, 403)
+        self.assertEqual(stored(self.page), self.page["content"])
 
     def test_editor_saves_a_page_after_adding_a_note_to_a_block(self):
         # WordPress offers notes (Ctrl/Cmd+Alt+M). It stores the note number in the block.
@@ -560,13 +642,18 @@ class OtherWritePaths(unittest.TestCase):
         self.assertEqual(self.revision(EDITOR, "Satu77")[0], 302)
         self.assertIn("Satu77", stored(self.page))
 
-        admin = Client("admin", password("MUDE_ADMIN_PASSWORD"))
+        # Only the server itself, without a user, can still store another layout.
         other = "<!-- wp:paragraph -->\n<p>Admin77</p>\n<!-- /wp:paragraph -->"
-        self.assertEqual(admin.rest("POST", f"/wp/v2/pages/{self.page['id']}", {"content": other})[0], 200)
-        status, body, _ = self.revision(EDITOR, "Satu77")
+        php(f"wp_set_current_user( 0 ); wp_update_post( wp_slash( array( 'ID' => {self.page['id']}, 'post_content' => {literal(other)} ) ) ); return true;")
+        # A revision with the layout of the page pattern repairs the page ...
+        self.assertEqual(self.revision(EDITOR, "Satu77")[0], 302)
+        self.assertIn("Satu77", stored(self.page))
+        repaired = stored(self.page)
+        # ... and the revision with the other layout cannot come back.
+        status, body, _ = self.revision(EDITOR, "Admin77")
         self.assertEqual(status, 403)
         self.assertIn("Susunan halaman ini terkunci", body)
-        self.assertEqual(stored(self.page), other)
+        self.assertEqual(stored(self.page), repaired)
 
 
 class CraftedRequests(unittest.TestCase):
@@ -576,7 +663,6 @@ class CraftedRequests(unittest.TestCase):
         self.page = PAGES["tentang", "id"]
         self.addCleanup(restore, self.page)
 
-    @unittest.expectedFailure
     def test_markup_inside_an_unchanged_block_is_refused(self):
         content = self.page["content"].replace('<section class="wp-block-group ph ph-tentang">', '<section class="wp-block-group ph ph-tentang"><div style="height:900px">x</div>', 1)
         self.assertNotEqual(content, self.page["content"])

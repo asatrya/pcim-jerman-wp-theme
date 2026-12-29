@@ -29,7 +29,25 @@ Artifacts expire, after 90 days by default. The same files can be built locally 
 Docker -> full backup -> staging -> owner approval -> production
 ```
 
-If the hosting plan has no staging, use a copy of the site in Docker. The provider describes its feature in [Using the one.com Staging feature for WordPress](https://help.one.com/hc/en-us/articles/360000020617).
+If the hosting plan has no staging, use a copy of the site in Docker (see below). The provider describes its feature in [Using the one.com Staging feature for WordPress](https://help.one.com/hc/en-us/articles/360000020617).
+
+### Rehearsal on a copy
+
+`bin/salinan.sh` builds a disposable copy at <http://localhost:8090>. `tests/salinan/test_latihan.py` then runs the cutover, an Editor save, the rollback and a second try, and compares the old pages before and after.
+
+```bash
+bin/salinan.sh pulihkan <dump.sql.gz> <wp-content folder>
+```
+
+```bash
+python3 tests/salinan/test_latihan.py
+```
+
+The backup needs two parts. Export the database as SQL (phpMyAdmin of the hosting provider, or a backup plugin) and download the folder `wp-content` with SFTP or the file manager. Keep both outside this repository: it is public, and the database holds accounts and password hashes. The copy sends no requests to other hosts than wordpress.org and runs no scheduled tasks.
+
+Without a backup, `bin/salinan.sh tiruan` builds a stand-in from the public pages of the live site. It has the same page addresses and front page. It does not have JNews, Elementor, GTranslate, drafts, users, settings or the real media files.
+
+The rehearsal installs plugins and changes pages through code. It presses only the import button over HTTP. Walk the wp-admin screens by hand on staging, or on the copy.
 
 ### Before the cutover
 
@@ -37,7 +55,7 @@ If the hosting plan has no staging, use a copy of the site in Docker. The provid
 - [ ] Current editors of the site have been told
 - [ ] Full backup of files and database is made and can be restored
 - [ ] Owner has approved
-- [ ] The current values of **Settings > Reading** (home page and posts page) are written down, for the rollback: the import replaces the home page
+- [ ] Written down for the rollback: **Settings > Reading** (home page and posts page), the active theme, the active plugins, and the pages that are already drafts
 - [ ] The upload limit allows `mude-core.zip` (see above)
 - [ ] **Tools > Site Health > Info > Media Handling** shows that the site uses Imagick. Without Imagick, large photos are rejected sooner
 
@@ -61,14 +79,16 @@ There is no setting for the language cookie: the plugin and the theme turn it of
 
 ### Cutover
 
-1. Install and activate Polylang and apply the settings above.
+From step 2 until step 4 is complete, visitors see a half-built site.
+
+1. Install and activate Polylang. It opens a setup wizard: choose **Not right now**. Add the three languages and check the settings above. In Polylang 3.9.3, a new installation already has the URL settings.
 2. Upload and activate `mude-core`, then `mude`.
-3. Set all pages of the old site to draft. Do not delete them.
-4. Run "Impor isi awal" under **Tools**. If the screen lists problems, such as an address that an old page or file still uses, do what it says. Press the button again until the screen says that the import is complete. The import sets the home page. The menus are part of the theme: there is nothing to set up.
+3. Set all published pages of the old site to draft: under **Pages > All Pages**, set **Screen Options** to 100 pages, select all, then **Bulk actions > Edit > Status: Draft**. Do not delete them.
+4. Run "Impor isi awal" under **Tools**. If the screen lists problems, do what it says. On 2026-12-29 the public data had one: the old page "Contact Us" holds the address `contact`, so change its slug to `contact-lama` with **Quick Edit**. Press the button again until the screen says that the import is complete. The import sets the home page. The menus are part of the theme: there is nothing to set up.
 5. Deactivate the old theme's plugins, Elementor and GTranslate.
 6. Clear the cache of the hosting provider.
 
-Check the exact order on staging and correct this list before using it in production.
+This list passed on a copy. Check it again on staging before using it in production.
 
 Old URLs return 404. This is intended (ADR-008).
 
@@ -82,8 +102,26 @@ Old URLs return 404. This is intended (ADR-008).
 
 ### Rollback
 
-1. Reactivate the old theme and plugins.
-2. Publish the old pages again and restore the values of **Settings > Reading** written down before the cutover.
-3. If that is not enough, restore the full backup.
+Follow this order. The new pages must go to the trash, or they stay public and keep their addresses.
 
-Keep the old theme and plugins installed for the 30 days, because step 1 needs them.
+1. Under **Pages > All Pages**, move the 27 new pages to the trash. They are the published pages with the date of the cutover.
+2. Give each page that was renamed at the cutover its old slug, for example `contact-lama` back to `contact`.
+3. Publish the old pages again, but not those that were drafts before.
+4. Restore the values of **Settings > Reading**.
+5. Reactivate the old theme and plugins.
+6. Deactivate Mude Core and Polylang.
+7. Open **Settings > Permalinks** and press **Save Changes**. Without this step, `/de/` and `/en/` keep redirecting to the home page.
+8. Clear the cache of the hosting provider.
+
+If that is not enough, restore the full backup.
+
+Keep the old theme and plugins installed for the 30 days, because step 5 needs them.
+
+### A second try after a rollback
+
+The import button creates nothing a second time, so restore the new pages from the trash. WordPress empties the trash after 30 days.
+
+1. Activate Polylang (choose **Not right now** again if it asks), Mude Core and the theme Mude.
+2. Do cutover steps 3 and 5, and rename the old pages again.
+3. Restore the 27 new pages from the trash. They come back as drafts: publish them.
+4. Under **Settings > Reading**, set the home page to "Beranda".

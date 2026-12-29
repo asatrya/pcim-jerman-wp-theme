@@ -1,6 +1,6 @@
 <?php
 /**
- * Server-rendered blocks, the elements that core blocks cannot save, and the editor lock.
+ * Server-rendered blocks and the elements that core blocks cannot save.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,12 +11,8 @@ add_filter( 'render_block_core/group', 'mude_ganti_elemen', 10, 2 );
 add_filter( 'render_block_core/paragraph', 'mude_ganti_elemen', 10, 2 );
 add_filter( 'render_block_core/list', 'mude_bungkus_butir', 10, 2 );
 add_filter( 'render_block_core/list', 'mude_tebalkan_tahun', 10, 2 );
+add_filter( 'the_content', 'mude_tautan_kanal', 20 );
 add_filter( 'the_content', 'mude_tautan_isi', 20 );
-add_action( 'enqueue_block_editor_assets', 'mude_muat_skrip_editor' );
-add_filter( 'block_editor_settings_all', 'mude_kunci_editor', 10, 2 );
-add_filter( 'rest_pre_insert_page', 'mude_jaga_susunan' );
-add_filter( 'wp_insert_post_data', 'mude_jaga_tulis', 99, 2 ); // After every other change of the content.
-add_filter( 'is_protected_meta', 'mude_lindungi_kunci', 10, 3 );
 // "sizes=auto" goes by the width of the box. The cropped photos in upright tiles need a wider file.
 add_filter( 'wp_img_tag_add_auto_sizes', '__return_false' );
 
@@ -149,7 +145,7 @@ function mude_blok_kanal( array $atribut ): string {
 	foreach ( mude_kanal() as $kelas => $kanal ) {
 		$html .= '<a class="' . esc_attr( $kartu ? $kelas : "btn $kelas" ) . '" href="' . esc_url( $kanal['url'] ) . '"' . MUDE_TAB_BARU . '>' . mude_ikon( $kanal['ikon'] );
 		$html .= $kartu
-			? '<h3>' . esc_html( $kanal['nama'] ) . '</h3><span class="act">' . esc_html( $atribut[ $kelas ] ) . '</span></a>'
+			? '<h3>' . esc_html( $kanal['nama'] ) . '</h3><span class="act">' . esc_html( mude_ganti_akun( $atribut[ $kelas ] ) ) . '</span></a>'
 			: '<span>' . esc_html( $kanal['nama'] ) . '</span></a>';
 	}
 	return '<div class="' . ( $kartu ? 'duo' : 'cta' ) . '">' . $html . '</div>';
@@ -421,6 +417,43 @@ function mude_tebalkan_tahun( string $html, array $blok ): string {
 }
 
 /**
+ * Points the channel links of a page to the current channels, with their account names.
+ * The content of the imported pages holds the default links. Other links stay as written.
+ *
+ * @param string $isi Page content.
+ */
+function mude_tautan_kanal( string $isi ): string {
+	$ganti = array();
+	foreach ( mude_kanal_url() as $layanan => $url ) {
+		if ( MUDE_KANAL_AWAL[ $layanan ] !== $url ) {
+			$ganti[ rtrim( MUDE_KANAL_AWAL[ $layanan ], '/' ) ] = $url;
+		}
+	}
+	if ( ! $ganti ) {
+		return $isi;
+	}
+
+	$tag   = new WP_HTML_Tag_Processor( $isi );
+	$dalam = false; // Inside a channel link.
+	while ( $tag->next_token() ) {
+		if ( 'A' === $tag->get_token_name() ) {
+			$href  = $tag->is_tag_closer() ? '' : rtrim( trim( (string) $tag->get_attribute( 'href' ) ), '/' );
+			$dalam = isset( $ganti[ $href ] );
+			if ( $dalam ) {
+				$tag->set_attribute( 'href', $ganti[ $href ] );
+			}
+		} elseif ( $dalam && '#text' === $tag->get_token_name() ) {
+			$teks = $tag->get_modifiable_text();
+			$baru = mude_ganti_akun( $teks );
+			if ( $baru !== $teks ) {
+				$tag->set_modifiable_text( $baru );
+			}
+		}
+	}
+	return $tag->get_updated_html();
+}
+
+/**
  * Opens external and mail links in a new tab.
  *
  * @param string $isi Page content.
@@ -437,142 +470,4 @@ function mude_tautan_isi( string $isi ): string {
 		}
 	}
 	return $tag->get_updated_html();
-}
-
-/**
- * Loads the edit views of the theme blocks and the design lock of the editor.
- */
-function mude_muat_skrip_editor(): void {
-	wp_enqueue_script(
-		'mude-blok',
-		get_theme_file_uri( 'assets/js/blok.js' ),
-		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-data', 'wp-element', 'wp-hooks', 'wp-rich-text' ),
-		wp_get_theme()->get( 'Version' ),
-		true
-	);
-}
-
-/**
- * Tells whether the structure of a page is fixed: the pages of the site, found by their key.
- *
- * @param mixed $laman Post, or anything else.
- */
-function mude_halaman_terkunci( $laman ): bool {
-	return $laman instanceof WP_Post && 'page' === $laman->post_type && '' !== (string) get_post_meta( $laman->ID, 'mude_kunci', true );
-}
-
-/**
- * Locks the editor for everyone but administrators. assets/js/blok.js reads templateLock
- * and canLockBlocks to hide the design controls as well.
- *
- * @param array                   $pengaturan Editor settings.
- * @param WP_Block_Editor_Context $konteks    Editor context.
- */
-function mude_kunci_editor( array $pengaturan, WP_Block_Editor_Context $konteks ): array {
-	if ( current_user_can( 'manage_options' ) ) {
-		return $pengaturan;
-	}
-	$pengaturan['canLockBlocks'] = false;
-	if ( mude_halaman_terkunci( $konteks->post ) ) {
-		$pengaturan['templateLock']       = 'all';
-		$pengaturan['codeEditingEnabled'] = false;
-
-		// Typography and colour controls would stay on a heading or paragraph in the sidebar and toolbar.
-		$mati = array( 'customFontSize', 'defaultFontSizes', 'dropCap', 'fontStyle', 'fontWeight', 'letterSpacing', 'lineHeight', 'textAlign', 'textColumns', 'textDecoration', 'textIndent', 'textShadow', 'textTransform', 'writingMode' );
-
-		$pengaturan['__experimentalFeatures']['typography'] = array_fill_keys( $mati, false );
-		$pengaturan['__experimentalFeatures']['color']      = array_fill_keys( array( 'background', 'custom', 'customGradient', 'defaultGradients', 'defaultPalette', 'link', 'text' ), false );
-	}
-	return $pengaturan;
-}
-
-/**
- * Returns the blocks of a content without their texts: names, order, nesting and the
- * settings that decide structure and look.
- *
- * @param array[] $blok Parsed blocks.
- */
-function mude_susunan( array $blok ): array {
-	// Every attribute belongs to the structure or the design, apart from the texts of the theme blocks.
-	$teks    = array_flip( array( 'teks', 'ig', 'yt', 'nl' ) );
-	$susunan = array();
-	foreach ( $blok as $satu ) {
-		if ( null === $satu['blockName'] && '' === trim( $satu['innerHTML'] ) ) {
-			continue;
-		}
-		$atribut = array_diff_key( $satu['attrs'], $teks );
-		// A block note (Ctrl/Cmd+Alt+M) stores its number in the block. It changes nothing on the page.
-		if ( is_array( $atribut['metadata'] ?? null ) ) {
-			unset( $atribut['metadata']['noteId'] );
-			if ( ! $atribut['metadata'] ) {
-				unset( $atribut['metadata'] );
-			}
-		}
-		ksort( $atribut );
-		$susunan[] = array( $satu['blockName'], $atribut, mude_susunan( $satu['innerBlocks'] ) );
-	}
-	return $susunan;
-}
-
-/**
- * Tells whether the current user may not save this content: the editor lock works in the
- * browser only, so the server compares the structure too. Saves without a user come from the
- * server itself (cron, WP-CLI).
- *
- * @param int    $id  Post ID.
- * @param string $isi New content, unslashed.
- */
-function mude_melanggar_kunci( int $id, string $isi ): bool {
-	if ( ! is_user_logged_in() || current_user_can( 'manage_options' ) ) {
-		return false;
-	}
-	$lama = get_post( $id );
-	return mude_halaman_terkunci( $lama ) && mude_susunan( parse_blocks( $isi ) ) !== mude_susunan( parse_blocks( $lama->post_content ) );
-}
-
-const MUDE_PESAN_TERKUNCI = 'Susunan halaman ini terkunci: hanya teks yang dapat diubah. Muat ulang halaman, lalu ubah teksnya saja.';
-
-/**
- * Refuses a save through the REST API with a message that the block editor shows.
- *
- * @param stdClass|WP_Error $data Post data about to be saved.
- * @return stdClass|WP_Error
- */
-function mude_jaga_susunan( $data ) {
-	if ( ! isset( $data->ID, $data->post_content ) || ! mude_melanggar_kunci( $data->ID, $data->post_content ) ) {
-		return $data;
-	}
-	// The autosave endpoint of WordPress cannot handle an error here.
-	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-		$data->post_content = get_post( $data->ID )->post_content;
-		return $data;
-	}
-	return new WP_Error( 'mude_susunan_terkunci', MUDE_PESAN_TERKUNCI, array( 'status' => 403 ) );
-}
-
-/**
- * Stops every other way to save: the classic form of post.php, XML-RPC and the restore of
- * a revision with another structure. All of them go through wp_insert_post().
- *
- * @param array $data    Slashed post data about to be saved.
- * @param array $postarr Data as passed to wp_insert_post().
- */
-function mude_jaga_tulis( array $data, array $postarr ): array {
-	if ( ! empty( $postarr['ID'] ) && mude_melanggar_kunci( (int) $postarr['ID'], wp_unslash( $data['post_content'] ) ) ) {
-		wp_die( esc_html( MUDE_PESAN_TERKUNCI ), '', array( 'response' => 403, 'back_link' => true ) );
-	}
-	return $data;
-}
-
-/**
- * The lock and the menu links depend on the page key. As protected meta it is not listed in the
- * custom fields box, and no user can add, change or delete it: not there, not by AJAX, not by XML-RPC.
- *
- * @param bool   $dilindungi Whether the key is protected so far.
- * @param string $kunci_meta Meta key.
- * @param string $jenis      Object type.
- */
-function mude_lindungi_kunci( bool $dilindungi, string $kunci_meta, string $jenis ): bool {
-	// The database compares meta keys without regard to case.
-	return $dilindungi || ( 'post' === $jenis && 0 === strcasecmp( $kunci_meta, 'mude_kunci' ) );
 }

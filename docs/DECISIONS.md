@@ -1,6 +1,6 @@
 # Decisions
 
-All decisions were accepted by the owner on 2026-12-28, in a planning session for the WordPress conversion. Add new ones at the end. To change one, add a new decision that replaces it.
+ADR-001 to ADR-014 were accepted by the owner on 2026-12-28, in a planning session for the WordPress conversion. Later decisions carry their own date. Add new ones at the end. To change one, add a new decision that replaces it.
 
 ## ADR-001: Replace the current theme on muhammadiyah.de
 
@@ -231,3 +231,36 @@ Status: Accepted
 **Consequences:** The build and workflow paths change with the move.
 
 **Revisit when:** The theme or plugin is used by another site.
+
+## ADR-015: Editors may add items, and the block editor is optional
+
+Status: Accepted on 2026-12-29. Changes ADR-002 and ADR-004; the rest of both stays.
+
+**Context:** The block editor shows a page as plain text, without the look of the site. The lock allows a change of text only, so a new event in Sejarah needs a developer.
+
+**Decision:** Editors can add and remove items inside a section, such as an event or an explanation. The layout stays locked. The block editor may stay if the layout cannot be changed there and the content is directly visible as on the site. If it cannot do that, another editing screen replaces it for page text.
+
+**Alternatives:**
+
+- Text changes only: a developer is needed for every new item
+
+**Consequences:** The lock must tell items from layout, in the editor and on the server. Each language is its own page, so an item added in one language must be added in the other two by hand.
+
+**Revisit when:** Editors need new sections or page layouts.
+
+## ADR-016: The block editor stays, with an item menu
+
+Status: Accepted on 2026-12-29. Carries out ADR-015. The owner approved the design of the editing screen.
+
+**Context:** ADR-015 allows the block editor only if the content looks as on the site and the layout cannot change.
+
+**Decision:** Keep the block editor. Load the site styles into it. One table names the blocks that are items. The editor offers add, move and remove for them in a toolbar menu, and a button below each list adds one. The server checks the same table on every save.
+
+**Alternatives:**
+
+- A form per page with a live preview: it needs its own editing screen, saving, revisions and link editing
+- Loosening the template lock for item containers: WordPress then offers every block type and design control there
+
+**Consequences:** The editor code depends on how WordPress draws blocks and on a `__unstable` filter. Run the `tests/pola` suites after a WordPress update. A new kind of repeating block needs a line in `MUDE_BUTIR`.
+
+**Revisit when:** A WordPress update breaks the item menu, or Editors need new sections.
