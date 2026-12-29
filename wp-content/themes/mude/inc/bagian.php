@@ -5,7 +5,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MUDE_SUBSTACK = 'https://muhammadiyahjerman.substack.com';
+// The default links of the channels. The plugin mude-core can change them and holds the same ones.
+// The content of the imported pages holds these, see mude_tautan_kanal().
+const MUDE_KANAL_AWAL = array(
+	'instagram' => 'https://www.instagram.com/pcim_jermanraya/',
+	'youtube'   => 'https://www.youtube.com/@PCIMJermanRaya',
+	'substack'  => 'https://muhammadiyahjerman.substack.com',
+);
 
 // Attributes of every link that leaves the site, mailto links included.
 const MUDE_TAB_BARU = ' target="_blank" rel="noopener"';
@@ -30,26 +36,61 @@ function mude_ikon( string $nama ): string {
 }
 
 /**
+ * Returns the current links of the channels: those of mude-core, else the defaults.
+ *
+ * @return array{instagram:string,youtube:string,substack:string}
+ */
+function mude_kanal_url(): array {
+	$pengaturan = function_exists( 'mude_core_pengaturan' ) ? mude_core_pengaturan() : array();
+	return array_intersect_key( $pengaturan, MUDE_KANAL_AWAL ) + MUDE_KANAL_AWAL;
+}
+
+/**
+ * Returns the account name of an Instagram or YouTube link: "@" and the last part of its path.
+ *
+ * @param string $url Link in the form of mude_core_baca_tautan().
+ */
+function mude_akun( string $url ): string {
+	$bagian = explode( '/', rtrim( $url, '/' ) );
+	return '@' . ltrim( rawurldecode( end( $bagian ) ), '@' );
+}
+
+/**
+ * Replaces the default account names in a text of a page with the current ones.
+ *
+ * @param string $teks Plain text.
+ */
+function mude_ganti_akun( string $teks ): string {
+	$url   = mude_kanal_url();
+	$ganti = array();
+	foreach ( array( 'instagram', 'youtube' ) as $layanan ) {
+		$ganti[ mude_akun( MUDE_KANAL_AWAL[ $layanan ] ) ] = mude_akun( $url[ $layanan ] );
+	}
+	return strtr( $teks, $ganti );
+}
+
+/**
  * Returns the channels of the association, keyed by their CSS class.
  *
  * @return array<string,array{url:string,nama:string,akun:string,ikon:string}>
  */
 function mude_kanal(): array {
+	$url = mude_kanal_url();
 	return array(
 		'ig' => array(
-			'url'  => 'https://www.instagram.com/pcim_jermanraya/',
+			'url'  => $url['instagram'],
 			'nama' => 'Instagram',
-			'akun' => '@pcim_jermanraya',
+			'akun' => mude_akun( $url['instagram'] ),
 			'ikon' => 'instagram',
 		),
 		'yt' => array(
-			'url'  => 'https://www.youtube.com/@PCIMJermanRaya',
+			'url'  => $url['youtube'],
 			'nama' => 'YouTube',
-			'akun' => '@PCIMJermanRaya',
+			'akun' => mude_akun( $url['youtube'] ),
 			'ikon' => 'youtube',
 		),
 		'nl' => array(
-			'url'  => MUDE_SUBSTACK,
+			'url'  => $url['substack'],
 			'nama' => 'Newsletter',
 			'akun' => 'Substack',
 			'ikon' => 'substack',

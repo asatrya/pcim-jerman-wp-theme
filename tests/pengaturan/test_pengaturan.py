@@ -1,11 +1,13 @@
-"""TASK-013: settings for the term of office and legal data, tested against a running site.
+"""TASK-013 and TASK-015: settings for the term of office, legal data and channel links,
+tested against a running site.
 
     bin/mulai.sh
     python3 tests/pengaturan/test_pengaturan.py
 
 Another instance: COMPOSE_PROJECT_NAME=mude-dua MUDE_URL=http://localhost:8089 python3 ...
 The passwords come from the environment or .env. The option mude_pengaturan is put back as it
-was, and the temporary page and Author account are removed.
+was, and the temporary pages and Author account are removed. The channel link tests need the
+imported pages of the site.
 """
 
 import base64
@@ -27,6 +29,11 @@ URL = os.environ.get("MUDE_URL", "http://localhost:8088").rstrip("/")
 SCREEN = "/wp-admin/options-general.php?page=mude_pengaturan"
 WARNING_ID = 'id="mude-data-hukum-kosong"'
 REJECTED = "Masa khidmat tidak diubah"
+INSTAGRAM = "https://www.instagram.com/pcim_jermanraya/"
+YOUTUBE = "https://www.youtube.com/@PCIMJermanRaya"
+SUBSTACK = "https://muhammadiyahjerman.substack.com"
+DEFAULT_LINKS = {"instagram": INSTAGRAM, "youtube": YOUTUBE, "substack": SUBSTACK}
+LANGUAGES = ("id", "de", "en")
 
 EMPTY_TEKS = {"id": "", "de": "", "en": ""}
 EMPTY = {
@@ -36,6 +43,7 @@ EMPTY = {
     "register_nomor": "",
     "penanggung_jawab": "",
     "privasi": EMPTY_TEKS,
+    **DEFAULT_LINKS,
 }
 LABELS = [
     "Nama pengurus (Vorstand) yang tercatat di register",
@@ -52,6 +60,9 @@ FILLED = {
     "register_nomor": "UJI 0",
     "penanggung_jawab": "Uji Tiga\nUji-Strasse 0",
     "privasi": {"id": "Uji privasi", "de": "Test Datenschutz", "en": "Test privacy"},
+    "instagram": "https://www.instagram.com/uji_lama/",
+    "youtube": "https://www.youtube.com/@UjiLama",
+    "substack": "https://uji-lama.example.com",
 }
 
 
@@ -238,6 +249,51 @@ def warning(html):
     return match.group(0) if match else None
 
 
+class Links(HTMLParser):
+    """The links of a page: (area, class, href, text). The area is nav, join, footer, main or ''."""
+
+    AREAS = {"nav": "nav", "aside": "join", "footer": "footer", "main": "main"}
+
+    def __init__(self, html):
+        super().__init__()
+        self.links = []
+        self._area = ""
+        self._link = None
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in self.AREAS:
+            self._area = self.AREAS[tag]
+        elif tag == "a":
+            self._link = [self._area, attrs.get("class") or "", attrs.get("href") or "", ""]
+
+    def handle_data(self, data):
+        if self._link:
+            self._link[3] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._link:
+            self.links.append(tuple(self._link))
+            self._link = None
+        elif tag in self.AREAS:
+            self._area = ""
+
+
+def add_page(title, content):
+    """A temporary published page. Returns its ID; it is deleted after the tests."""
+    page = {
+        "post_type": "page",
+        "post_status": "publish",
+        "post_title": title,
+        "post_name": title.lower().replace(" ", "-"),
+        "post_content": content,
+    }
+    page_id = int(php(f"return wp_insert_post( wp_slash( {literal(page)} ) );"))
+    unittest.addModuleCleanup(php, f"return (bool) wp_delete_post( {page_id}, true );")
+    return page_id
+
+
 def setUpModule():
     global php, ORIGINAL, ADMIN, EDITOR, AUTHOR, AUTHOR_ID, EDITOR_ID, PAGE_ID, PAGE_PATH
     php = WordPress()
@@ -257,15 +313,9 @@ def setUpModule():
         php, f"require_once ABSPATH . 'wp-admin/includes/user.php'; return wp_delete_user( {AUTHOR_ID} );"
     )
 
-    page = {
-        "post_type": "page",
-        "post_status": "publish",
-        "post_title": f"Uji T013 {tag}",
-        "post_name": f"uji-t013-{tag}",
-        "post_content": '<p>PENUH=[mude_masa_khidmat] AWAL=[mude_masa_khidmat bagian="awal"] SELESAI</p>',
-    }
-    PAGE_ID = int(php(f"return wp_insert_post( wp_slash( {literal(page)} ) );"))
-    unittest.addModuleCleanup(php, f"return (bool) wp_delete_post( {PAGE_ID}, true );")
+    PAGE_ID = add_page(
+        f"Uji T013 {tag}", '<p>PENUH=[mude_masa_khidmat] AWAL=[mude_masa_khidmat bagian="awal"] SELESAI</p>'
+    )
     PAGE_PATH = php(f"return wp_make_link_relative( get_permalink( {PAGE_ID} ) );")
 
     ADMIN = Client("admin", password("MUDE_ADMIN_PASSWORD"))
@@ -380,6 +430,211 @@ class LegalData(unittest.TestCase):
         })
         self.assertEqual(status, 302)
         self.assertEqual(read_option(), {**FILLED, "privasi": {**FILLED["privasi"], "de": "Neu"}})
+
+
+def site_pages():
+    """URLs of the imported home, About and Contact pages: {key: {language: url}}."""
+    return php(
+        "$out = array(); foreach ( array( 'beranda', 'tentang', 'kontak' ) as $key ) {"
+        " foreach ( mude_halaman()[ $key ] ?? array() as $language => $id ) {"
+        " $out[ $key ][ $language ] = get_permalink( $id ); } } return $out;"
+    )
+
+
+class ChannelLinks(unittest.TestCase):
+    """What visitors see on the imported pages."""
+
+    CARD = {
+        "id": "Ikuti @uji_baru",
+        "de": "@uji_baru folgen",
+        "en": "Follow @uji_baru",
+    }
+    NEWSLETTER = {
+        "id": "Newsletter di Substack",
+        "de": "Newsletter auf Substack",
+        "en": "Newsletter on Substack",
+    }
+    NEWS = {"id": "Berita", "de": "Aktuelles", "en": "News"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = site_pages()
+        missing = [f"{key} ({language})" for key in ("beranda", "tentang", "kontak") for language in LANGUAGES
+                   if not (cls.pages or {}).get(key, {}).get(language)]
+        if missing:
+            raise unittest.SkipTest("the pages of the site are not imported: " + ", ".join(missing))
+
+    def links(self, key, language, area):
+        html = Client().get(self.pages[key][language])
+        return [link[1:] for link in Links(html).links if link[0] == area]
+
+    def external(self, key, language, area):
+        return [link for link in self.links(key, language, area)
+                if link[1].startswith("http") and not link[1].startswith(URL)]
+
+    def check_site(self, instagram, youtube, substack, account_ig, account_yt, card):
+        for language in LANGUAGES:
+            with self.subTest(language=language):
+                news = [(href, text) for _, href, text in self.external("beranda", language, "nav")]
+                self.assertEqual(news, [(substack, self.NEWS[language])])
+
+                footer = [(href, text) for _, href, text in self.external("tentang", language, "footer")]
+                self.assertEqual(footer, [(instagram, "Instagram"), (youtube, "YouTube"), (substack, "Newsletter")])
+
+                home = self.external("beranda", language, "main")
+                self.assertEqual(home, [
+                    ("btn ig", instagram, "Instagram"),
+                    ("btn yt", youtube, "YouTube"),
+                    ("btn nl", substack, "Newsletter"),
+                    ("ig", instagram, "Instagram" + card[language]),
+                    ("yt", youtube, "YouTube" + {"id": "Tonton kajian kami", "de": "Unsere Vorträge ansehen",
+                                                 "en": "Watch our lectures"}[language]),
+                    ("nl", substack, "Newsletter" + {"id": "Berlangganan di Substack", "de": "Auf Substack abonnieren",
+                                                     "en": "Subscribe on Substack"}[language]),
+                ])
+
+                strip = [(href, text) for _, href, text in self.external("tentang", language, "join")]
+                self.assertEqual(strip, [(instagram, "Instagram" + account_ig), (youtube, "YouTube" + account_yt),
+                                         (substack, "NewsletterSubstack")])
+
+                contact = [(href, text) for _, href, text in self.external("kontak", language, "main")]
+                self.assertEqual(contact, [(instagram, "Instagram " + account_ig), (youtube, "YouTube " + account_yt),
+                                           (substack, self.NEWSLETTER[language])])
+
+    def check_default_site(self):
+        self.check_site(INSTAGRAM, YOUTUBE, SUBSTACK, "@pcim_jermanraya", "@PCIMJermanRaya", {
+            "id": "Ikuti @pcim_jermanraya",
+            "de": "@pcim_jermanraya folgen",
+            "en": "Follow @pcim_jermanraya",
+        })
+
+    def test_defaults_while_nothing_is_saved(self):
+        delete_option()
+        fields = Form(ADMIN.get(SCREEN)).fields
+        self.assertEqual({key: fields[field(key)] for key in DEFAULT_LINKS}, DEFAULT_LINKS)
+        self.check_default_site()
+
+    def test_one_save_changes_every_place_in_three_languages(self):
+        set_option(EMPTY)
+        contact = "return get_post( mude_halaman()['kontak']['id'] )->post_content;"
+        stored = php(contact)
+        save(ADMIN, {
+            "instagram": "https://www.instagram.com/uji_baru/",
+            "youtube": "https://www.youtube.com/@UjiKanalBaru",
+            "substack": "https://uji-baru.substack.com",
+        })
+        self.check_site("https://www.instagram.com/uji_baru/", "https://www.youtube.com/@UjiKanalBaru",
+                        "https://uji-baru.substack.com", "@uji_baru", "@UjiKanalBaru", self.CARD)
+        for url in (url for languages in self.pages.values() for url in languages.values()):
+            html = Client().get(url)
+            for old in ("pcim_jermanraya", "PCIMJermanRaya", "muhammadiyahjerman.substack.com"):
+                self.assertNotIn(old, html, url)
+        self.assertEqual(php(contact), stored, "the page content is not changed")
+
+        save(ADMIN, dict.fromkeys(DEFAULT_LINKS, ""))
+        self.check_default_site()
+
+    def test_other_links_in_page_content_stay_as_written(self):
+        content = (
+            '<p><a href="https://muhammadiyahjerman.substack.com/p/uji-artikel">Artikel @pcim_jermanraya</a></p>'
+            '<p><a href="https://www.instagram.com/p/uji/">Foto @pcim_jermanraya</a> @pcim_jermanraya</p>'
+            '<p><a href="https://www.instagram.com/pcim_jermanraya">IG @pcim_jermanraya</a></p>'
+            '<p><a href="https://www.youtube.com/@PCIMJermanRaya/"><strong>@PCIMJermanRaya</strong> di YouTube</a></p>'
+            '<p><a href="https://muhammadiyahjerman.substack.com/">Langganan</a></p>'
+        )
+        page_id = add_page(f"Uji T015 {secrets.token_hex(4)}", content)
+        set_option({**FILLED, "instagram": "https://www.instagram.com/uji_baru/",
+                    "youtube": "https://www.youtube.com/@UjiKanalBaru", "substack": "https://uji-baru.substack.com"})
+        html = json.loads(Client().get(f"/?rest_route=/wp/v2/pages/{page_id}"))["content"]["rendered"]
+        self.assertEqual([(href, text) for _, _, href, text in Links(html).links], [
+            ("https://muhammadiyahjerman.substack.com/p/uji-artikel", "Artikel @pcim_jermanraya"),
+            ("https://www.instagram.com/p/uji/", "Foto @pcim_jermanraya"),
+            ("https://www.instagram.com/uji_baru/", "IG @uji_baru"),
+            ("https://www.youtube.com/@UjiKanalBaru", "@UjiKanalBaru di YouTube"),
+            ("https://uji-baru.substack.com", "Langganan"),
+        ])
+        self.assertIn("</a> @pcim_jermanraya</p>", html, "text outside a link stays")
+        self.assertIn("<strong>@UjiKanalBaru</strong>", html)
+
+    def test_hostile_stored_values_never_reach_a_link(self):
+        set_option({**FILLED, "instagram": "javascript:alert(1)",
+                    "youtube": '"><script>alert(4)</script>', "substack": ["x"]})
+        self.assertEqual({key: read_functions()[0][key] for key in DEFAULT_LINKS}, DEFAULT_LINKS)
+        self.check_default_site()
+        for url in (url for languages in self.pages.values() for url in languages.values()):
+            html = Client().get(url)
+            self.assertNotIn("javascript:alert", html)
+            self.assertNotIn("alert(4)", html)
+        screen = ADMIN.get(SCREEN)
+        self.assertNotIn("<script>alert(4)", screen)
+        self.assertEqual({key: Form(screen).fields[field(key)] for key in DEFAULT_LINKS}, DEFAULT_LINKS)
+
+
+class LinkSettings(unittest.TestCase):
+    """What the settings screen accepts."""
+
+    def setUp(self):
+        set_option(FILLED)
+
+    def test_screen_names_the_links(self):
+        screen = ADMIN.get(SCREEN)
+        self.assertIn("<h1>Link, masa khidmat, dan data hukum</h1>", screen)
+        self.assertIn("Media sosial dan newsletter", screen)
+        for key, label in (("instagram", "Instagram"), ("youtube", "YouTube"), ("substack", "Substack")):
+            self.assertIn(f'<label for="mude-{key}">{label}</label>', screen)
+
+    def test_pasted_links_are_cleaned(self):
+        for typed, kept in (
+            (("https://www.instagram.com/uji_akun?igsh=MzRlODBiNWFlZA==", "https://youtube.com/@UjiKanal?si=abc",
+              "https://uji.substack.com/?utm_source=share#a"),
+             ("https://www.instagram.com/uji_akun/", "https://www.youtube.com/@UjiKanal", "https://uji.substack.com")),
+            (("  Instagram.com/uji.akun/  ", "m.youtube.com/@Uji-Kanal.1/", "Berita.Example.org"),
+             ("https://www.instagram.com/uji.akun/", "https://www.youtube.com/@Uji-Kanal.1",
+              "https://berita.example.org")),
+            (("http://instagram.com/uji_akun/#x", "http://www.youtube.com/@Uji_Kanal#x",
+              "http://uji.example.com/a%C3%BC/"),
+             ("https://www.instagram.com/uji_akun/", "https://www.youtube.com/@Uji_Kanal",
+              "https://uji.example.com/a%C3%BC")),
+        ):
+            with self.subTest(typed=typed):
+                screen = save(ADMIN, dict(zip(DEFAULT_LINKS, typed)))
+                self.assertNotIn("tidak diubah", screen)
+                stored = read_option()
+                self.assertEqual(tuple(stored[key] for key in DEFAULT_LINKS), kept)
+
+    def test_invalid_links_keep_the_old_value_and_say_so(self):
+        invalid = {
+            "instagram": ("https://www.instagram.com/p/ABC/", "https://www.instagram.com/", "uji_akun",
+                          "@uji_akun", "https://instagram.com.example.org/uji", "https://user@instagram.com/uji",
+                          "https://instagram.com:8080/uji", "https://instagram.com/uji akun",
+                          'https://instagram.com/uji"x', "https://instagram.com/<b>", "javascript:alert(1)"),
+            "youtube": ("https://www.youtube.com/channel/UC123", "https://www.youtube.com/c/Uji",
+                        "https://youtu.be/@Uji", "https://www.youtube.com/@Uji/videos", "https://www.youtube.com/@",
+                        "https://www.youtube.com/watch?v=abc", "https://www.youtube.com/@Uji'x"),
+            "substack": ("uji", "ftp://uji.substack.com", "https://user:pw@uji.substack.com",
+                         "https://uji.substack.com:443", "https://uji.substack.com/<x>",
+                         "data:text/html,x", "https://example.org\\@uji.substack.com"),
+        }
+        names = {"instagram": "Instagram", "youtube": "YouTube", "substack": "Substack"}
+        for key, values in invalid.items():
+            for typed in values:
+                with self.subTest(key=key, typed=typed):
+                    set_option(FILLED)
+                    screen = save(ADMIN, {key: typed, "register_nomor": "UJI 1"})
+                    self.assertIn(f"Link {names[key]} tidak diubah", screen)
+                    self.assertEqual(screen.count("tidak diubah"), 1)
+                    self.assertEqual(read_option(), {**FILLED, "register_nomor": "UJI 1"})
+
+    def test_an_empty_field_brings_back_the_default(self):
+        screen = save(ADMIN, {"instagram": "", "youtube": "   ", "substack": ""})
+        self.assertNotIn("tidak diubah", screen)
+        self.assertEqual(read_option(), {**FILLED, **DEFAULT_LINKS})
+
+    def test_first_save_with_an_invalid_link_reports_it_once(self):
+        delete_option()
+        screen = save(ADMIN, {"instagram": "uji_akun"})
+        self.assertEqual(screen.count("Link Instagram tidak diubah"), 1)
+        self.assertEqual(read_option()["instagram"], INSTAGRAM)
 
 
 class Warning(unittest.TestCase):

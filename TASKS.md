@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-29: 15 of 19 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-29: 16 of 20 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -29,6 +29,13 @@ Status on 2026-12-29: 15 of 19 tasks are done. A ticked task passed an independe
 - [x] TASK-014 "Impor isi awal" button
   - Imports the text in three languages, board, departments and the gallery photos.
   - A second run changes and duplicates nothing.
+- [x] TASK-015 Settings: the links to Instagram, YouTube and Substack
+  - The three links are set in wp-admin, in the settings of `mude-core`, instead of being written in the theme.
+  - The current links are the default values, so the site looks the same after the update.
+  - One change applies everywhere in all three languages: the "Berita" menu item, the channel buttons and cards, the footer and the contact page. This includes pages that are already imported.
+  - The account name shown next to a link (such as `@pcim_jermanraya`) matches the link.
+  - The theme still works without the plugin.
+  - Status: built on 2026-12-29 and checked separately. Imported pages keep the default links in their content; the theme replaces them when a page is shown. The editor of the home and contact pages can still show the defaults.
 
 ## Phase 3: Theme `mude`
 

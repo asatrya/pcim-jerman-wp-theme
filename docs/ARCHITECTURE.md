@@ -57,6 +57,12 @@ The content stays available when the theme is replaced, because the plugin owns 
 - The server refuses a change of the block structure on every save by a signed-in non-Administrator (`wp_insert_post`). Cron and WP-CLI without a user are not checked.
 - Data areas are server-rendered blocks `mude/*`. Links that must not be lost are the block `mude/tautan`.
 
+## Channel Links
+
+- The links to Instagram, YouTube and Substack are settings of `mude-core`. The theme holds the same defaults (`MUDE_KANAL_AWAL`) and works without the plugin.
+- The account name is not stored. It comes from the link, so the two cannot differ.
+- Imported pages keep the default links in their content. The theme replaces them when a page is shown (`mude_tautan_kanal`), so no page needs a new import. A link to any other address stays as written.
+
 ## Old and Unknown URLs
 
 `inc/fallback.php` answers 404 for archives, author pages, search, feeds, attachment pages and wrong language prefixes. It also stops every redirect on a 404.

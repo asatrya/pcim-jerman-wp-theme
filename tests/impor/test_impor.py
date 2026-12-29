@@ -125,6 +125,12 @@ SLUGS = {
     "impressum": ("informasi-hukum", "impressum", "legal-notice"),
     "privasi": ("privasi", "datenschutz", "privacy"),
 }
+# The channel links, which have defaults (TASK-015).
+DEFAULT_LINKS = {
+    "instagram": "https://www.instagram.com/pcim_jermanraya/",
+    "youtube": "https://www.youtube.com/@PCIMJermanRaya",
+    "substack": "https://muhammadiyahjerman.substack.com",
+}
 EMPTY_LEGAL = {
     "vorstand": "", "register_pengadilan": "", "register_nomor": "", "penanggung_jawab": "",
     "privasi": teks("", "", ""),
@@ -521,7 +527,7 @@ class ImportedContent(unittest.TestCase):
     def test_term_is_set_and_legal_data_stays_empty(self):
         settings = php("return mude_core_pengaturan();")
         self.assertEqual(settings.pop("masa_khidmat"), "2025–2027")
-        self.assertEqual(settings, EMPTY_LEGAL)
+        self.assertEqual(settings, {**EMPTY_LEGAL, **DEFAULT_LINKS})
 
     def test_pages_have_slug_language_and_translations(self):
         pages = php('''

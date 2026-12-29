@@ -36,6 +36,7 @@ The agreed differences are listed in `docs/PRD.md`.
 ## Data
 
 - [ ] A new term of office appears on every page that shows it
+- [ ] A new channel link appears everywhere it is shown, in all three languages, with its account name
 - [ ] Empty legal data shows "Belum diisi" and the admin warning
 - [ ] The import fills an empty site
 - [ ] A second import changes and duplicates nothing

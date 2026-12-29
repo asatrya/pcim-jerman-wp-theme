@@ -8,6 +8,7 @@
 - Theme `mude`: header, footer, nine pages in Indonesian, German and English, gallery popup, article and 404 pages.
 - Plugin `mude-core`: board members, departments, gallery, settings and the initial import.
 - Local WordPress in Docker (`bin/mulai.sh`), ZIP packages (`bin/paket.sh`) and a GitHub Actions workflow.
+- Settings for the links to Instagram, YouTube and Substack.
 
 ### Changed
 

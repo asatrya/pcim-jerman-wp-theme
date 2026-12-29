@@ -11,6 +11,7 @@ add_filter( 'render_block_core/group', 'mude_ganti_elemen', 10, 2 );
 add_filter( 'render_block_core/paragraph', 'mude_ganti_elemen', 10, 2 );
 add_filter( 'render_block_core/list', 'mude_bungkus_butir', 10, 2 );
 add_filter( 'render_block_core/list', 'mude_tebalkan_tahun', 10, 2 );
+add_filter( 'the_content', 'mude_tautan_kanal', 20 );
 add_filter( 'the_content', 'mude_tautan_isi', 20 );
 add_action( 'enqueue_block_editor_assets', 'mude_muat_skrip_editor' );
 add_filter( 'block_editor_settings_all', 'mude_kunci_editor', 10, 2 );
@@ -149,7 +150,7 @@ function mude_blok_kanal( array $atribut ): string {
 	foreach ( mude_kanal() as $kelas => $kanal ) {
 		$html .= '<a class="' . esc_attr( $kartu ? $kelas : "btn $kelas" ) . '" href="' . esc_url( $kanal['url'] ) . '"' . MUDE_TAB_BARU . '>' . mude_ikon( $kanal['ikon'] );
 		$html .= $kartu
-			? '<h3>' . esc_html( $kanal['nama'] ) . '</h3><span class="act">' . esc_html( $atribut[ $kelas ] ) . '</span></a>'
+			? '<h3>' . esc_html( $kanal['nama'] ) . '</h3><span class="act">' . esc_html( mude_ganti_akun( $atribut[ $kelas ] ) ) . '</span></a>'
 			: '<span>' . esc_html( $kanal['nama'] ) . '</span></a>';
 	}
 	return '<div class="' . ( $kartu ? 'duo' : 'cta' ) . '">' . $html . '</div>';
@@ -418,6 +419,43 @@ function mude_tebalkan_tahun( string $html, array $blok ): string {
 		return $html;
 	}
 	return (string) preg_replace( '#(<li\b[^>]*>)\s*(\d{4}(?!\d)|\[mude_masa_khidmat[^\]]*\])#', '$1<b>$2</b>', $html );
+}
+
+/**
+ * Points the channel links of a page to the current channels, with their account names.
+ * The content of the imported pages holds the default links. Other links stay as written.
+ *
+ * @param string $isi Page content.
+ */
+function mude_tautan_kanal( string $isi ): string {
+	$ganti = array();
+	foreach ( mude_kanal_url() as $layanan => $url ) {
+		if ( MUDE_KANAL_AWAL[ $layanan ] !== $url ) {
+			$ganti[ rtrim( MUDE_KANAL_AWAL[ $layanan ], '/' ) ] = $url;
+		}
+	}
+	if ( ! $ganti ) {
+		return $isi;
+	}
+
+	$tag   = new WP_HTML_Tag_Processor( $isi );
+	$dalam = false; // Inside a channel link.
+	while ( $tag->next_token() ) {
+		if ( 'A' === $tag->get_token_name() ) {
+			$href  = $tag->is_tag_closer() ? '' : rtrim( trim( (string) $tag->get_attribute( 'href' ) ), '/' );
+			$dalam = isset( $ganti[ $href ] );
+			if ( $dalam ) {
+				$tag->set_attribute( 'href', $ganti[ $href ] );
+			}
+		} elseif ( $dalam && '#text' === $tag->get_token_name() ) {
+			$teks = $tag->get_modifiable_text();
+			$baru = mude_ganti_akun( $teks );
+			if ( $baru !== $teks ) {
+				$tag->set_modifiable_text( $baru );
+			}
+		}
+	}
+	return $tag->get_updated_html();
 }
 
 /**

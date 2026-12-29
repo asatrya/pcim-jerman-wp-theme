@@ -44,7 +44,7 @@ mude_tautan_halaman( 'sejarah', 'Sejarah', true );
 mude_tautan_halaman( 'pengurus', 'Pengurus', true );
 mude_tautan_halaman( 'program', 'Program & Galeri', true );
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
-echo '<a class="luar" href="' . esc_url( MUDE_SUBSTACK ) . '"' . MUDE_TAB_BARU . '>' . esc_html( mude_teks( 'Berita' ) ) . mude_ikon( 'tab-baru' ) . '</a>';
+echo '<a class="luar" href="' . esc_url( mude_kanal_url()['substack'] ) . '"' . MUDE_TAB_BARU . '>' . esc_html( mude_teks( 'Berita' ) ) . mude_ikon( 'tab-baru' ) . '</a>';
 mude_tautan_halaman( 'kontak', 'Kontak', true );
 ?>
 </nav>

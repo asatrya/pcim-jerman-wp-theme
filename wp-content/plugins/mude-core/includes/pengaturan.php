@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings: term of office and legal data.
+ * Settings: links of the channels, term of office and legal data.
  *
  * Everything is in the option mude_pengaturan. Nothing here deletes it, so it survives
  * deactivation and removal of the plugin.
@@ -29,9 +29,80 @@ function mude_core_label_data_hukum(): array {
 }
 
 /**
+ * Returns the default links of the channels. The theme holds the same ones (MUDE_KANAL_AWAL).
+ *
+ * @return array<string,string> Service => URL.
+ */
+function mude_core_tautan_awal(): array {
+	return array(
+		'instagram' => 'https://www.instagram.com/pcim_jermanraya/',
+		'youtube'   => 'https://www.youtube.com/@PCIMJermanRaya',
+		'substack'  => 'https://muhammadiyahjerman.substack.com',
+	);
+}
+
+/**
+ * Returns the names of the channels and the form that their links must have.
+ *
+ * @return array<string,array{0:string,1:string}> Service => name, form of the link.
+ */
+function mude_core_bentuk_tautan(): array {
+	return array(
+		'instagram' => array( 'Instagram', 'alamat profil, misalnya https://www.instagram.com/nama_akun/' ),
+		'youtube'   => array( 'YouTube', 'alamat kanal dengan tanda @, misalnya https://www.youtube.com/@namakanal' ),
+		'substack'  => array( 'Substack', 'alamat newsletter, misalnya https://nama.substack.com' ),
+	);
+}
+
+/**
+ * Brings a channel link into its canonical form. Returns '' when it is not a link of the service.
+ * Query and fragment are dropped: share buttons add them.
+ *
+ * sanitize_textarea_field() is no help here, it would remove "%xx" from a link.
+ *
+ * @param string $layanan 'instagram', 'youtube' or 'substack'.
+ * @param mixed  $masukan Link, with or without "https://".
+ */
+function mude_core_baca_tautan( string $layanan, $masukan ): string {
+	// No whitespace, control character, quote or angle bracket anywhere in the link.
+	if ( ! is_string( $masukan ) || 1 !== preg_match( '/^[^\s\p{C}"\'<>]+$/u', trim( $masukan ) ) ) {
+		return '';
+	}
+	// The host admits neither "@" nor ":", so no user info and no port.
+	if ( 1 !== preg_match( '~^(?:https?://)?([\p{L}\p{M}\p{N}.-]+)(/[^?#]*)?(?:[?#].*)?$~iu', trim( $masukan ), $bagian ) ) {
+		return '';
+	}
+	$host  = strtolower( $bagian[1] );
+	$jalur = $bagian[2] ?? '';
+
+	switch ( $layanan ) {
+		case 'instagram':
+			if ( in_array( $host, array( 'instagram.com', 'www.instagram.com' ), true )
+				&& preg_match( '~^/(\.*[A-Za-z0-9_][A-Za-z0-9_.]*)/?$~', $jalur, $akun ) ) {
+				return "https://www.instagram.com/{$akun[1]}/";
+			}
+			break;
+		case 'youtube':
+			// Only the "@" form: the account name that the site shows comes from the link.
+			if ( in_array( $host, array( 'youtube.com', 'www.youtube.com', 'm.youtube.com' ), true )
+				&& preg_match( '~^/@((?:[\p{L}\p{M}\p{N}_.·-]|%[0-9a-f]{2})+)/?$~iu', $jalur, $akun ) ) {
+				return "https://www.youtube.com/@{$akun[1]}";
+			}
+			break;
+		case 'substack':
+			// Any domain: a newsletter may have its own.
+			if ( preg_match( '/^[^.]+(\.[^.]+)+$/', $host ) ) {
+				return "https://$host" . rtrim( $jalur, '/' );
+			}
+			break;
+	}
+	return '';
+}
+
+/**
  * Returns the settings. Every key is present, also when the stored option is damaged.
  *
- * @return array{masa_khidmat:string,vorstand:string,register_pengadilan:string,register_nomor:string,penanggung_jawab:string,privasi:array{id:string,de:string,en:string}}
+ * @return array{instagram:string,youtube:string,substack:string,masa_khidmat:string,vorstand:string,register_pengadilan:string,register_nomor:string,penanggung_jawab:string,privasi:array{id:string,de:string,en:string}}
  */
 function mude_core_pengaturan(): array {
 	$tersimpan = get_option( 'mude_pengaturan' );
@@ -45,6 +116,10 @@ function mude_core_pengaturan(): array {
 		} else {
 			$hasil[ $kunci ] = is_string( $nilai ) ? $nilai : '';
 		}
+	}
+	foreach ( mude_core_tautan_awal() as $layanan => $awal ) {
+		$tautan            = mude_core_baca_tautan( $layanan, $tersimpan[ $layanan ] ?? '' );
+		$hasil[ $layanan ] = '' === $tautan ? $awal : $tautan;
 	}
 	return $hasil;
 }
@@ -94,6 +169,21 @@ function mude_core_daftarkan_pengaturan(): void {
 			'sanitize_callback' => 'mude_core_bersihkan_pengaturan',
 		)
 	);
+
+	add_settings_section( 'mude_tautan', 'Media sosial dan newsletter', 'mude_core_pengantar_tautan', 'mude_pengaturan' );
+	foreach ( mude_core_bentuk_tautan() as $layanan => list( $nama ) ) {
+		add_settings_field(
+			$layanan,
+			$nama,
+			'mude_core_input_tautan',
+			'mude_pengaturan',
+			'mude_tautan',
+			array(
+				'label_for' => 'mude-' . $layanan,
+				'layanan'   => $layanan,
+			)
+		);
+	}
 
 	add_settings_section( 'mude_masa', 'Masa khidmat', '__return_empty_string', 'mude_pengaturan' );
 	add_settings_field(
@@ -159,6 +249,26 @@ function mude_core_bersihkan_pengaturan( $masukan ): array {
 		}
 	}
 
+	foreach ( mude_core_bentuk_tautan() as $layanan => list( $nama, $bentuk ) ) {
+		if ( ! isset( $masukan[ $layanan ] ) ) {
+			continue;
+		}
+		$nilai  = $masukan[ $layanan ];
+		$tautan = mude_core_baca_tautan( $layanan, $nilai );
+
+		if ( '' !== $tautan ) {
+			$hasil[ $layanan ] = $tautan;
+		} elseif ( is_string( $nilai ) && '' === trim( $nilai ) ) {
+			$hasil[ $layanan ] = mude_core_tautan_awal()[ $layanan ];
+		} else {
+			add_settings_error(
+				'mude_pengaturan',
+				$layanan,
+				"Link $nama tidak diubah. Tulis $bentuk. Isian lain sudah disimpan."
+			);
+		}
+	}
+
 	foreach ( array_keys( mude_core_label_data_hukum() ) as $kunci ) {
 		$nilai = $masukan[ $kunci ] ?? null;
 		if ( 'privasi' === $kunci && is_array( $nilai ) ) {
@@ -172,8 +282,8 @@ function mude_core_bersihkan_pengaturan( $masukan ): array {
 
 function mude_core_menu_pengaturan(): void {
 	add_options_page(
-		'Masa khidmat dan data hukum',
-		'Masa khidmat dan data hukum',
+		'Link, masa khidmat, dan data hukum',
+		'Link, masa khidmat, dan data hukum',
 		'manage_options',
 		'mude_pengaturan',
 		'mude_core_halaman_pengaturan'
@@ -193,6 +303,27 @@ function mude_core_halaman_pengaturan(): void {
 		</form>
 	</div>
 	<?php
+}
+
+function mude_core_pengantar_tautan(): void {
+	echo '<p>Link ini tampil di menu Berita, tombol media sosial, bagian bawah situs, dan halaman Kontak. Isian kosong berarti link bawaan. Editor halaman Beranda dan Kontak bisa tetap menampilkan nama akun atau link bawaan; pengunjung melihat yang diisi di sini.</p>';
+}
+
+/**
+ * Prints the field of one channel link. The type is "text": "url" would refuse a link without "https://".
+ *
+ * @param array{label_for:string,layanan:string} $argumen Field arguments.
+ */
+function mude_core_input_tautan( array $argumen ): void {
+	$layanan = $argumen['layanan'];
+	printf(
+		'<input type="text" inputmode="url" class="large-text code" id="%1$s" name="mude_pengaturan[%2$s]" value="%3$s" aria-describedby="%1$s-petunjuk">
+		<p class="description" id="%1$s-petunjuk">%4$s</p>',
+		esc_attr( $argumen['label_for'] ),
+		esc_attr( $layanan ),
+		esc_attr( mude_core_pengaturan()[ $layanan ] ),
+		esc_html( ucfirst( mude_core_bentuk_tautan()[ $layanan ][1] ) . '.' )
+	);
 }
 
 function mude_core_input_masa_khidmat(): void {

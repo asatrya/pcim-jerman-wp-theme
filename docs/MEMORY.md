@@ -8,6 +8,7 @@ Last updated: 2026-12-29
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 passed on 2026-12-29 on a clean ZIP install.
+- TASK-015 is done: the links to Instagram, YouTube and Substack are settings of `mude-core`. It passed a separate check on 2026-12-29.
 - TASK-031 is not started. The live site has not been touched.
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1. It has not run for a `v*` tag.
 
@@ -27,6 +28,7 @@ Last updated: 2026-12-29
 - Photos without Imagick: a PNG about 200000 pixels wide still crashes. A locked `memory_limit` makes answers near the limit vary. The first upload after a restart, and a second large photo in one WP-CLI run, can be rejected.
 - Departments: bulk publish gives no reason for a draft. `<` or `>` in the member list merges lines. A very long name is lost without a message. A password-protected entry is still shown.
 - Settings: text such as `<mail@example.org>` or `%20` is removed from the fields.
+- Channel links: after a link changes, the editor of the home and contact pages can still show the default account name or link. Visitors see the new one.
 - Board: a role typed only in Indonesian gets no hint to add German and English. Editors see the legal-data warning, which they cannot fix.
 - Languages: the import screen uses English Polylang names, which differ in an Indonesian wp-admin. A drafted front page gives 404 for its language.
 - Pages: an Editor can still change a locked page with hand-made REST markup inside a block. Retyping a link inside running text (Kontak, Sejarah) can remove the link.
