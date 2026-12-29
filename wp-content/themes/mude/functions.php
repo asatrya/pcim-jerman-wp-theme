@@ -32,6 +32,9 @@ function mude_siapkan_tema(): void {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'gallery', 'caption', 'style', 'script' ) );
+	// theme.json turns block templates on. A template made in the editor of a page would replace
+	// page.php, and with it the header, the menu and the footer.
+	remove_theme_support( 'block-templates' );
 }
 
 /**

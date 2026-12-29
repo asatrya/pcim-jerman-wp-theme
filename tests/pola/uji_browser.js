@@ -515,6 +515,73 @@ const checks = {
 		console.log( `   ${ total } buttons` );
 	},
 
+	// A disabled block is inert: a link inside it looks fine and does nothing.
+	async 'the link of a data area opens its menu, by mouse, keyboard and touch'( { page, pages } ) {
+		const context = page.context();
+		const opened = async ( target, act ) => {
+			const popup = target.waitForEvent( 'page', { timeout: 10000 } ).catch( () => null );
+			await act();
+			const tab = await popup;
+			const url = tab ? tab.url() : '';
+			if ( tab ) {
+				await tab.close();
+			}
+			return url;
+		};
+		let total = 0;
+		for ( const key of [ 'beranda', 'pengurus', 'program' ] ) {
+			const frame = await edit( page, pages.find( ( p ) => p.key === key && p.language === 'id' ).id );
+			const content = await serialized( page );
+			const links = frame.locator( '.mude-catatan a' );
+			const count = await links.count();
+			assert.ok( count > 0, key );
+			for ( let i = 0; i < count; i++ ) {
+				const href = await links.nth( i ).getAttribute( 'href' );
+				assert.equal( await opened( context, () => links.nth( i ).click() ), href, `${ key }: click` );
+				await page.bringToFront();
+			}
+			total += count;
+			// The keyboard: the arrow keys reach the link, and Enter opens it.
+			await frame.locator( '[data-type="core/heading"]' ).first().click();
+			const atLink = () => frame.evaluate( () => !! document.activeElement.closest( '.mude-catatan a' ) );
+			for ( let i = 0; i < 30 && ! await atLink(); i++ ) {
+				await page.keyboard.press( 'ArrowDown' );
+				await page.waitForTimeout( 150 );
+			}
+			assert.ok( await atLink(), `${ key }: the arrow keys miss the link` );
+			assert.match( await opened( context, () => page.keyboard.press( 'Enter' ) ), /\/wp-admin\/edit\.php\?post_type=mude_/, `${ key }: Enter` );
+			await page.bringToFront();
+			// The area itself stays: nothing removes or copies it.
+			for ( const keys of [ [ 'Delete' ], [ 'Backspace' ], [ 'Meta+x' ], [ 'Meta+c', 'Meta+v' ] ] ) {
+				await frame.locator( '.mude-catatan' ).first().click( { position: { x: 5, y: 5 } } );
+				for ( const one of keys ) {
+					await page.keyboard.press( one );
+				}
+				await page.waitForTimeout( 300 );
+				assert.equal( await serialized( page ), content, `${ key }: ${ keys.join( ' ' ) }` );
+			}
+		}
+		const phone = await context.browser().newContext( { storageState: await context.storageState(), viewport: { width: 390, height: 844 },
+			isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36' } );
+		try {
+			const small = await phone.newPage();
+			small.setDefaultTimeout( 90000 );
+			const frame = await edit( small, pages.find( ( p ) => p.key === 'pengurus' && p.language === 'id' ).id );
+			const link = frame.locator( '.mude-catatan a' ).first();
+			await link.scrollIntoViewIfNeeded();
+			assert.match( await opened( phone, () => link.tap() ), /post_type=mude_pengurus/, 'tap on a phone' );
+		} finally {
+			await phone.close();
+		}
+		console.log( `   ${ total } links` );
+	},
+
+	// A block template would replace the layout of the theme: the editor offers none.
+	async 'the editor offers no page template'( { page, pages } ) {
+		await edit( page, pages.find( ( p ) => p.key === 'sejarah' && p.language === 'id' ).id );
+		assert.equal( await page.evaluate( () => window.wp.data.select( 'core/editor' ).getEditorSettings().supportsTemplateMode ), false );
+	},
+
 	// Runs last: it changes every page.
 	async 'every page of the three languages opens without a warning and saves'( { page, pages } ) {
 		const failures = [];

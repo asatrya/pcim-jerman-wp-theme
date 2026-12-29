@@ -534,6 +534,24 @@ class Lock(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertEqual(stored(self.page), self.page["content"])
 
+    def test_a_block_template_cannot_take_header_and_footer_away(self):
+        # A template made in the editor of a page would replace page.php, with header, menu and footer.
+        page, slug = self.page["id"], f"uji-pola-{TAG}"
+        template = php(
+            "$id = wp_insert_post( array( 'post_type' => 'wp_template', 'post_status' => 'publish', 'post_title' => 'uji',"
+            f" 'post_name' => '{slug}', 'post_content' => '<!-- wp:post-content /-->' ) );"
+            " wp_set_object_terms( $id, get_stylesheet(), 'wp_theme' ); return $id;"
+        )
+        self.addCleanup(php, f"wp_delete_post( {template}, true ); delete_post_meta( {page}, '_wp_page_template' ); return true;")
+        admin = Client("admin", password("MUDE_ADMIN_PASSWORD"))
+        status, _ = admin.rest("POST", f"/wp/v2/pages/{page}", {"template": slug})
+        self.assertEqual(status, 400)
+        # A page that got such a template before the theme turned templates off.
+        php(f"update_post_meta( {page}, '_wp_page_template', '{slug}' ); return true;")
+        html = visit(self.page["url"])
+        for part in ('<header class="top">', '<nav class="nav"', "<footer>"):
+            self.assertIn(part, html)
+
     def test_editor_saves_a_page_after_adding_a_note_to_a_block(self):
         # WordPress offers notes (Ctrl/Cmd+Alt+M). It stores the note number in the block.
         content = self.page["content"].replace("<!-- wp:paragraph -->", '<!-- wp:paragraph {"metadata":{"noteId":[1]}} -->', 1)

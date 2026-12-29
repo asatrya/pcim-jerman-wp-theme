@@ -8,7 +8,7 @@ Last updated: 2026-12-29
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 passed on 2026-12-29 on a clean ZIP install.
-- TASK-027 is built and checked by its author, not yet by an independent test: the editor looks like the site, the menu "Butir" adds, moves and removes items, a button below each list adds one (mouse and touch only), and the layout is locked for Administrators too (ADR-016).
+- TASK-027 is built and open. Its independent test on 2026-12-29 failed on two defects: block templates could take header and footer away, and the menu links of the data areas were dead. The tester fixed both, so an independent test of the fixes is open. The rest passed: the editor looks like the site, the menu "Butir" adds, moves and removes items by mouse, keyboard and touch, a button below each list adds one (mouse and touch only), the server refuses layout changes in page content for Administrators too (ADR-016), and saving without a change keeps the content identical.
 - TASK-015 is done: the links to Instagram, YouTube and Substack are settings of `mude-core`. It passed a separate check on 2026-12-29.
 - TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
@@ -27,6 +27,7 @@ Last updated: 2026-12-29
 
 ## Open Defects
 
+- Editor, TASK-027, minor: screen readers hear the WordPress block names ("Blok: Paragraf"), not the field labels. The list button "Indent" and the "+" inserter are offered but do nothing. On a phone, "＋ Tambah …" is 36px high (the site rule is 44px), and at 320px "Butir" is partly outside the scrolling toolbar. Ctrl/Cmd+X on a selected data area says it was moved to the clipboard, although it stays.
 - Photos: an animated PNG keeps only its first frame. A truncated JPEG is accepted, with the missing part blank.
 - Photos without Imagick: a PNG about 200000 pixels wide still crashes. A locked `memory_limit` makes answers near the limit vary. The first upload after a restart, and a second large photo in one WP-CLI run, can be rejected.
 - Departments: bulk publish gives no reason for a draft. `<` or `>` in the member list merges lines. A very long name is lost without a message. A password-protected entry is still shown.
@@ -45,7 +46,7 @@ Last updated: 2026-12-29
 
 ## Not Tested
 
-- iOS Safari (Xcode is not installed), Safari, Firefox and real devices. The editor was checked in Google Chrome only, the phone as an emulated 390px screen.
+- iOS Safari (Xcode is not installed), Safari, Firefox and real devices. The editor was checked in Google Chrome only, the phone as an emulated touch screen (390px, overflow also at 360px and 320px).
 - ImageMagick 6, real phone photos and upload time on real hosting.
 - The real hosting, its cache, and the old site with JNews, Elementor and GTranslate.
 - The rehearsal compares the visible text of the old pages, not their look, menus or widgets.
