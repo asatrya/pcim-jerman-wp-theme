@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-29: 17 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -50,7 +50,7 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - wp-admin, Appearance → Themes, shows it instead of an empty thumbnail.
   - `dist/mude.zip` contains it.
   - Status: not started.
-- [ ] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
+- [x] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
   - Problem: the editor shows a page (example: Sejarah / History) as plain unstyled text. It does not look like the site, and it does not show what can be edited. The theme loads no editor styles, the title appears twice, and the theme blocks are dashed boxes. The structure lock does not apply to administrators. Nobody but an administrator can add an item.
   - First step: choose the tool. The block editor may stay if it meets every point below. Otherwise build a form per page with a live preview, with fields that come from the content of the page.
   - Opening one of the nine pages in wp-admin shows its content at once with the real theme styles, in all three languages. A change is visible while typing, before saving.
@@ -63,7 +63,7 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - Saving without a change leaves the page content identical. Existing pages need no new import, and revisions still work.
   - Editing works with the keyboard and on a phone.
   - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/pola` suites match the new rules.
-  - Status: open. The independent test on 2026-12-29 failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both the same day and added a test for each. An independent test of the two fixes is open. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
+  - Status: done on 2026-12-29, declared by the owner. The independent test that day failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both and added a test for each (merged in PR #3). No independent test of those two fixes was completed. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
 
 ## Phase 4: Verification and launch
 
