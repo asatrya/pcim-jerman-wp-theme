@@ -27,7 +27,13 @@ The agreed differences are listed in `docs/PRD.md`.
 
 ## Editing as an Editor
 
-- [ ] Change text on a page; the layout cannot be changed
+- [ ] Open a page: it looks as on the site, and each text that can change has a dashed outline and a label
+- [ ] Change text on a page; the layout cannot be changed, also as Administrator
+- [ ] With the menu "Butir": add, move and remove an event, a card and a paragraph; save; check the page on phone and desktop
+- [ ] The button "＋ Tambah …" below a list adds an item at its end, on desktop and on a phone
+- [ ] Do the same with the keyboard only (Alt+F10 opens the toolbar)
+- [ ] A link and bold text stay after a change of the words around them
+- [ ] A data area names its menu, and the link opens it
 - [ ] Add, change, reorder and remove a board member
 - [ ] Change a department, with and without chair and members
 - [ ] Add a gallery photo; it appears in date order

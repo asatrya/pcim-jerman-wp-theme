@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-29: 16 of 22 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -50,6 +50,20 @@ Status on 2026-12-29: 16 of 22 tasks are done. A ticked task passed an independe
   - wp-admin, Appearance → Themes, shows it instead of an empty thumbnail.
   - `dist/mude.zip` contains it.
   - Status: not started.
+- [ ] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
+  - Problem: the editor shows a page (example: Sejarah / History) as plain unstyled text. It does not look like the site, and it does not show what can be edited. The theme loads no editor styles, the title appears twice, and the theme blocks are dashed boxes. The structure lock does not apply to administrators. Nobody but an administrator can add an item.
+  - First step: choose the tool. The block editor may stay if it meets every point below. Otherwise build a form per page with a live preview, with fields that come from the content of the page.
+  - Opening one of the nine pages in wp-admin shows its content at once with the real theme styles, in all three languages. A change is visible while typing, before saving.
+  - It is clear what can be edited. Every field or editable area has a clear Indonesian label, and the rest does not look editable.
+  - Items can be added, removed and moved inside their own section. Examples: an event in Sejarah (year, heading, text), an explanation with heading and text, a line in a list, a card, a paragraph.
+  - A new item starts with the same empty fields and the same design as the other items of its section. The page still looks right on phone and desktop with more or fewer items.
+  - The layout cannot change, for administrators too: no new, removed or moved sections, no other kinds of blocks, no change of heading level, colour or size. The server allows a change of items and still refuses a change of layout.
+  - Links and simple formatting inside a text survive editing.
+  - Areas filled from other menus (board, departments, gallery, legal data) are visible, with a link to the menu that edits them.
+  - Saving without a change leaves the page content identical. Existing pages need no new import, and revisions still work.
+  - Editing works with the keyboard and on a phone.
+  - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/pola` suites match the new rules.
+  - Status: built on 2026-12-29 and checked by its author; an independent test is open. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
 
 ## Phase 4: Verification and launch
 
