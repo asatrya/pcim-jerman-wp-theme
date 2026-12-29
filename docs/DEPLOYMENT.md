@@ -58,6 +58,7 @@ The rehearsal installs plugins and changes pages through code. It presses only t
 - [ ] Written down for the rollback: **Settings > Reading** (home page and posts page), the active theme, the active plugins, and the pages that are already drafts
 - [ ] The upload limit allows `mude-core.zip` (see above)
 - [ ] **Tools > Site Health > Info > Media Handling** shows that the site uses Imagick. Without Imagick, large photos are rejected sooner
+- [ ] SFTP or the file manager of the hosting provider works, and `maintenance.php` is downloaded (see below)
 
 ### Polylang settings
 
@@ -77,16 +78,33 @@ Polylang shows the last setting only when the site has a static home page. The i
 
 There is no setting for the language cookie: the plugin and the theme turn it off.
 
+### Maintenance mode
+
+The file `wp-content/mu-plugins/maintenance.php` keeps visitors away from a half-built site. While it is in place:
+
+- Visitors and signed-in Editors get status 503 and a notice in Indonesian, German and English.
+- A signed-in Administrator sees the site as usual and works in wp-admin.
+- Changes to the theme and plugins do not turn it off. WordPress loads every file in `mu-plugins` without activation.
+
+It is in neither ZIP. Open the file [on GitHub](../wp-content/mu-plugins/maintenance.php) and choose **Download raw file**.
+
+- **On:** upload the file to `wp-content/mu-plugins/` with SFTP or the file manager. Create the folder if it does not exist. Then clear the cache of the hosting provider, or visitors keep getting cached pages.
+- **Off:** delete the file. Then clear the cache again, so that no cached page is left.
+
+To sign in while it is on, open `/wp-login.php`. If the whole site shows an error after the upload, the file is damaged: delete it.
+
 ### Cutover
 
-From step 2 until step 4 is complete, visitors see a half-built site.
+Visitors see the maintenance notice from step 1 until step 8.
 
-1. Install and activate Polylang. It opens a setup wizard: choose **Not right now**. Add the three languages and check the settings above. In Polylang 3.9.3, a new installation already has the URL settings.
-2. Upload and activate `mude-core`, then `mude`.
-3. Set all published pages of the old site to draft: under **Pages > All Pages**, set **Screen Options** to 100 pages, select all, then **Bulk actions > Edit > Status: Draft**. Do not delete them.
-4. Run "Impor isi awal" under **Tools**. If the screen lists problems, do what it says. On 2026-12-29 the public data had one: the old page "Contact Us" holds the address `contact`, so change its slug to `contact-lama` with **Quick Edit**. Press the button again until the screen says that the import is complete. The import sets the home page. The menus are part of the theme: there is nothing to set up.
-5. Deactivate the old theme's plugins, Elementor and GTranslate.
-6. Clear the cache of the hosting provider.
+1. Turn maintenance mode on, and check in a private window that the notice shows.
+2. Install and activate Polylang. It opens a setup wizard: choose **Not right now**. Add the three languages and check the settings above. In Polylang 3.9.3, a new installation already has the URL settings.
+3. Upload and activate `mude-core`, then `mude`.
+4. Set all published pages of the old site to draft: under **Pages > All Pages**, set **Screen Options** to 100 pages, select all, then **Bulk actions > Edit > Status: Draft**. Do not delete them.
+5. Run "Impor isi awal" under **Tools**. If the screen lists problems, do what it says. On 2026-12-29 the public data had one: the old page "Contact Us" holds the address `contact`, so change its slug to `contact-lama` with **Quick Edit**. Press the button again until the screen says that the import is complete. The import sets the home page. The menus are part of the theme: there is nothing to set up.
+6. Deactivate the old theme's plugins, Elementor and GTranslate.
+7. While signed in, open the home page in the three languages and a few other pages.
+8. Turn maintenance mode off, and check in a private window that the new site shows.
 
 This list passed on a copy. Check it again on staging before using it in production.
 
@@ -102,7 +120,7 @@ Old URLs return 404. This is intended (ADR-008).
 
 ### Rollback
 
-Follow this order. The new pages must go to the trash, or they stay public and keep their addresses.
+Turn maintenance mode on first, and off after step 8. Follow this order. The new pages must go to the trash, or they stay public and keep their addresses.
 
 1. Under **Pages > All Pages**, move the 27 new pages to the trash. They are the published pages with the date of the cutover.
 2. Give each page that was renamed at the cutover its old slug, for example `contact-lama` back to `contact`.
@@ -121,7 +139,8 @@ Keep the old theme and plugins installed for the 30 days, because step 5 needs t
 
 The import button creates nothing a second time, so restore the new pages from the trash. WordPress empties the trash after 30 days.
 
-1. Activate Polylang (choose **Not right now** again if it asks), Mude Core and the theme Mude.
-2. Do cutover steps 3 and 5, and rename the old pages again.
+1. Turn maintenance mode on. Activate Polylang (choose **Not right now** again if it asks), Mude Core and the theme Mude.
+2. Do cutover steps 4 and 6, and rename the old pages again.
 3. Restore the 27 new pages from the trash. They come back as drafts: publish them.
 4. Under **Settings > Reading**, set the home page to "Beranda".
+5. Turn maintenance mode off.

@@ -10,6 +10,7 @@ stand-in and for a restored backup. Plugins and theme are installed through WP-C
 changed in PHP; the import button is pressed over HTTP, as an administrator does.
 """
 
+import base64
 import json
 import os
 import re
@@ -70,6 +71,16 @@ def wp(command):
     php = impor.WordPress()
 
 
+def maintenance_on():
+    encoded = base64.b64encode((ROOT / "wp-content/mu-plugins/maintenance.php").read_bytes()).decode()
+    php(f"""wp_mkdir_p( WPMU_PLUGIN_DIR );
+        return file_put_contents( WPMU_PLUGIN_DIR . '/maintenance.php', base64_decode( '{encoded}' ) );""")
+
+
+def maintenance_off():
+    php("return unlink( WPMU_PLUGIN_DIR . '/maintenance.php' );")
+
+
 def site_settings():
     return php("""return array(
         'theme' => get_stylesheet(),
@@ -116,6 +127,7 @@ class Rehearsal(unittest.TestCase):
                 self.assertEqual(outside, [])
 
     def test_1_cutover(self):
+        maintenance_on()
         wp(f"plugin install polylang --version={POLYLANG} --activate")
         # Polylang now redirects to its wizard, which would end the next WP-CLI command without a message.
         wp("transient delete pll_activation_redirect")
@@ -134,6 +146,7 @@ class Rehearsal(unittest.TestCase):
             wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
         }}
         return true;""")
+        self.assertEqual(visit("/")[0], 503)
         admin = impor.Admin()
         # What the import screen asks for: give every old entry that holds a new address another one.
         holders = [int(found) for found in re.findall(r"\(ID (\d+)", impor.visible(admin.screen()))]
@@ -148,6 +161,7 @@ class Rehearsal(unittest.TestCase):
         admin.run_until_done()
         for plugin in old["settings"]["plugins"]:
             wp(f"plugin deactivate {plugin.split('/')[0].removesuffix('.php')}")
+        maintenance_off()
 
     def test_2_new_site(self):
         self.check_new_site()
