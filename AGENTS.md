@@ -41,7 +41,7 @@ Read only what the task needs:
 - `docs/` - project context
 - `tests/` - automated tests
 - `wp-content/themes/mude/`, `wp-content/plugins/mude-core/` - the WordPress theme and plugin
-- `bin/`, `compose.yaml` - local WordPress and package scripts
+- `bin/`, `compose.yaml`, `compose.salinan.yaml` - local WordPress, copy of the live site and package scripts
 
 ## Development Commands
 
@@ -64,6 +64,13 @@ bin/mulai.sh                 # start and set up http://localhost:8088
 bin/wp.sh plugin list        # WP-CLI
 docker compose stop          # stop
 docker compose down --volumes   # delete the local site
+```
+
+Copy of the live site, to rehearse the cutover (see `docs/DEPLOYMENT.md`):
+
+```bash
+bin/salinan.sh tiruan        # stand-in from public pages; or: pulihkan <dump.sql.gz> <wp-content>
+python3 tests/salinan/test_latihan.py
 ```
 
 Checks and packages:
