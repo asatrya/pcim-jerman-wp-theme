@@ -385,7 +385,8 @@
 	}, 'mudePembungkus' ) );
 
 	// On a locked page only the blocks with text can be selected, and only their text can be
-	// changed: the editor hides colours, sizes, classes and the other design controls.
+	// changed: the editor hides colours, sizes, classes and the other design controls. A data area
+	// can be selected too: WordPress makes a disabled block inert, and its menu link would be dead.
 	wp.hooks.addFilter( 'editor.BlockEdit', 'mude/kunci-desain', wp.compose.createHigherOrderComponent( function ( BlockEdit ) {
 		return function ( props ) {
 			var keadaan = useSelect( function ( select ) {
@@ -397,13 +398,14 @@
 					terkunci: terkunci,
 					aturan: data ? data.butir : null,
 					format: data ? data.format : null,
-					induk: induk ? editor.getBlockAttributes( induk ) : null
+					induk: induk ? editor.getBlockAttributes( induk ) : null,
+					sumber: !! ( data && data.sumber[ props.name ] )
 				};
 			}, [ props.clientId ] );
 			var terkunci = keadaan.terkunci;
 			var teks = berteks( props.name, props.attributes );
 
-			useBlockEditingMode( terkunci ? ( teks ? 'contentOnly' : 'disabled' ) : undefined );
+			useBlockEditingMode( terkunci ? ( teks || keadaan.sumber ? 'contentOnly' : 'disabled' ) : undefined );
 
 			// Variations change the heading level, which the editor still offers for a text block.
 			wp.element.useEffect( function () {

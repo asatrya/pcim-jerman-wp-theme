@@ -73,17 +73,39 @@
 		} ) );
 	}
 
-	// The note above an area that another menu fills.
-	function catatan( sumber ) {
-		return el( 'div', { className: 'mude-catatan' },
+	// The note above an area that another menu fills. It is the element of the block: a box that a
+	// click and the arrow keys can select, so that its link works.
+	function Catatan( props ) {
+		var sumber = props.sumber;
+		return el( 'div', useBlockProps( { className: 'mude-catatan' } ),
 			el( 'span', null, '🔒 ' + sumber.teks + ' diisi dari menu ', el( 'strong', null, sumber.menu ), '. Tidak diubah di halaman ini.' ),
 			sumber.url ? el( 'a', {
 				href: sumber.url,
+				// As the button "Tambah": on a phone, the selection of the block moves the page before
+				// the click arrives, and the tap would miss the link.
+				onMouseDown: function ( peristiwa ) {
+					peristiwa.preventDefault();
+				},
 				onClick: function ( peristiwa ) {
 					peristiwa.preventDefault();
 					window.open( sumber.url, '_blank', 'noopener' );
 				}
 			}, 'Buka menu ' + sumber.menu + ' ↗' ) : el( 'span', null, 'Diubah oleh administrator.' )
+		);
+	}
+
+	// The HTML of an area that another menu fills. It stands beside the note and takes no part.
+	function IsiData( props ) {
+		return el( wp.element.Fragment, null,
+			props.html ? null : el( 'div', { className: 'mude-kosong' }, 'Belum ada isi.' ),
+			el( 'div', { className: 'mude-isi mude-data', inert: 'true', dangerouslySetInnerHTML: { __html: props.html || '' } } )
+		);
+	}
+
+	// A block that the server renders without data of another menu: its HTML.
+	function Hiasan( props ) {
+		return el( 'div', useBlockProps( { className: 'mude-pratinjau' } ),
+			el( 'div', { className: 'mude-isi', dangerouslySetInnerHTML: { __html: props.html || '' } } )
 		);
 	}
 
@@ -93,10 +115,12 @@
 		var data = props.data;
 		var html = data.pratinjau[ props.name + '|' + ( a.jenis || a.kelompok || a.bidang || a.tampilan || '' ) ];
 		var sumber = data.sumber[ props.name ];
-		return el( 'div', useBlockProps( { className: 'mude-pratinjau' } ),
-			sumber ? catatan( sumber ) : null,
-			sumber && ! html ? el( 'div', { className: 'mude-kosong' }, 'Belum ada isi.' ) : null,
-			el( 'div', { className: 'mude-isi' + ( sumber ? ' mude-data' : '' ), dangerouslySetInnerHTML: { __html: html || '' } } )
+		if ( ! sumber ) {
+			return el( Hiasan, { html: html } );
+		}
+		return el( wp.element.Fragment, null,
+			el( Catatan, { sumber: sumber } ),
+			el( IsiData, { html: html } )
 		);
 	}
 

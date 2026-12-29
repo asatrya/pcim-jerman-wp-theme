@@ -33,7 +33,8 @@ The agreed differences are listed in `docs/PRD.md`.
 - [ ] The button "＋ Tambah …" below a list adds an item at its end, on desktop and on a phone
 - [ ] Do the same with the keyboard only (Alt+F10 opens the toolbar)
 - [ ] A link and bold text stay after a change of the words around them
-- [ ] A data area names its menu, and the link opens it
+- [ ] A data area names its menu, and the link opens it: by click, by tap on a phone, and by keyboard (arrow keys, then Enter)
+- [ ] As Administrator, the page sidebar offers no template, neither to choose nor to make
 - [ ] Add, change, reorder and remove a board member
 - [ ] Change a department, with and without chair and members
 - [ ] Add a gallery photo; it appears in date order

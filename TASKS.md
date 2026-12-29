@@ -63,7 +63,7 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - Saving without a change leaves the page content identical. Existing pages need no new import, and revisions still work.
   - Editing works with the keyboard and on a phone.
   - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/pola` suites match the new rules.
-  - Status: built on 2026-12-29 and checked by its author; an independent test is open. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
+  - Status: open. The independent test on 2026-12-29 failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both the same day and added a test for each. An independent test of the two fixes is open. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
 
 ## Phase 4: Verification and launch
 

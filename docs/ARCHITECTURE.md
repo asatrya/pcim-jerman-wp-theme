@@ -58,6 +58,8 @@ The content stays available when the theme is replaced, because the plugin owns 
 - The server compares the new content with the stored one on every save by a signed-in user (`wp_insert_post`). The block names, settings and wrapper markup must be equal. Each item must have the shape of an item at the same place. It may also match the page pattern, so that a revision can bring an item back. A text may hold only the formats of `MUDE_FORMAT`. The editor removes other markup as it appears: a browser adds some when a deletion crosses a part of a text that the site shows on its own line. Cron and WP-CLI without a user are not checked.
 - The editor shows the page with `assets/css/mude.css` and `assets/css/editor.css` (`inc/editor.php`). Elements that the server renders for a class, such as `ul` or `time`, are set the same way in the editor.
 - Data areas are server-rendered blocks `mude/*`. The editor shows their HTML in the language of the page, with a link to the menu that fills them. Links that must not be lost are the block `mude/tautan`.
+- The note with that link is the element of the block, and a data area has the editing mode `contentOnly`. WordPress makes a `disabled` block `inert`, and a link inside it does nothing. The HTML of the area stands beside the note and is `inert`.
+- The theme removes the support for block templates that `theme.json` brings. A template made in the editor of a page would replace `page.php`, and with it the header, the menu and the footer. The server check of the content does not cover that.
 
 ## Channel Links
 
