@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="isi" tabindex="-1">
+<main id="content" tabindex="-1">
 <?php
 while ( have_posts() ) {
 	the_post();

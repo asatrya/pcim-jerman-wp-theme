@@ -10,7 +10,7 @@
 ## Names
 
 - File names, folder names and code (identifiers, stored keys, URL parameters, comments) are in English. Text that people read follows the language rules below.
-- Much older code still has Indonesian names. Renaming it is a separate change.
+- Public addresses (page slugs, and `#beranda` and similar in the prototype) are text that people read: keep their language.
 
 ## Theme `mude`
 
@@ -30,7 +30,7 @@
 ## Languages
 
 - Every visitor-facing text exists in Indonesian, German and English.
-- Use the existing translations in `prototype/src/terjemahan.py` and `prototype/src/galeri.py`.
+- Use the existing translations in `prototype/src/translations.py` and `prototype/src/gallery.py`.
 - Never mix languages on a page. When a translation is missing, link to the home page of that language.
 
 ## Content

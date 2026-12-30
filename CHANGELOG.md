@@ -7,8 +7,8 @@
 - Project context documents and the accepted decisions for the WordPress conversion.
 - Theme `mude`: header, footer, nine pages in Indonesian, German and English, gallery popup, article and 404 pages.
 - Plugin `mude-core`: board members, departments, gallery, settings and the initial import.
-- Local WordPress in Docker (`bin/mulai.sh`), ZIP packages (`bin/paket.sh`) and a GitHub Actions workflow.
-- A copy of the live site in Docker (`bin/salinan.sh`) and a rehearsal of the cutover and rollback.
+- Local WordPress in Docker (`bin/start.sh`), ZIP packages (`bin/package.sh`) and a GitHub Actions workflow.
+- A copy of the live site in Docker (`bin/site-copy.sh`) and a rehearsal of the cutover and rollback.
 - Settings for the links to Instagram, YouTube and Substack.
 - Maintenance mode for the cutover: a must-use plugin that shows visitors a notice in three languages.
 - A `v*` tag creates a draft GitHub release with both ZIP files.
@@ -17,6 +17,7 @@
 
 ### Changed
 
+- File names, code and stored keys are English. Nothing released held data under the old names, so there is no migration (ADR-018).
 - The prototype moved to `prototype/`.
 
 The WordPress theme and plugin have no release yet. For the prototype, see the Git history.

@@ -1,9 +1,9 @@
 """TASK-035: maintenance mode, over HTTP against the running local site.
 
-    bin/mulai.sh
+    bin/start.sh
     python3 tests/maintenance/test_maintenance.py
 
-Another instance: COMPOSE_PROJECT_NAME=mude-dua MUDE_URL=http://localhost:8089 python3 ...
+Another instance: COMPOSE_PROJECT_NAME=mude-second MUDE_URL=http://localhost:8089 python3 ...
 The test copies wp-content/mu-plugins/maintenance.php into the site and always removes it again.
 One test switches the theme and deactivates plugins, and switches back. The passwords of "admin"
 and "editor" come from the environment or .env.
@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.dont_write_bytecode = True
-sys.path[:0] = [str(ROOT / "tests/impor"), str(ROOT / "tests/lokal")]
-import test_impor as impor  # noqa: E402
-import test_lokal as lokal  # noqa: E402
+sys.path[:0] = [str(ROOT / "tests/import"), str(ROOT / "tests/local")]
+import test_import as importer  # noqa: E402
+import test_local as local  # noqa: E402
 
 SOURCE = ROOT / "wp-content/mu-plugins/maintenance.php"
 FOLDER = "/var/www/html/wp-content/mu-plugins"
@@ -59,10 +59,10 @@ def remove():
 
 def sign_in(user, password):
     jar = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar), lokal.NoRedirect)
-    lokal.get("/wp-login.php", opener=opener)
-    form = {"log": user, "pwd": impor.secret(password), "testcookie": "1"}
-    status, headers, _ = lokal.get("/wp-login.php", opener=opener, data=urllib.parse.urlencode(form).encode())
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar), local.NoRedirect)
+    local.get("/wp-login.php", opener=opener)
+    form = {"log": user, "pwd": importer.secret(password), "testcookie": "1"}
+    status, headers, _ = local.get("/wp-login.php", opener=opener, data=urllib.parse.urlencode(form).encode())
     if status != 302 or "/wp-admin/" not in headers.get("Location", ""):
         raise AssertionError(f"the sign-in of {user} failed with status {status}")
     return opener
@@ -77,7 +77,7 @@ class Maintenance(unittest.TestCase):
         install()
 
     def assert_notice(self, path, opener=None):
-        status, headers, body = lokal.get(path, opener=opener)
+        status, headers, body = local.get(path, opener=opener)
         self.assertEqual(status, 503)
         self.assertEqual(headers.get("Retry-After"), "3600")
         self.assertIn("no-store", headers.get("Cache-Control", ""))
@@ -101,12 +101,12 @@ class Visitor(Maintenance):
                 self.assert_notice(path)
 
     def test_the_sign_in_screen_stays_reachable(self):
-        status, _, body = lokal.get("/wp-login.php")
+        status, _, body = local.get("/wp-login.php")
         self.assertEqual(status, 200)
         self.assertIn('id="loginform"', body)
 
     def test_wp_admin_leads_to_the_sign_in_screen(self):
-        status, headers, _ = lokal.get("/wp-admin/")
+        status, headers, _ = local.get("/wp-admin/")
         self.assertEqual(status, 302)
         self.assertIn("/wp-login.php?redirect_to=", headers.get("Location", ""))
 
@@ -118,7 +118,7 @@ class Administrator(Maintenance):
         cls.opener = sign_in("admin", "MUDE_ADMIN_PASSWORD")
 
     def get(self, path, headers=None):
-        return lokal.get(path, headers, opener=self.opener)
+        return local.get(path, headers, opener=self.opener)
 
     def test_the_front_page_is_the_normal_site(self):
         status, _, body = self.get("/")
@@ -177,11 +177,11 @@ class Switch(unittest.TestCase):
     def test_the_file_turns_the_mode_on_and_off(self):
         self.addCleanup(remove)
         # Before the file, so that no other check gets its 503 for another reason.
-        self.assertEqual(lokal.get("/")[0], 200)
+        self.assertEqual(local.get("/")[0], 200)
         install()
-        self.assertEqual(lokal.get("/")[0], 503)
+        self.assertEqual(local.get("/")[0], 503)
         remove()
-        self.assertEqual(lokal.get("/")[0], 200)
+        self.assertEqual(local.get("/")[0], 200)
 
 
 if __name__ == "__main__":

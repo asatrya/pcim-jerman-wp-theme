@@ -1,0 +1,579 @@
+{
+	"term_of_office": "2025–2027",
+	"board": [
+		{
+			"name": "dr. Diyah Nahdiyati, Sp.A., M.Kes., MHBA.",
+			"positions": [
+				{
+					"group": "chair",
+					"role": {
+						"id": "Vorsitzender",
+						"de": "Vorsitzender",
+						"en": "Chair of the board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dr. Abdurrahman Ali El Yumin",
+			"positions": [
+				{
+					"group": "chair",
+					"role": {
+						"id": "Vorsitzender",
+						"de": "Vorsitzender",
+						"en": "Chair of the board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Alda Kartika Yuda, Lc., M.H.",
+			"positions": [
+				{
+					"group": "executive",
+					"role": {
+						"id": "Ketua",
+						"de": "Vorsitz",
+						"en": "Chair"
+					}
+				}
+			]
+		},
+		{
+			"name": "Fachri Aidulsyah, S.Sos., M.A.",
+			"positions": [
+				{
+					"group": "executive",
+					"role": {
+						"id": "Wakil ketua I",
+						"de": "Stellvertretender Vorsitz I",
+						"en": "Deputy chair I"
+					}
+				}
+			]
+		},
+		{
+			"name": "Irma Aulia Ramadhani Kasri, B.A., M.A.",
+			"positions": [
+				{
+					"group": "executive",
+					"role": {
+						"id": "Wakil ketua II",
+						"de": "Stellvertretender Vorsitz II",
+						"en": "Deputy chair II"
+					}
+				}
+			]
+		},
+		{
+			"name": "Muhammad Taqiyuddin Ar Rofi",
+			"positions": [
+				{
+					"group": "chair",
+					"role": {
+						"id": "Vorsitzender",
+						"de": "Vorsitzender",
+						"en": "Chair of the board"
+					}
+				},
+				{
+					"group": "executive",
+					"role": {
+						"id": "Sekretaris",
+						"de": "Schriftführung",
+						"en": "Secretary"
+					}
+				}
+			]
+		},
+		{
+			"name": "Indar Surahmat, S.T., M.T., IPM.",
+			"positions": [
+				{
+					"group": "executive",
+					"role": {
+						"id": "Sekretaris I",
+						"de": "Schriftführung I",
+						"en": "Secretary I"
+					}
+				}
+			]
+		},
+		{
+			"name": "Yosi Ayu Aulia, M.Sc.",
+			"positions": [
+				{
+					"group": "chair",
+					"role": {
+						"id": "Vorsitzender",
+						"de": "Vorsitzender",
+						"en": "Chair of the board"
+					}
+				},
+				{
+					"group": "executive",
+					"role": {
+						"id": "Bendahara",
+						"de": "Kassenführung",
+						"en": "Treasurer"
+					}
+				}
+			]
+		},
+		{
+			"name": "Prof. Dr. dr. med. H. Rasjid Soeparwata, Sp.B., Sp.B.(K)V, Sp.BTKV.(K)",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dr. phil. Ridho Al-Hamdi, M.A.",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Hamzah Fansuri, M.A.",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dr. Ervan Nurtawab",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dr. Rahmat Adhi Wibowo",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		},
+		{
+			"name": "Dr. med. Supriyatiningsih, MMR., Sp.OG.",
+			"positions": [
+				{
+					"group": "adviser",
+					"role": {
+						"id": "Penasehat",
+						"de": "Beirat",
+						"en": "Advisory board"
+					}
+				}
+			]
+		}
+	],
+	"departments": [
+		{
+			"name": {
+				"id": "Pendidikan dan pengembangan iptek",
+				"de": "Bildung, Wissenschaft und Technologie",
+				"en": "Education, science and technology"
+			},
+			"chair": "Dr. Abdurrahman Ali El Yumin",
+			"members": [
+				"Ashadi Sasongko, S.Si., M.Si."
+			]
+		},
+		{
+			"name": {
+				"id": "Perkaderan dan pengembangan manusia",
+				"de": "Nachwuchs- und Persönlichkeitsentwicklung",
+				"en": "Member and human development"
+			},
+			"chair": "Muhammad Ridwan, S.Kom., M.T.",
+			"members": [
+				"Hanson Arronggiyar, B.Sc."
+			]
+		},
+		{
+			"name": {
+				"id": "Pemberdayaan perempuan",
+				"de": "Stärkung von Frauen",
+				"en": "Women’s empowerment"
+			},
+			"chair": "Dr. rer. nat. Pelita Octorina, S.Pi., M.Si.",
+			"members": [
+				"Siti Noor Sihan, S.E.",
+				"Dr. phil. Retno Widyastuti, M.A."
+			]
+		},
+		{
+			"name": {
+				"id": "Pemberdayaan ekonomi",
+				"de": "Wirtschaftliche Förderung",
+				"en": "Economic empowerment"
+			},
+			"chair": "Kevin Hernanda Pratama, B.Sc.",
+			"members": []
+		},
+		{
+			"name": {
+				"id": "Pustaka dan informasi",
+				"de": "Bibliothek und Information",
+				"en": "Library and information"
+			},
+			"chair": "Alif Husni Sasmita",
+			"members": [
+				"Ilham Akhsanu Ridlo, SKM., M.Kes.",
+				"Luqman Raihan",
+				"Dias Aziz Pramudita, S.Pd., M.Cs.",
+				"Muhammad R. Afif"
+			]
+		},
+		{
+			"name": {
+				"id": "Hubungan masyarakat dan kerja sama internasional",
+				"de": "Öffentlichkeitsarbeit und internationale Zusammenarbeit",
+				"en": "Public relations and international cooperation"
+			},
+			"chair": "Hilal Fathurrahman",
+			"members": []
+		}
+	],
+	"photos": [
+		{
+			"file": "2022-06-08-01-pcim.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Foto bersama PCIM Jerman Raya",
+				"de": "Gruppenfoto der PCIM Jerman Raya",
+				"en": "PCIM Jerman Raya group photo"
+			}
+		},
+		{
+			"file": "2022-06-08-02-outside.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Foto bersama di luar gedung",
+				"de": "Gruppenfoto vor dem Gebäude",
+				"en": "Group photo outside the building"
+			}
+		},
+		{
+			"file": "2022-06-08-03-shamsi.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Bersama Imam Shamsi Ali dalam misi perdamaian di Eropa",
+				"de": "Mit Imam Shamsi Ali auf Friedensmission in Europa",
+				"en": "With Imam Shamsi Ali on a peace mission to Europe"
+			}
+		},
+		{
+			"file": "2022-06-08-04-gathering.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Silaturahmi bersama",
+				"de": "Begegnung in Gemeinschaft",
+				"en": "Getting together"
+			}
+		},
+		{
+			"file": "2022-06-08-05-ditib.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Kunjungan ke DITIB Center",
+				"de": "Besuch im DITIB Center",
+				"en": "Visit to the DITIB Center"
+			}
+		},
+		{
+			"file": "2022-06-08-06-eid.webp",
+			"date": "2022-06-08",
+			"caption": {
+				"id": "Halal bihalal",
+				"de": "Fest nach dem Ramadan",
+				"en": "Post-Ramadan gathering"
+			}
+		},
+		{
+			"file": "2022-06-14-01-picnic.webp",
+			"date": "2022-06-14",
+			"caption": {
+				"id": "Piknik bersama di taman",
+				"de": "Gemeinsames Picknick im Park",
+				"en": "Picnic in the park"
+			}
+		},
+		{
+			"file": "2023-04-29-01-eid.webp",
+			"date": "2023-04-29",
+			"caption": {
+				"id": "Halal bihalal dan silaturahmi di Frankfurt",
+				"de": "Fest nach dem Ramadan in Frankfurt",
+				"en": "Post-Ramadan gathering in Frankfurt"
+			}
+		},
+		{
+			"file": "2023-04-29-02-eid.webp",
+			"date": "2023-04-29",
+			"caption": {
+				"id": "Halal bihalal dan silaturahmi di Frankfurt",
+				"de": "Fest nach dem Ramadan in Frankfurt",
+				"en": "Post-Ramadan gathering in Frankfurt"
+			}
+		},
+		{
+			"file": "2023-04-29-03-eid.webp",
+			"date": "2023-04-29",
+			"caption": {
+				"id": "Halal bihalal dan silaturahmi di Frankfurt",
+				"de": "Fest nach dem Ramadan in Frankfurt",
+				"en": "Post-Ramadan gathering in Frankfurt"
+			}
+		},
+		{
+			"file": "2023-04-29-04-eid.webp",
+			"date": "2023-04-29",
+			"caption": {
+				"id": "Halal bihalal dan silaturahmi di Frankfurt",
+				"de": "Fest nach dem Ramadan in Frankfurt",
+				"en": "Post-Ramadan gathering in Frankfurt"
+			}
+		},
+		{
+			"file": "2023-05-01-01-fellowship.webp",
+			"date": "2023-05-01",
+			"caption": {
+				"id": "Silaturahmi dan ramah tamah",
+				"de": "Begegnung und geselliges Beisammensein",
+				"en": "Gathering and fellowship"
+			}
+		},
+		{
+			"file": "2023-05-01-02-fellowship.webp",
+			"date": "2023-05-01",
+			"caption": {
+				"id": "Silaturahmi dan ramah tamah",
+				"de": "Begegnung und geselliges Beisammensein",
+				"en": "Gathering and fellowship"
+			}
+		},
+		{
+			"file": "2023-05-01-03-garden.webp",
+			"date": "2023-05-01",
+			"caption": {
+				"id": "Foto bersama di halaman rumah",
+				"de": "Gruppenfoto im Garten am Haus",
+				"en": "Group photo in the back garden"
+			}
+		},
+		{
+			"file": "2023-05-01-04-garden.webp",
+			"date": "2023-05-01",
+			"caption": {
+				"id": "Foto bersama di halaman rumah",
+				"de": "Gruppenfoto im Garten am Haus",
+				"en": "Group photo in the back garden"
+			}
+		},
+		{
+			"file": "2023-09-09-01-berlin.webp",
+			"date": "2023-09-09",
+			"caption": {
+				"id": "Pertemuan di Berlin",
+				"de": "Treffen in Berlin",
+				"en": "Meeting in Berlin"
+			}
+		},
+		{
+			"file": "2025-03-29-01-garden.webp",
+			"date": "2025-03-29",
+			"caption": {
+				"id": "Berkumpul bersama di taman",
+				"de": "Zusammenkunft im Garten",
+				"en": "Gathering in the garden"
+			}
+		},
+		{
+			"file": "2025-04-19-01-study.webp",
+			"date": "2025-04-19",
+			"caption": {
+				"id": "Kajian bersama",
+				"de": "Gemeinsamer Studienkreis",
+				"en": "Study circle"
+			}
+		},
+		{
+			"file": "2025-04-19-02-after-study.webp",
+			"date": "2025-04-19",
+			"caption": {
+				"id": "Foto bersama setelah pengajian",
+				"de": "Gruppenfoto nach dem Studienkreis",
+				"en": "Group photo after the study circle"
+			}
+		},
+		{
+			"file": "2025-04-19-03-after-study.webp",
+			"date": "2025-04-19",
+			"caption": {
+				"id": "Foto bersama setelah pengajian",
+				"de": "Gruppenfoto nach dem Studienkreis",
+				"en": "Group photo after the study circle"
+			}
+		},
+		{
+			"file": "2025-04-20-01-heidelberg.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Jalan-jalan bersama di Heidelberg",
+				"de": "Gemeinsamer Ausflug nach Heidelberg",
+				"en": "Outing together in Heidelberg"
+			}
+		},
+		{
+			"file": "2025-04-20-02-heidelberg.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Jalan-jalan bersama di Heidelberg",
+				"de": "Gemeinsamer Ausflug nach Heidelberg",
+				"en": "Outing together in Heidelberg"
+			}
+		},
+		{
+			"file": "2025-04-20-03-heidelberg.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Jalan-jalan bersama di Heidelberg",
+				"de": "Gemeinsamer Ausflug nach Heidelberg",
+				"en": "Outing together in Heidelberg"
+			}
+		},
+		{
+			"file": "2025-04-20-04-heidelberg.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Jalan-jalan bersama di Heidelberg",
+				"de": "Gemeinsamer Ausflug nach Heidelberg",
+				"en": "Outing together in Heidelberg"
+			}
+		},
+		{
+			"file": "2025-04-20-05-neckar.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Piknik di tepi sungai Neckar",
+				"de": "Picknick am Neckarufer",
+				"en": "Picnic on the bank of the Neckar"
+			}
+		},
+		{
+			"file": "2025-04-20-06-heidelberg.webp",
+			"date": "2025-04-20",
+			"caption": {
+				"id": "Jalan-jalan bersama di Heidelberg",
+				"de": "Gemeinsamer Ausflug nach Heidelberg",
+				"en": "Outing together in Heidelberg"
+			}
+		},
+		{
+			"file": "2026-01-17-01-meal.webp",
+			"date": "2026-01-17",
+			"caption": {
+				"id": "Makan bersama",
+				"de": "Gemeinsames Essen",
+				"en": "Shared meal"
+			}
+		},
+		{
+			"file": "2026-01-17-02-meal.webp",
+			"date": "2026-01-17",
+			"caption": {
+				"id": "Makan bersama",
+				"de": "Gemeinsames Essen",
+				"en": "Shared meal"
+			}
+		},
+		{
+			"file": "2026-01-17-03-group.webp",
+			"date": "2026-01-17",
+			"caption": {
+				"id": "Foto bersama",
+				"de": "Gruppenfoto",
+				"en": "Group photo"
+			}
+		},
+		{
+			"file": "2026-11-01-01-central-board.webp",
+			"date": "2026-11-01",
+			"caption": {
+				"id": "Kunjungan ke Pimpinan Pusat Muhammadiyah",
+				"de": "Besuch bei der Zentralleitung der Muhammadiyah",
+				"en": "Visit to the Muhammadiyah Central Board"
+			}
+		},
+		{
+			"file": "2026-11-14-01-austria.webp",
+			"date": "2026-11-14",
+			"caption": {
+				"id": "Pengukuhan PRIM Austria",
+				"de": "Amtseinführung der PRIM Österreich",
+				"en": "Inauguration of PRIM Austria"
+			}
+		},
+		{
+			"file": "2026-11-14-02-austria.webp",
+			"date": "2026-11-14",
+			"caption": {
+				"id": "Pengukuhan PRIM Austria",
+				"de": "Amtseinführung der PRIM Österreich",
+				"en": "Inauguration of PRIM Austria"
+			}
+		},
+		{
+			"file": "2026-11-14-03-austria.webp",
+			"date": "2026-11-14",
+			"caption": {
+				"id": "Pengukuhan PRIM Austria",
+				"de": "Amtseinführung der PRIM Österreich",
+				"en": "Inauguration of PRIM Austria"
+			}
+		},
+		{
+			"file": "2026-11-14-04-austria.webp",
+			"date": "2026-11-14",
+			"caption": {
+				"id": "Pengukuhan PRIM Austria",
+				"de": "Amtseinführung der PRIM Österreich",
+				"en": "Inauguration of PRIM Austria"
+			}
+		}
+	]
+}

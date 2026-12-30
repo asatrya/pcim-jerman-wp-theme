@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Check PHP syntax
-        run: docker run --rm -v "$PWD:/app:ro" php:${{ matrix.php }}-cli-alpine sh /app/bin/cek-php.sh
+        run: docker run --rm -v "$PWD:/app:ro" php:${{ matrix.php }}-cli-alpine sh /app/bin/check-php.sh
 
   tests:
     runs-on: ubuntu-latest
@@ -36,10 +36,10 @@ jobs:
         run: python3 tests/prototype/test_build.py
 
       - name: Test the package build
-        run: python3 tests/paket/test_paket.py
+        run: python3 tests/package/test_package.py
 
       - name: Test the seed data of the import
-        run: python3 tests/impor/test_data.py
+        run: python3 tests/import/test_data.py
 
   package:
     needs: [php, tests]
@@ -52,7 +52,7 @@ jobs:
           python-version: "3.13"
 
       - name: Build the ZIP files
-        run: bin/paket.sh
+        run: bin/package.sh
 
       # Without `archive: false` GitHub puts the ZIP inside another ZIP, which wp-admin rejects.
       - uses: actions/upload-artifact@v7

@@ -20,13 +20,13 @@ For WordPress, see [Local WordPress](#local-wordpress) and [Theme and plugin pac
 | File | What it is | Edit by hand? |
 |---|---|---|
 | `prototype/src/template.html` | Page structure, styles, script and the Indonesian text | Yes |
-| `prototype/src/terjemahan.py` | German and English translations | Yes |
-| `prototype/galeri/` | Gallery photos, resized for the web | Add or replace images |
-| `prototype/src/galeri.py` | Gallery photo list and captions | Yes |
-| `prototype/src/lambang.png` | Emblem, embedded into the page by the build | Replace if needed |
+| `prototype/src/translations.py` | German and English translations | Yes |
+| `prototype/gallery/` | Gallery photos, resized for the web | Add or replace images |
+| `prototype/src/gallery.py` | Gallery photo list and captions | Yes |
+| `prototype/src/emblem.png` | Emblem, embedded into the page by the build | Replace if needed |
 | `prototype/src/build.py` | Build script | Only to change the build |
 | `prototype/index.html` | The built page | **No**, the build overwrites it |
-| `prototype/terjemahan-jerman-inggris.md` | Translation table for review | **No**, the build overwrites it |
+| `prototype/german-english-translations.md` | Translation table for review | **No**, the build overwrites it |
 
 ## Build
 
@@ -48,7 +48,7 @@ Add `?lang=de` or `?lang=en` to the address, or use the language buttons, to che
 
 ### Text
 
-The Indonesian text is in `prototype/src/template.html`. Each line of `prototype/src/terjemahan.py`
+The Indonesian text is in `prototype/src/template.html`. Each line of `prototype/src/translations.py`
 holds one text in three languages:
 
 ```text
@@ -63,7 +63,7 @@ The page finds the German and English text by matching the Indonesian text exact
 - Do not use ` | ` inside a text, because it separates the columns. The build stops if a line does not have three columns.
 
 The build also writes the German and English texts side by side to
-`prototype/terjemahan-jerman-inggris.md`, for review.
+`prototype/german-english-translations.md`, for review.
 
 ### Leadership, departments and newsletter
 
@@ -71,22 +71,22 @@ These are near the top of the `<script>` block in `prototype/src/template.html`:
 
 | Name | Content |
 |---|---|
-| `vorsitzender` | Names of the Vorsitzender (Pengawas) |
-| `harian` | Other board members, as `["Name","Role"]`. The home page shows everyone in `vorsitzender` and `harian` once, with all their roles |
-| `penasehat` | Names of the advisers |
-| `majelis` | Departments, with `ketua` (chair) and `anggota` (members). An empty `ketua` shows as "Belum diisi"; an empty `anggota` is left out |
+| `chairs` | Names of the Vorsitzender (Pengawas) |
+| `executives` | Other board members, as `["Name","Role"]`. The home page shows everyone in `chairs` and `executives` once, with all their roles |
+| `advisers` | Names of the advisers |
+| `departments` | Departments, with `chair` and `members`. An empty `chair` shows as "Belum diisi"; empty `members` are left out |
 | `SUBSTACK` | Newsletter address. While empty, the page shows "Segera hadir" |
 
 ### Photos
 
-The gallery images are in `prototype/galeri/`, and `prototype/src/galeri.py` lists them with their captions.
+The gallery images are in `prototype/gallery/`, and `prototype/src/gallery.py` lists them with their captions.
 The page shows the newest first, 14 at a time; the "Muat lebih banyak" button adds 14 more.
 
 To add a photo:
 
 1. Put a resized image (about 1400 px on the long side, WebP, without location data) in
-   `prototype/galeri/`. Start its name with the date: `YYYY-MM-DD-NN-name.webp`.
-2. Add one line to `prototype/src/galeri.py`: file name, then the caption in Indonesian, German and English.
+   `prototype/gallery/`. Start its name with the date: `YYYY-MM-DD-NN-name.webp`.
+2. Add one line to `prototype/src/gallery.py`: file name, then the caption in Indonesian, German and English.
 3. Run the build.
 
 ## Publish
@@ -113,7 +113,7 @@ images, Polylang and translations, so it needs the internet and takes a few minu
 ### Start
 
 ```bash
-bin/mulai.sh
+bin/start.sh
 ```
 
 The site is at <http://localhost:8088> (German: `/de/`, English: `/en/`). The command is safe to run again.
@@ -134,11 +134,11 @@ this file with random passwords. Git ignores it. Every start sets both accounts 
 docker compose stop
 ```
 
-`bin/mulai.sh` starts it again, with the same content.
+`bin/start.sh` starts it again, with the same content.
 
 ### Reset
 
-This deletes the local site with all its content. `bin/mulai.sh` then creates a new one.
+This deletes the local site with all its content. `bin/start.sh` then creates a new one.
 
 ```bash
 docker compose down --volumes
@@ -158,7 +158,7 @@ Scheduled WordPress tasks (WP-Cron) do not run here.
 Give each site its own name and port:
 
 ```bash
-COMPOSE_PROJECT_NAME=mude-dua MUDE_PORT=8089 bin/mulai.sh
+COMPOSE_PROJECT_NAME=mude-second MUDE_PORT=8089 bin/start.sh
 ```
 
 To start the second site again, give both variables again: without `MUDE_PORT` it asks for port 8088.
@@ -168,7 +168,7 @@ in `.env` and mount the same theme and plugin. [.env.example](.env.example) list
 ## Theme and plugin packages
 
 ```bash
-bin/paket.sh
+bin/package.sh
 ```
 
 This writes `dist/mude.zip` and `dist/mude-core.zip` for the upload form in wp-admin. It needs Python 3.

@@ -36,13 +36,13 @@ Read only what the task needs:
 ## Important Directories
 
 - `prototype/src/` - prototype sources
-- `prototype/galeri/` - gallery photos used by the prototype
-- `prototype/index.html`, `prototype/terjemahan-jerman-inggris.md` - build output, never edit by hand
+- `prototype/gallery/` - gallery photos used by the prototype
+- `prototype/index.html`, `prototype/german-english-translations.md` - build output, never edit by hand
 - `docs/` - project context
 - `tests/` - automated tests
 - `wp-content/themes/mude/`, `wp-content/plugins/mude-core/` - the WordPress theme and plugin
 - `wp-content/mu-plugins/maintenance.php` - maintenance mode for the cutover, uploaded by hand (`docs/DEPLOYMENT.md`)
-- `bin/`, `compose.yaml`, `compose.salinan.yaml` - local WordPress, copy of the live site and package scripts
+- `bin/`, `compose.yaml`, `compose.copy.yaml` - local WordPress, copy of the live site and package scripts
 
 ## Development Commands
 
@@ -61,7 +61,7 @@ open prototype/index.html
 Local WordPress (see `README.md`):
 
 ```bash
-bin/mulai.sh                 # start and set up http://localhost:8088
+bin/start.sh                 # start and set up http://localhost:8088
 bin/wp.sh plugin list        # WP-CLI
 docker compose stop          # stop
 docker compose down --volumes   # delete the local site
@@ -70,20 +70,20 @@ docker compose down --volumes   # delete the local site
 Copy of the live site, to rehearse the cutover (see `docs/DEPLOYMENT.md`):
 
 ```bash
-bin/salinan.sh tiruan        # stand-in from public pages; or: pulihkan <dump.sql.gz> <wp-content>
-python3 tests/salinan/test_latihan.py
+bin/site-copy.sh stand-in      # stand-in from public pages; or: restore <dump.sql.gz> <wp-content>
+python3 tests/site-copy/test_rehearsal.py
 ```
 
 Checks and packages:
 
 ```bash
-bin/cek-php.sh               # PHP syntax; needs `php`
-bin/paket.sh                 # dist/mude.zip and dist/mude-core.zip
+bin/check-php.sh               # PHP syntax; needs `php`
+bin/package.sh                 # dist/mude.zip and dist/mude-core.zip
 python3 tests/prototype/test_build.py
-python3 tests/paket/test_paket.py
+python3 tests/package/test_package.py
 ```
 
-`paket.sh` stops at unknown file types. Add a type to `SHIP_TYPES` only if production needs it.
+`package.sh` stops at unknown file types. Add a type to `SHIP_TYPES` only if production needs it.
 
 ## Working Rules
 

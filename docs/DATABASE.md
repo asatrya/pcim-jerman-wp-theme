@@ -2,19 +2,19 @@
 
 WordPress uses its own MySQL or MariaDB database. The plugin uses standard WordPress storage (content types, metadata, options) and adds no tables.
 
-A "Teks" below is a text in three languages: `['id' => ..., 'de' => ..., 'en' => ...]`.
+A "Text" below is a text in three languages: `['id' => ..., 'de' => ..., 'en' => ...]`.
 
 | Data | Stored as | Fields |
 |---|---|---|
-| Board member | content type `mude_pengurus` | title = name; featured image = photo; `mude_jabatan` = list of `{kelompok, jabatan (Teks)}`, `kelompok` is `vorsitzender`, `harian` or `penasehat`; menu order |
-| Department | content type `mude_majelis` | `mude_nama` (Teks), `mude_ketua`, `mude_anggota`; menu order |
-| Gallery photo | content type `mude_foto` | featured image; `mude_tanggal`; `mude_keterangan` (Teks) |
-| Settings | option `mude_pengaturan` | `instagram`, `youtube`, `substack` (links), `masa_khidmat`, `vorstand`, `register_pengadilan`, `register_nomor`, `penanggung_jawab`, `privasi` (Teks) |
+| Board member | content type `mude_board_member` | title = name; featured image = photo; `mude_positions` = list of `{group, role (Text)}`, `group` is `chair`, `executive` or `adviser`; menu order |
+| Department | content type `mude_department` | `mude_name` (Text), `mude_chair`, `mude_members`; menu order |
+| Gallery photo | content type `mude_photo` | featured image; `mude_date`; `mude_caption` (Text) |
+| Settings | option `mude_settings` | `instagram`, `youtube`, `substack` (links), `term_of_office`, `board_members`, `register_court`, `register_number`, `content_responsible`, `privacy` (Text) |
 | Maintenance mode | option `mude_maintenance` | `1` on, `0` or missing off |
-| Page identity | page meta `mude_kunci` (protected) | which of the nine pages it is; the menu and the locked layout depend on it |
-| Import record | option `mude_impor`, meta `mude_impor` | see "Import record" |
+| Page identity | page meta `mude_page_key` (protected) | which of the nine pages it is (`home`, `about`, `foundations`, `history`, `board`, `programme`, `contact`, `legal-notice`, `privacy`); the menu and the locked layout depend on it |
+| Import record | option `mude_import`, meta `mude_import` | see "Import record" |
 
-The theme reads data only through `mude_core_pengurus()`, `mude_core_pimpinan()`, `mude_core_majelis()`, `mude_core_foto()`, `mude_core_pengaturan()` and `mude_core_masa_khidmat()`.
+The theme reads data only through `mude_core_board()`, `mude_core_leadership()`, `mude_core_departments()`, `mude_core_photos()`, `mude_core_settings()` and `mude_core_term()`.
 
 ## Board member
 
@@ -50,9 +50,9 @@ Normal WordPress pages with one version per language, linked by Polylang.
 
 ## Import record
 
-The option `mude_impor` (not autoloaded) maps a stable key to a post ID, or 0 for a step without a post. Keys: `halaman:<kunci>:<bahasa>`, `terjemahan:<kunci>`, `beranda-depan`, `masa-khidmat`, `pengurus:<nama>`, `majelis:<nama id>`, `foto:<berkas>`, `selesai`. Imported posts and attachments carry the key in meta `mude_impor`. Do not delete the option, or deleted entries can be imported again.
+The option `mude_import` (not autoloaded) maps a stable key to a post ID, or 0 for a step without a post. Keys: `page:<page key>:<language>`, `translation:<page key>`, `front-page`, `term-of-office`, `member:<name>`, `department:<Indonesian name>`, `photo:<file>`, `done`. Imported posts and attachments carry the key in meta `mude_import`; an imported image carries `attachment:<file>`. Do not delete the option, or deleted entries can be imported again.
 
-The seed data is `mude-core/data/awal.json`, made by `python3 bin/data-awal.py`. The photos are in `prototype/galeri/`, and `bin/paket.sh` adds them to the plugin ZIP.
+The seed data is `mude-core/data/seed.json`, made by `python3 bin/seed-data.py`. The photos are in `prototype/gallery/`, and `bin/package.sh` adds them to the plugin ZIP.
 
 ## Rules
 

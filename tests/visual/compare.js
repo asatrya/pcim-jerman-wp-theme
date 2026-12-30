@@ -6,8 +6,8 @@
 //       node tests/visual/compare.js
 //
 // Optional: PROTO_URL (default: prototype/index.html of this repository), OUT (folder for
-// screenshots, diff images and report.json; default: a new temporary folder), HALAMAN (page
-// keys), BAHASA, LEBAR (widths), all comma separated.
+// screenshots, diff images and report.json; default: a new temporary folder), PAGES (page
+// keys), LANGUAGES, WIDTHS, all comma separated.
 //
 // Compared per page: title, lang, description, visible text, alt and aria-label texts, box and
 // computed style of the elements, and the pixels of the full page. Image contents are hidden on
@@ -48,33 +48,33 @@ async function ownFonts( context ) {
 }
 
 const PATHS = {
-	beranda: { id: '/', de: '/de/', en: '/en/' },
-	tentang: { id: '/tentang/', de: '/de/ueber-uns/', en: '/en/about-us/' },
-	landasan: { id: '/landasan/', de: '/de/grundlagen/', en: '/en/foundations/' },
-	sejarah: { id: '/sejarah/', de: '/de/geschichte/', en: '/en/history/' },
-	pengurus: { id: '/pengurus/', de: '/de/vorstand/', en: '/en/board/' },
-	program: { id: '/program-galeri/', de: '/de/programm-galerie/', en: '/en/programme-gallery/' },
-	kontak: { id: '/kontak/', de: '/de/kontakt/', en: '/en/contact/' },
-	impressum: { id: '/informasi-hukum/', de: '/de/impressum/', en: '/en/legal-notice/' },
-	privasi: { id: '/privasi/', de: '/de/datenschutz/', en: '/en/privacy/' },
+	home: { route: 'beranda', id: '/', de: '/de/', en: '/en/' },
+	about: { route: 'tentang', id: '/tentang/', de: '/de/ueber-uns/', en: '/en/about-us/' },
+	foundations: { route: 'landasan', id: '/landasan/', de: '/de/grundlagen/', en: '/en/foundations/' },
+	history: { route: 'sejarah', id: '/sejarah/', de: '/de/geschichte/', en: '/en/history/' },
+	board: { route: 'pengurus', id: '/pengurus/', de: '/de/vorstand/', en: '/en/board/' },
+	programme: { route: 'program', id: '/program-galeri/', de: '/de/programm-galerie/', en: '/en/programme-gallery/' },
+	contact: { route: 'kontak', id: '/kontak/', de: '/de/kontakt/', en: '/en/contact/' },
+	'legal-notice': { route: 'impressum', id: '/informasi-hukum/', de: '/de/impressum/', en: '/en/legal-notice/' },
+	privacy: { route: 'privasi', id: '/privasi/', de: '/de/datenschutz/', en: '/en/privacy/' },
 };
-const PAGES = list( 'HALAMAN', Object.keys( PATHS ) );
-const LANGS = list( 'BAHASA', [ 'id', 'de', 'en' ] );
-const WIDTHS = list( 'LEBAR', [ '375', '768', '1440' ] ).map( Number );
+const PAGES = list( 'PAGES', Object.keys( PATHS ) );
+const LANGS = list( 'LANGUAGES', [ 'id', 'de', 'en' ] );
+const WIDTHS = list( 'WIDTHS', [ '375', '768', '1440' ] ).map( Number );
 
 // Runs in the page. Removes the agreed differences and what would make two runs differ.
 function normalise( proto ) {
 	const style = document.createElement( 'style' );
-	style.textContent = 'img{visibility:hidden!important}*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}#lagi{display:none!important}';
+	style.textContent = 'img{visibility:hidden!important}*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}#load-more{display:none!important}';
 	document.head.append( style );
-	document.querySelectorAll( '.galeri figure' ).forEach( ( figure ) => {
+	document.querySelectorAll( '.photo-gallery figure' ).forEach( ( figure ) => {
 		figure.hidden = false;
-		figure.classList.remove( 'muat' );
+		figure.classList.remove( 'loading' );
 	} );
 	if ( ! proto ) {
 		return;
 	}
-	document.querySelectorAll( '.foto' ).forEach( ( area ) => {
+	document.querySelectorAll( '.photo' ).forEach( ( area ) => {
 		[ ...area.childNodes ].filter( ( node ) => node.nodeType === 3 ).forEach( ( node ) => node.remove() );
 	} );
 	document.querySelector( 'footer .end' )?.remove();
@@ -95,7 +95,7 @@ function read() {
 	// Not visible(): normalise() hides the images, which keep their boxes.
 	const shown = ( element ) => element.getBoundingClientRect().width > 0;
 	const selector = 'header,footer,aside,section,article,figure,figcaption,h1,h2,h3,h4,p,li,dt,dd,a,button,time,blockquote,svg,img,small,' +
-		'.star,.sign,.bar,.tab,.foto,.cards,.card,.maj,.galeri,.prog,.road,.time,.rows,.kronik,.sifat,.butir,.nama,.legal,.kon,.links,.duo,.cta,.wrap,.two,.emb';
+		'.star,.sign,.bar,.tab,.photo,.cards,.card,.tiles,.photo-gallery,.programs,.road,.time,.rows,.chronicle,.traits,.points,.names,.legal,.contacts,.links,.duo,.cta,.wrap,.two,.emblem';
 	const props = [ 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'color', 'backgroundColor', 'backgroundImage', 'textDecorationLine', 'textAlign',
 		'marginTop', 'marginBottom', 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'borderTopWidth', 'borderTopColor', 'borderTopStyle', 'borderRadius', 'opacity', 'objectFit', 'maskImage' ];
 	const elements = [ ...document.querySelectorAll( selector ) ].filter( ( element ) => element.tagName === 'IMG' ? shown( element ) : visible( element ) ).map( ( element ) => {
@@ -115,7 +115,7 @@ function read() {
 		description: document.querySelector( 'meta[name=description]' )?.content ?? '',
 		words: clean( document.body.innerText ).split( ' ' ),
 		labels: [ ...document.querySelectorAll( '[aria-label],img[alt]' ) ]
-			.filter( ( element ) => element.tagName === 'IMG' ? element.closest( '.galeri' ) && shown( element ) : visible( element ) )
+			.filter( ( element ) => element.tagName === 'IMG' ? element.closest( '.photo-gallery' ) && shown( element ) : visible( element ) )
 			.map( ( element ) => element.getAttribute( 'aria-label' ) ?? element.getAttribute( 'alt' ) ),
 		elements,
 		height: document.documentElement.scrollHeight,
@@ -236,7 +236,7 @@ async function capture( page, url, proto ) {
 async function compareCase( context, canvas, key, lang, name ) {
 	const page = await context.newPage();
 	try {
-		const proto = await capture( page, `${ PROTO }?lang=${ lang }#${ key }`, true );
+		const proto = await capture( page, `${ PROTO }?lang=${ lang }#${ PATHS[ key ].route }`, true );
 		const site = await capture( page, SITE + PATHS[ key ][ lang ], false );
 		const diff = await canvas.evaluate( pixels, [ proto.shot.toString( 'base64' ), site.shot.toString( 'base64' ) ] );
 		fs.writeFileSync( path.join( OUT, `${ name }-prototype.png` ), proto.shot );

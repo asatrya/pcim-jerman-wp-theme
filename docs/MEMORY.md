@@ -17,16 +17,17 @@ Last updated: 2026-12-30
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1.
 - TASK-036: `release.yml` creates a draft release for a `v*` tag. On 2026-12-30 the tag `v0.1.0` passed and created a draft with both ZIP files.
 - TASK-037: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site on 2026-12-30. It is not in release `v0.1.0`.
+- File names, code and stored keys are English since 2026-12-30 (ADR-018). The draft release `v0.1.0` still has the old names: data made with it would be lost on an update, so release a newer version for the real site.
 
 ## Next Step
 
-1. The owner backs up the live site (database export and `wp-content`). Then run `bin/salinan.sh pulihkan <dump> <wp-content>` and `python3 tests/salinan/test_latihan.py`.
+1. The owner backs up the live site (database export and `wp-content`). Then run `bin/site-copy.sh restore <dump> <wp-content>` and `python3 tests/site-copy/test_rehearsal.py`.
 
 ## Running the Test Suites
 
-- The suites need different site states, which not every file says: `tests/tema-dasar` needs a site without imported content (on an imported site, 3 tests fail and 1 class is skipped), `tests/bahasa` and `tests/galeri` need the import, `tests/impor` needs a fresh site.
-- Use Python 3.10 or newer. With the Python 3.9 of macOS, `tests/artikel-404` leaves its test posts and must-use plugin behind. `impor`, `pengaturan` and `pola` clean up the same way (not checked).
-- `tests/salinan` needs a copy that `bin/salinan.sh` has just built. It uses up the copy.
+- The suites need different site states, which not every file says: `tests/base-theme` needs a site without imported content (on an imported site, 3 tests fail and 1 class is skipped), `tests/languages` and `tests/gallery` need the import, `tests/import` needs a fresh site.
+- Use Python 3.10 or newer. With the Python 3.9 of macOS, `tests/article-404` leaves its test posts and must-use plugin behind. `import`, `settings` and `patterns` clean up the same way (not checked).
+- `tests/site-copy` needs a copy that `bin/site-copy.sh` has just built. It uses up the copy.
 - A front page that lists latest posts (before the import) has no "/page/N/". Polylang adds `post_type=post` to the query of `/de/` and `/en/`, so `inc/fallback.php` reads the post type that the URL asks for, not the query.
 
 ## Open Defects
@@ -40,7 +41,7 @@ Last updated: 2026-12-30
 - Board: a role typed only in Indonesian gets no hint to add German and English. Editors see the legal-data warning, which they cannot fix.
 - Languages: the import screen uses English Polylang names, which differ in an Indonesian wp-admin. A drafted front page gives 404 for its language.
 - Pages: retyping a link inside running text (Kontak, Sejarah) can remove the link.
-- Editor: `[mude_masa_khidmat]` shows as code inside a text, with no explanation (the owner had the note removed). Only the year box of the home page shows the year. An item added in one language must be added in the other two by hand.
+- Editor: `[mude_term_of_office]` shows as code inside a text, with no explanation (the owner had the note removed). Only the year box of the home page shows the year. An item added in one language must be added in the other two by hand.
 - Without `mude-core`, some texts read "masa khidmat ." and data headings are empty.
 
 ## For the Owner to Decide
@@ -80,4 +81,4 @@ Last updated: 2026-12-30
 - The repository is public.
 - `photos/` holds original photos and stays local.
 - A push to `main` deploys the prototype.
-- The editor lock uses a WordPress internal filter (`__unstable`), and the item menu replaces the block list of the parent, which the template lock does not check. After a WordPress update, run `tests/pola/uji_browser.js` and `tests/pola/uji_acak.js` again. Both passed on WordPress 7.2.
+- The editor lock uses a WordPress internal filter (`__unstable`), and the item menu replaces the block list of the parent, which the template lock does not check. After a WordPress update, run `tests/patterns/browser_test.js` and `tests/patterns/random_test.js` again. Both passed on WordPress 7.2.

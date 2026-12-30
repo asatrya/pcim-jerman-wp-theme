@@ -261,7 +261,7 @@ Status: Accepted on 2026-12-29. Carries out ADR-015. The owner approved the desi
 - A form per page with a live preview: it needs its own editing screen, saving, revisions and link editing
 - Loosening the template lock for item containers: WordPress then offers every block type and design control there
 
-**Consequences:** The editor code depends on how WordPress draws blocks and on a `__unstable` filter. Run the `tests/pola` suites after a WordPress update. A new kind of repeating block needs a line in `MUDE_BUTIR`.
+**Consequences:** The editor code depends on how WordPress draws blocks and on a `__unstable` filter. Run the `tests/patterns` suites after a WordPress update. A new kind of repeating block needs a line in `MUDE_ITEMS`.
 
 **Revisit when:** A WordPress update breaks the item menu, or Editors need new sections.
 
@@ -274,3 +274,13 @@ Status: Accepted on 2026-12-29. Carries out ADR-015. The owner approved the desi
 **Decision:** `mude-core` has a switch under Settings > Mode pemeliharaan. Visitors are redirected to a notice that answers 503. Only Administrators pass. The file stays for the cutover and rollback, when the plugin may not be active.
 
 **Consequences:** Editors cannot work during maintenance. The mode ends when the plugin is deactivated. `admin-ajax.php`, `admin-post.php`, XML-RPC, comment submission and uploaded files are not blocked.
+
+## ADR-018: English names for files, code and stored keys, without migration
+
+**Date:** 2026-12-30
+
+**Context:** The owner wants file names and code in English (`RULES.md`, "Names"). Older code used Indonesian names, also for stored keys: content types, post meta, options, the shortcode, block names and admin page slugs. No real site held this data: release `v0.1.0` was an unpublished draft that nobody had downloaded, and `muhammadiyah.de` still ran the old theme without `mude` or `mude-core`.
+
+**Decision:** Rename everything, stored keys included, with no migration code. Text that people read keeps its language. Public addresses stay as they are: the page slugs and the addresses inside the prototype (`#beranda`, `data-page`).
+
+**Consequences:** A test site filled with an earlier build loses its imported content in the new build; delete it (`docker compose down --volumes`) and set it up again. A link to one department now ends in `#department-N` instead of `#majelis-N`. After the first release on a real site, renaming a stored key needs a migration.

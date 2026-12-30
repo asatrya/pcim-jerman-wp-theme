@@ -30,9 +30,9 @@ jobs:
         shell: bash
         run: |
           version="${GITHUB_REF_NAME#v}"
-          bin/paket.sh | tee "$RUNNER_TEMP/paket.log"
+          bin/package.sh | tee "$RUNNER_TEMP/package.log"
           for package in mude mude-core; do
-            if ! grep -qF "dist/$package.zip  version $version  " "$RUNNER_TEMP/paket.log"; then
+            if ! grep -qF "dist/$package.zip  version $version  " "$RUNNER_TEMP/package.log"; then
               echo "::error::The tag is $GITHUB_REF_NAME, but $package has another version."
               exit 1
             fi

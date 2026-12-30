@@ -13,15 +13,15 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MUDE_CORE_VERSI', get_file_data( __FILE__, array( 'versi' => 'Version' ) )['versi'] );
-define( 'MUDE_CORE_BERKAS', __FILE__ );
+define( 'MUDE_CORE_VERSION', get_file_data( __FILE__, array( 'version' => 'Version' ) )['version'] );
+define( 'MUDE_CORE_FILE', __FILE__ );
 define( 'MUDE_CORE_DIR', __DIR__ );
 
-require MUDE_CORE_DIR . '/includes/bahasa.php';
-require MUDE_CORE_DIR . '/includes/pengguna.php';
-require MUDE_CORE_DIR . '/includes/pengurus.php';
-require MUDE_CORE_DIR . '/includes/majelis.php';
-require MUDE_CORE_DIR . '/includes/foto.php';
-require MUDE_CORE_DIR . '/includes/pengaturan.php';
+require MUDE_CORE_DIR . '/includes/languages.php';
+require MUDE_CORE_DIR . '/includes/users.php';
+require MUDE_CORE_DIR . '/includes/board.php';
+require MUDE_CORE_DIR . '/includes/departments.php';
+require MUDE_CORE_DIR . '/includes/photos.php';
+require MUDE_CORE_DIR . '/includes/settings.php';
 require MUDE_CORE_DIR . '/includes/maintenance.php';
-require MUDE_CORE_DIR . '/includes/impor.php';
+require MUDE_CORE_DIR . '/includes/import.php';

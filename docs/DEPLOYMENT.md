@@ -38,7 +38,7 @@ The run fails, and creates no release, if the tag and the two versions differ. I
 
 `mude-core.zip` is about 5 MB because it holds the gallery photos. PHP's default upload limit is 2 MB. wp-admin shows the limit of the site under **Media > Add New Media File**. If it is below 6 MB, raise `upload_max_filesize` and `post_max_size` in the hosting settings. If that is not possible, unpack the ZIP and copy the folder `mude-core` to `wp-content/plugins/` with the file manager or SFTP of the hosting provider.
 
-Release files do not expire. To test a change before a release, take the ZIP files from the **Build theme and plugin packages** run of its pull request (sign in to GitHub; these files expire, after 90 days by default), or build them locally with `bin/paket.sh`, which writes them to `dist/`. It packs what is in the working folder, including uncommitted files. The same source always gives the same bytes.
+Release files do not expire. To test a change before a release, take the ZIP files from the **Build theme and plugin packages** run of its pull request (sign in to GitHub; these files expire, after 90 days by default), or build them locally with `bin/package.sh`, which writes them to `dist/`. It packs what is in the working folder, including uncommitted files. The same source always gives the same bytes.
 
 ### Release order
 
@@ -50,19 +50,19 @@ If the hosting plan has no staging, use a copy of the site in Docker (see below)
 
 ### Rehearsal on a copy
 
-`bin/salinan.sh` builds a disposable copy at <http://localhost:8090>. `tests/salinan/test_latihan.py` then runs the cutover, an Editor save, the rollback and a second try, and compares the old pages before and after.
+`bin/site-copy.sh` builds a disposable copy at <http://localhost:8090>. `tests/site-copy/test_rehearsal.py` then runs the cutover, an Editor save, the rollback and a second try, and compares the old pages before and after.
 
 ```bash
-bin/salinan.sh pulihkan <dump.sql.gz> <wp-content folder>
+bin/site-copy.sh restore <dump.sql.gz> <wp-content folder>
 ```
 
 ```bash
-python3 tests/salinan/test_latihan.py
+python3 tests/site-copy/test_rehearsal.py
 ```
 
 The backup needs two parts. Export the database as SQL (phpMyAdmin of the hosting provider, or a backup plugin) and download the folder `wp-content` with SFTP or the file manager. Keep both outside this repository: it is public, and the database holds accounts and password hashes. The copy sends no requests to other hosts than wordpress.org and runs no scheduled tasks.
 
-Without a backup, `bin/salinan.sh tiruan` builds a stand-in from the public pages of the live site. It has the same page addresses and front page. It does not have JNews, Elementor, GTranslate, drafts, users, settings or the real media files.
+Without a backup, `bin/site-copy.sh stand-in` builds a stand-in from the public pages of the live site. It has the same page addresses and front page. It does not have JNews, Elementor, GTranslate, drafts, users, settings or the real media files.
 
 The rehearsal installs plugins and changes pages through code. It presses only the import button over HTTP. Walk the wp-admin screens by hand on staging, or on the copy.
 

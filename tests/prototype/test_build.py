@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/pages.yml"
-BUILT = ("index.html", "terjemahan-jerman-inggris.md")
+BUILT = ("index.html", "german-english-translations.md")
 
 
 def run_steps(workflow):
@@ -87,8 +87,8 @@ class PagesWorkflow(unittest.TestCase):
 
     def test_site_holds_the_page_and_every_photo(self):
         photos = {
-            f"galeri/{p.name}"
-            for p in (ROOT / "prototype/galeri").iterdir()
+            f"gallery/{p.name}"
+            for p in (ROOT / "prototype/gallery").iterdir()
             if p.name != ".DS_Store"
         }
         self.assertTrue(photos)
@@ -96,7 +96,7 @@ class PagesWorkflow(unittest.TestCase):
 
     def test_page_shows_every_photo_and_has_no_open_placeholder(self):
         page = (self.site / "index.html").read_text(encoding="utf-8")
-        shown = set(re.findall(r'<img src="(galeri/[^"]+)"', page))
+        shown = set(re.findall(r'<img src="(gallery/[^"]+)"', page))
         self.assertEqual(shown, files_below(self.site) - {"index.html"})
         self.assertNotRegex(page, r"@@[A-Z]+")
         self.assertIn("Muhammadiyah Deutschland", page)
