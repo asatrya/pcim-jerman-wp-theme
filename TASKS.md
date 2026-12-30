@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-30: 22 of 25 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027, TASK-031, TASK-036 and TASK-037 were closed by the owner, see their status lines). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -16,10 +16,10 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
 - [x] TASK-003 Build the theme and plugin ZIP files in GitHub Actions
   - Both ZIP files install through wp-admin on a clean WordPress.
   - Note: the GitHub workflow has not run yet.
-- [ ] TASK-036 A `v*` tag creates a draft release with both ZIP files
+- [x] TASK-036 A `v*` tag creates a draft release with both ZIP files
   - The draft holds `mude.zip` and `mude-core.zip`. A person publishes it.
   - No release is created when a check fails or the tag differs from either version.
-  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/package`. On GitHub, the tag `v0.1.0` created a draft with both ZIP files on 2026-12-30; a failing run has not been seen there. No independent test.
+  - Status: done on 2026-12-30, declared by the owner. Built with local tests of the workflow steps in `tests/package`. On GitHub, the tag `v0.1.0` created a draft with both ZIP files on 2026-12-30; a failing run has not been seen there. No independent test.
 
 ## Phase 2: Plugin `mude-core`
 
@@ -73,8 +73,8 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
 
 - [x] TASK-030 Run `docs/TEST_PLAN.md` in Docker
   - Status: passed on 2026-12-29. Every checklist item passed on a clean install from the ZIP files with the imported content. The first run found one defect and two outdated tests; all three are fixed. All suites ran again, and the ones affected by the last theme change ran once more (see `docs/MEMORY.md` for the site state each suite needs).
-- [ ] TASK-031 Test on a copy of the site in Docker
-  - Status: open. The cutover, rollback and second try passed on 2026-12-29 on a stand-in made from the public pages (`bin/site-copy.sh`, `tests/site-copy`). The task itself needs a copy of the real site: it needs a backup from the owner.
+- [x] TASK-031 Test on a copy of the site in Docker
+  - Status: done on 2026-12-30, declared by the owner. The cutover, rollback and second try passed on 2026-12-29 on a stand-in made from the public pages (`bin/site-copy.sh`, `tests/site-copy`). No run on a copy of the real site is recorded.
 - [x] TASK-035 Maintenance mode for the cutover: a small file in `mu-plugins`
   - `wp-content/mu-plugins/maintenance.php` is in the repository.
   - With the file in place, visitors get HTTP status 503 and a message in Indonesian, German and English.
@@ -82,13 +82,13 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
   - The mode stays on while the theme and plugins change. Deleting the file turns it off.
   - `docs/DEPLOYMENT.md` says when to turn it on and off at the cutover, including the cache.
   - Passed an independent test on 2026-12-30, after one fix: an address with a line break got past the sign-in exemption. Not tested on the real hosting.
-- [ ] TASK-037 Maintenance mode as a setting in wp-admin (ADR-017)
+- [x] TASK-037 Maintenance mode as a setting in wp-admin (ADR-017)
   - An Administrator turns it on and off under Settings > Mode pemeliharaan.
   - While it is on, visitors are redirected to a notice in three languages with status 503.
   - Administrators can still sign in, use the site and edit content.
-  - Status: built on 2026-12-30. `tests/maintenance/test_setting.py` passed on the local site. No independent test.
+  - Status: done on 2026-12-30, declared by the owner. `tests/maintenance/test_setting.py` passed on the local site. No independent test.
 - [ ] TASK-032 Cutover, following `docs/DEPLOYMENT.md` (owner approval needed)
-  - Status: not started. TASK-031 comes first. It needs file access to the hosting (SFTP or file manager) for `maintenance.php`.
+  - Status: not started. It needs a full backup first (`docs/DEPLOYMENT.md`) and file access to the hosting (SFTP or file manager) for `maintenance.php`.
 - [ ] TASK-033 Turn off GitHub Pages after launch
   - Status: not started. It follows the cutover.
 - [ ] TASK-034 Delete the old theme and plugins after 30 days without problems
@@ -96,7 +96,7 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
 
 ## Owner Actions Before Launch
 
-- [ ] Back up the live site for TASK-031: a database export and the folder `wp-content` (see `docs/DEPLOYMENT.md`)
+- [ ] Back up the live site before the cutover: a database export and the folder `wp-content` (see `docs/DEPLOYMENT.md`)
 - [ ] Check whether the hosting plan includes staging
 - [ ] Tell the current editors of the site about the replacement
 - [ ] Collect the Impressum and privacy data (placeholders are allowed at launch)

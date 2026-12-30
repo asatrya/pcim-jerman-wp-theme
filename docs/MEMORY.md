@@ -12,16 +12,16 @@ Last updated: 2026-12-30
 - TASK-015 is done: the links to Instagram, YouTube and Substack are settings of `mude-core`. It passed a separate check on 2026-12-29.
 - TASK-026 is done: `wp-content/themes/mude/screenshot.png` is the theme thumbnail, made as `docs/DESIGN.md` ("Theme Thumbnail") says. It passed an independent test on 2026-12-30.
 - TASK-035 is done: `wp-content/mu-plugins/maintenance.php`, uploaded by hand for the cutover. It passed an independent test and the rehearsal on 2026-12-30. By design, signed-out `admin-ajax.php` and `admin-post.php` requests still run, XML-RPC answers 200 with an empty body, scheduled tasks pause, and static files are served.
-- TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
+- TASK-031 is done, declared by the owner on 2026-12-30. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No run on a copy of the real site is recorded, and no backup of the real site is recorded. The live site has only been read.
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1.
-- TASK-036: `release.yml` creates a draft release for a `v*` tag. On 2026-12-30 the tag `v0.1.0` passed and created a draft with both ZIP files.
-- TASK-037: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site on 2026-12-30. It is not in release `v0.1.0`.
+- TASK-036 is done, declared by the owner on 2026-12-30: `release.yml` creates a draft release for a `v*` tag. On 2026-12-30 the tag `v0.1.0` passed and created a draft with both ZIP files. A failing run has not been seen on GitHub; no independent test.
+- TASK-037 is done, declared by the owner on 2026-12-30: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site that day; no independent test. It is not in release `v0.1.0`.
 - File names, code and stored keys are English since 2026-12-30 (ADR-018). The draft release `v0.1.0` still has the old names: data made with it would be lost on an update, so release a newer version for the real site.
 
 ## Next Step
 
-1. The owner backs up the live site (database export and `wp-content`). Then run `bin/site-copy.sh restore <dump> <wp-content>` and `python3 tests/site-copy/test_rehearsal.py`.
+1. TASK-032, the cutover (owner approval needed). Before it, the owner makes a full backup of the live site (database export and `wp-content`), as `docs/DEPLOYMENT.md` says.
 
 ## Running the Test Suites
 
