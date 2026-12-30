@@ -7,6 +7,11 @@
 - Make the smallest complete change. Do not edit unrelated files.
 - Record structural decisions in `docs/DECISIONS.md`.
 
+## Names
+
+- File names, folder names and code (identifiers, stored keys, URL parameters, comments) are in English. Text that people read follows the language rules below.
+- Much older code still has Indonesian names. Renaming it is a separate change.
+
 ## Theme `mude`
 
 - Holds layout, styles, fonts, templates, block patterns and small front-end scripts.

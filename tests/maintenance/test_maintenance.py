@@ -1,7 +1,7 @@
 """TASK-035: maintenance mode, over HTTP against the running local site.
 
     bin/mulai.sh
-    python3 tests/pemeliharaan/test_pemeliharaan.py
+    python3 tests/maintenance/test_maintenance.py
 
 Another instance: COMPOSE_PROJECT_NAME=mude-dua MUDE_URL=http://localhost:8089 python3 ...
 The test copies wp-content/mu-plugins/maintenance.php into the site and always removes it again.

@@ -55,7 +55,8 @@ The agreed differences are listed in `docs/PRD.md`.
 - [ ] "Berita" and the channel links open the right addresses
 - [ ] Old URLs and unknown URLs return status 404 with the three-language page
 - [ ] The site loads without a fatal error when the plugin or Polylang is inactive
-- [ ] With `maintenance.php` in place, visitors and Editors get 503 in three languages and an Administrator works as usual (`tests/pemeliharaan`)
+- [ ] With `maintenance.php` in place, visitors and Editors get 503 in three languages and an Administrator works as usual (`tests/maintenance/test_maintenance.py`)
+- [ ] With **Settings > Mode pemeliharaan** on, visitors and Editors are sent to the notice and an Administrator edits as usual (`tests/maintenance/test_setting.py`)
 
 ## Privacy
 

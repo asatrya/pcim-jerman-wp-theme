@@ -10,6 +10,7 @@ A "Teks" below is a text in three languages: `['id' => ..., 'de' => ..., 'en' =>
 | Department | content type `mude_majelis` | `mude_nama` (Teks), `mude_ketua`, `mude_anggota`; menu order |
 | Gallery photo | content type `mude_foto` | featured image; `mude_tanggal`; `mude_keterangan` (Teks) |
 | Settings | option `mude_pengaturan` | `instagram`, `youtube`, `substack` (links), `masa_khidmat`, `vorstand`, `register_pengadilan`, `register_nomor`, `penanggung_jawab`, `privasi` (Teks) |
+| Maintenance mode | option `mude_maintenance` | `1` on, `0` or missing off |
 | Page identity | page meta `mude_kunci` (protected) | which of the nine pages it is; the menu and the locked layout depend on it |
 | Import record | option `mude_impor`, meta `mude_impor` | see "Import record" |
 

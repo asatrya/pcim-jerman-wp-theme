@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-30: 19 of 24 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -19,7 +19,7 @@ Status on 2026-12-30: 19 of 24 tasks are done. A ticked task passed an independe
 - [ ] TASK-036 A `v*` tag creates a draft release with both ZIP files
   - The draft holds `mude.zip` and `mude-core.zip`. A person publishes it.
   - No release is created when a check fails or the tag differs from either version.
-  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/paket`. It has not run on GitHub: the first tag will show that. No independent test.
+  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/paket`. On GitHub, the tag `v0.1.0` created a draft with both ZIP files on 2026-12-30; a failing run has not been seen there. No independent test.
 
 ## Phase 2: Plugin `mude-core`
 
@@ -82,6 +82,11 @@ Status on 2026-12-30: 19 of 24 tasks are done. A ticked task passed an independe
   - The mode stays on while the theme and plugins change. Deleting the file turns it off.
   - `docs/DEPLOYMENT.md` says when to turn it on and off at the cutover, including the cache.
   - Passed an independent test on 2026-12-30, after one fix: an address with a line break got past the sign-in exemption. Not tested on the real hosting.
+- [ ] TASK-037 Maintenance mode as a setting in wp-admin (ADR-017)
+  - An Administrator turns it on and off under Settings > Mode pemeliharaan.
+  - While it is on, visitors are redirected to a notice in three languages with status 503.
+  - Administrators can still sign in, use the site and edit content.
+  - Status: built on 2026-12-30. `tests/maintenance/test_setting.py` passed on the local site. No independent test.
 - [ ] TASK-032 Cutover, following `docs/DEPLOYMENT.md` (owner approval needed)
   - Status: not started. TASK-031 comes first. It needs file access to the hosting (SFTP or file manager) for `maintenance.php`.
 - [ ] TASK-033 Turn off GitHub Pages after launch
