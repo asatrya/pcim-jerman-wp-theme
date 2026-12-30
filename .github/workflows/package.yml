@@ -3,8 +3,7 @@ name: Build theme and plugin packages
 # Builds only. Nothing is deployed: an administrator uploads the ZIP files in wp-admin.
 on:
   pull_request:
-  push:
-    tags: ["v*"]
+  workflow_call: # release.yml runs these jobs before it creates a release
   workflow_dispatch:
 
 permissions:

@@ -11,6 +11,7 @@
 - A copy of the live site in Docker (`bin/salinan.sh`) and a rehearsal of the cutover and rollback.
 - Settings for the links to Instagram, YouTube and Substack.
 - Maintenance mode for the cutover: a must-use plugin that shows visitors a notice in three languages.
+- A `v*` tag creates a draft GitHub release with both ZIP files.
 - Page editing that looks like the site, with a button and a menu to add items, and the menu to move and remove them. The layout is locked for every user.
 
 ### Changed

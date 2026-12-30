@@ -10,18 +10,35 @@ This stays on until the WordPress site is live. Then turn it off, so that search
 
 GitHub Actions builds one ZIP for the theme and one for the plugin. The administrator uploads both in wp-admin. GitHub holds no server access.
 
-### Get the ZIP files
+### Publish a release
 
-`.github/workflows/package.yml` builds them for every pull request, for every tag that starts with `v`, and on demand. It deploys nothing.
+A tag that starts with `v` runs `.github/workflows/release.yml`. It runs the checks of `package.yml`, builds both ZIP files and creates a **draft** release. It deploys nothing.
 
-1. Raise `Version` in `wp-content/themes/mude/style.css` and `wp-content/plugins/mude-core/mude-core.php`, so that wp-admin shows which version is installed.
-2. On GitHub, open **Actions > Build theme and plugin packages** and select the run. Sign in first: GitHub offers artifacts only to signed-in users.
-3. Under **Artifacts**, download `mude-core.zip` and `mude.zip`. Do not unpack them. Safari may unpack downloads by itself: turn off "Open safe files after downloading" or use another browser.
-4. In wp-admin, upload `mude-core.zip` under **Plugins > Add Plugin > Upload Plugin** and `mude.zip` under **Appearance > Themes > Add Theme > Upload Theme**. For an update, confirm that the uploaded version replaces the current one.
+1. Set `Version` in `wp-content/themes/mude/style.css` and `wp-content/plugins/mude-core/mude-core.php` to the new number, so that wp-admin shows which version is installed. In `CHANGELOG.md`, move "Unreleased" under that number. Merge to `main`.
+2. Tag the merged commit and push the tag. For version 0.1.0:
+
+   ```bash
+   git switch main && git pull
+   ```
+
+   ```bash
+   git tag v0.1.0 && git push origin v0.1.0
+   ```
+
+3. When the run has passed, open the draft under **Releases**. Download both ZIP files, install them on a clean WordPress or on staging, and run the checks of `docs/TEST_PLAN.md` that the change needs. The workflow does not run the tests that need a WordPress site.
+4. Edit the notes: say what the administrator must do. The generated part only lists pull requests. Until the site is live, also select **Set as a pre-release**.
+5. Click **Publish release**.
+
+The run fails, and creates no release, if the tag and the two versions differ. In that case, delete the tag (`git push origin :v0.1.0` and `git tag -d v0.1.0`), correct the versions and tag again. Do not move or reuse the tag of a published release: raise the version instead.
+
+### Install the ZIP files
+
+1. Download `mude-core.zip` and `mude.zip` from the release. Do not take the source code archives, and do not unpack the files. Safari may unpack downloads by itself: turn off "Open safe files after downloading" or use another browser.
+2. In wp-admin, upload `mude-core.zip` under **Plugins > Add Plugin > Upload Plugin** and `mude.zip` under **Appearance > Themes > Add Theme > Upload Theme**. For an update, confirm that the uploaded version replaces the current one.
 
 `mude-core.zip` is about 5 MB because it holds the gallery photos. PHP's default upload limit is 2 MB. wp-admin shows the limit of the site under **Media > Add New Media File**. If it is below 6 MB, raise `upload_max_filesize` and `post_max_size` in the hosting settings. If that is not possible, unpack the ZIP and copy the folder `mude-core` to `wp-content/plugins/` with the file manager or SFTP of the hosting provider.
 
-Artifacts expire, after 90 days by default. The same files can be built locally with `bin/paket.sh`, which writes them to `dist/`. The same source always gives the same bytes.
+Release files do not expire. To test a change before a release, take the ZIP files from the **Build theme and plugin packages** run of its pull request (sign in to GitHub; these files expire, after 90 days by default), or build them locally with `bin/paket.sh`, which writes them to `dist/`. It packs what is in the working folder, including uncommitted files. The same source always gives the same bytes.
 
 ### Release order
 

@@ -172,5 +172,5 @@ bin/paket.sh
 ```
 
 This writes `dist/mude.zip` and `dist/mude-core.zip` for the upload form in wp-admin. It needs Python 3.
-GitHub Actions builds the same files for every pull request and every `v*` tag.
+GitHub Actions builds the same files for every pull request. A `v*` tag also creates a draft release with them (see `docs/DEPLOYMENT.md`).
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
