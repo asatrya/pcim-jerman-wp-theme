@@ -1,9 +1,9 @@
 """TASK-037: maintenance mode switched in wp-admin (mude-core), over HTTP against the running local site.
 
-    bin/mulai.sh
+    bin/start.sh
     python3 tests/maintenance/test_setting.py
 
-Another instance: COMPOSE_PROJECT_NAME=mude-dua MUDE_URL=http://localhost:8089 python3 ...
+Another instance: COMPOSE_PROJECT_NAME=mude-second MUDE_URL=http://localhost:8089 python3 ...
 The mode is switched with the settings form, and it is off again after the test. The passwords of
 "admin" and "editor" come from the environment or .env.
 """
@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import test_maintenance as base  # noqa: E402
 
-local = base.lokal
+local = base.local
 SCREEN = "/wp-admin/options-general.php?page=mude_maintenance"
 WARNING = 'id="mude-maintenance-active"'
 TARGET = "/?maintenance=1"

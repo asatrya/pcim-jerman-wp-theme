@@ -19,7 +19,7 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
 - [ ] TASK-036 A `v*` tag creates a draft release with both ZIP files
   - The draft holds `mude.zip` and `mude-core.zip`. A person publishes it.
   - No release is created when a check fails or the tag differs from either version.
-  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/paket`. On GitHub, the tag `v0.1.0` created a draft with both ZIP files on 2026-12-30; a failing run has not been seen there. No independent test.
+  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/package`. On GitHub, the tag `v0.1.0` created a draft with both ZIP files on 2026-12-30; a failing run has not been seen there. No independent test.
 
 ## Phase 2: Plugin `mude-core`
 
@@ -66,7 +66,7 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
   - Areas filled from other menus (board, departments, gallery, legal data) are visible, with a link to the menu that edits them.
   - Saving without a change leaves the page content identical. Existing pages need no new import, and revisions still work.
   - Editing works with the keyboard and on a phone.
-  - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/pola` suites match the new rules.
+  - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/patterns` suites match the new rules.
   - Status: done on 2026-12-29, declared by the owner. The independent test that day failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both and added a test for each (merged in PR #3). No independent test of those two fixes was completed. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
 
 ## Phase 4: Verification and launch
@@ -74,7 +74,7 @@ Status on 2026-12-30: 19 of 25 tasks are done. A ticked task passed an independe
 - [x] TASK-030 Run `docs/TEST_PLAN.md` in Docker
   - Status: passed on 2026-12-29. Every checklist item passed on a clean install from the ZIP files with the imported content. The first run found one defect and two outdated tests; all three are fixed. All suites ran again, and the ones affected by the last theme change ran once more (see `docs/MEMORY.md` for the site state each suite needs).
 - [ ] TASK-031 Test on a copy of the site in Docker
-  - Status: open. The cutover, rollback and second try passed on 2026-12-29 on a stand-in made from the public pages (`bin/salinan.sh`, `tests/salinan`). The task itself needs a copy of the real site: it needs a backup from the owner.
+  - Status: open. The cutover, rollback and second try passed on 2026-12-29 on a stand-in made from the public pages (`bin/site-copy.sh`, `tests/site-copy`). The task itself needs a copy of the real site: it needs a backup from the owner.
 - [x] TASK-035 Maintenance mode for the cutover: a small file in `mu-plugins`
   - `wp-content/mu-plugins/maintenance.php` is in the repository.
   - With the file in place, visitors get HTTP status 503 and a message in Indonesian, German and English.

@@ -31,16 +31,16 @@ const PRIVACY = { id: '/privasi/', de: '/de/datenschutz/', en: '/en/privacy/' };
 const EMPTY_CHAIR = { id: 'Belum diisi', de: 'Noch offen', en: 'Not yet filled in' };
 
 const LONG = {
-	name: 'UJI Prof. Dr. dr. med. Habibullahmuhammadsyahrurramadhan Wiedenbrueckensteinsohn, S.Kom., M.T., Ph.D.',
+	name: 'TEST Prof. Dr. dr. med. Habibullahmuhammadsyahrurramadhan Wiedenbrueckensteinsohn, S.Kom., M.T., Ph.D.',
 	role: {
-		id: 'UJI Koordinator pertanggungjawabkeorganisasian dan kerja sama internasional',
-		de: 'UJI Öffentlichkeitsarbeitsverantwortlicher für Zusammenarbeitsangelegenheiten',
-		en: 'UJI Head of intergovernmental communications and international cooperation',
+		id: 'TEST Koordinator pertanggungjawabkeorganisasian dan kerja sama internasional',
+		de: 'TEST Öffentlichkeitsarbeitsverantwortlicher für Zusammenarbeitsangelegenheiten',
+		en: 'TEST Head of intergovernmental communications and international cooperation',
 	},
 	department: {
-		id: 'UJI Majelis pertanggungjawabkeorganisasian tanpa ketua',
-		de: 'UJI Öffentlichkeitsarbeitskoordinierungsbereich ohne Vorsitz',
-		en: 'UJI Intergovernmental telecommunications department without chair',
+		id: 'TEST Majelis pertanggungjawabkeorganisasian tanpa ketua',
+		de: 'TEST Öffentlichkeitsarbeitskoordinierungsbereich ohne Vorsitz',
+		en: 'TEST Intergovernmental telecommunications department without chair',
 	},
 };
 
@@ -74,16 +74,16 @@ async function publish( page, where ) {
 }
 
 async function addMember( page, name, rows, photo ) {
-	await page.goto( `${ SITE }/wp-admin/post-new.php?post_type=mude_pengurus` );
+	await page.goto( `${ SITE }/wp-admin/post-new.php?post_type=mude_board_member` );
 	created.posts.push( Number( await page.inputValue( '#post_ID' ) ) );
 	await page.fill( '#title', name );
 	for ( const [ i, row ] of rows.entries() ) {
 		if ( i ) {
-			await page.click( '#mude-tambah-jabatan' );
+			await page.click( '#mude-add-position' );
 		}
-		await page.selectOption( `[name="mude_jabatan[${ i }][kelompok]"]`, row.group );
+		await page.selectOption( `[name="mude_positions[${ i }][group]"]`, row.group );
 		for ( const lang of [ 'id', 'de', 'en' ] ) {
-			await page.fill( `[name="mude_jabatan[${ i }][jabatan][${ lang }]"]`, row[ lang ] );
+			await page.fill( `[name="mude_positions[${ i }][role][${ lang }]"]`, row[ lang ] );
 		}
 	}
 	if ( photo ) {
@@ -100,13 +100,13 @@ async function addMember( page, name, rows, photo ) {
 }
 
 async function addDepartment( page, name, chair, members ) {
-	await page.goto( `${ SITE }/wp-admin/post-new.php?post_type=mude_majelis` );
+	await page.goto( `${ SITE }/wp-admin/post-new.php?post_type=mude_department` );
 	created.posts.push( Number( await page.inputValue( '#post_ID' ) ) );
 	for ( const lang of [ 'id', 'de', 'en' ] ) {
-		await page.fill( `[name="mude_majelis[nama][${ lang }]"]`, name[ lang ] );
+		await page.fill( `[name="mude_department[name][${ lang }]"]`, name[ lang ] );
 	}
-	await page.fill( '#mude-majelis-ketua', chair );
-	await page.fill( '#mude-majelis-anggota', members );
+	await page.fill( '#mude-department-chair', chair );
+	await page.fill( '#mude-department-members', members );
 	return publish( page, `department ${ name.id }` );
 }
 
@@ -132,7 +132,7 @@ const OVERFLOW = () => {
 		const range = document.createRange();
 		range.selectNodeContents( node );
 		const right = Math.max( 0, ...[ ...range.getClientRects() ].map( ( r ) => r.right ) );
-		const box = node.parentElement.closest( '.card,.maj article,.legal,li,figure' );
+		const box = node.parentElement.closest( '.card,.tiles article,.legal,li,figure' );
 		const limit = Math.min( width, box ? box.getBoundingClientRect().right : width );
 		if ( right > limit + 1 ) {
 			bad.push( `"${ node.textContent.trim().slice( 0, 45 ) }" +${ Math.round( right - limit ) }px` );
@@ -161,52 +161,52 @@ const cards = () => [ ...document.querySelectorAll( '.card' ) ].map( ( card ) =>
 	name: card.querySelector( 'h3' ).textContent,
 	roles: [ ...card.querySelectorAll( 'p' ) ].map( ( p ) => p.textContent ),
 	alt: card.querySelector( 'img' )?.alt ?? null,
-	emblem: !! card.querySelector( '.foto .star' ),
-	photoText: card.querySelector( '.foto' ).textContent.trim(),
+	emblem: !! card.querySelector( '.photo .star' ),
+	photoText: card.querySelector( '.photo' ).textContent.trim(),
 } ) );
 
 async function board( browser, visitor ) {
 	const editor = await login( browser, 'editor', env.MUDE_EDITOR_PASSWORD );
-	const before = Number( wp( [ 'post', 'list', '--post_type=mude_pengurus', '--post_status=publish', '--format=count' ] ) );
-	const tall = await picture( browser, 1000, 1400, path.join( OUT, 'uji-tegak.png' ) );
-	const wide = await picture( browser, 1400, 900, path.join( OUT, 'uji-lebar.png' ) );
-	await addMember( editor, LONG.name, [ { group: 'vorsitzender', id: 'Vorsitzender', de: 'Vorsitzender', en: 'Chair of the board' }, { group: 'harian', ...LONG.role } ], tall );
-	await addMember( editor, 'UJI Tanpa Foto', [ { group: 'harian', id: 'UJI Anggota', de: 'UJI Mitglied', en: 'UJI Member' } ] );
-	await addMember( editor, 'UJI Foto Lebar', [ { group: 'harian', id: 'UJI Anggota', de: 'UJI Mitglied', en: 'UJI Member' } ], wide );
+	const before = Number( wp( [ 'post', 'list', '--post_type=mude_board_member', '--post_status=publish', '--format=count' ] ) );
+	const tall = await picture( browser, 1000, 1400, path.join( OUT, 'test-tall.png' ) );
+	const wide = await picture( browser, 1400, 900, path.join( OUT, 'test-wide.png' ) );
+	await addMember( editor, LONG.name, [ { group: 'chair', id: 'Vorsitzender', de: 'Vorsitzender', en: 'Chair of the board' }, { group: 'executive', ...LONG.role } ], tall );
+	await addMember( editor, 'TEST Tanpa Foto', [ { group: 'executive', id: 'TEST Anggota', de: 'TEST Mitglied', en: 'TEST Member' } ] );
+	await addMember( editor, 'TEST Foto Lebar', [ { group: 'executive', id: 'TEST Anggota', de: 'TEST Mitglied', en: 'TEST Member' } ], wide );
 	await addDepartment( editor, LONG.department, '', '' );
-	await addDepartment( editor, { id: 'UJI Tanpa anggota', de: 'UJI Ohne Mitglieder', en: 'UJI Without members' }, 'UJI Ketuadengannamayangsangatpanjangsekalitanpaspasi, M.Sc.', '' );
+	await addDepartment( editor, { id: 'TEST Tanpa anggota', de: 'TEST Ohne Mitglieder', en: 'TEST Without members' }, 'TEST Ketuadengannamayangsangatpanjangsekalitanpaspasi, M.Sc.', '' );
 
-	const forbidden = await editor.goto( `${ SITE }/wp-admin/options-general.php?page=mude_pengaturan` );
+	const forbidden = await editor.goto( `${ SITE }/wp-admin/options-general.php?page=mude_settings` );
 	check( 'editor on the legal data screen', 403, forbidden.status() );
 	await editor.context().close();
 
 	for ( const lang of [ 'id', 'de', 'en' ] ) {
 		await visitor.goto( SITE + BOARD[ lang ], { waitUntil: 'load' } );
 		const all = await visitor.evaluate( cards );
-		const own = all.filter( ( c ) => c.name.startsWith( 'UJI' ) );
+		const own = all.filter( ( c ) => c.name.startsWith( 'TEST' ) );
 		const card = ( group, name, roles, alt ) => ( { group, name, roles, alt, emblem: true, photoText: '' } );
 		check( `board ${ lang } new cards`, [
-			card( 'vorstand', LONG.name, [ { id: 'Vorsitzender', de: 'Vorsitzender', en: 'Chair of the board' }[ lang ] ], LONG.name ),
-			card( 'cards', LONG.name, [ LONG.role[ lang ] ], LONG.name ),
-			card( 'cards', 'UJI Tanpa Foto', [ { id: 'UJI Anggota', de: 'UJI Mitglied', en: 'UJI Member' }[ lang ] ], null ),
-			card( 'cards', 'UJI Foto Lebar', [ { id: 'UJI Anggota', de: 'UJI Mitglied', en: 'UJI Member' }[ lang ] ], 'UJI Foto Lebar' ),
+			card( 'chairs', LONG.name, [ { id: 'Vorsitzender', de: 'Vorsitzender', en: 'Chair of the board' }[ lang ] ], LONG.name ),
+			card( 'executives', LONG.name, [ LONG.role[ lang ] ], LONG.name ),
+			card( 'executives', 'TEST Tanpa Foto', [ { id: 'TEST Anggota', de: 'TEST Mitglied', en: 'TEST Member' }[ lang ] ], null ),
+			card( 'executives', 'TEST Foto Lebar', [ { id: 'TEST Anggota', de: 'TEST Mitglied', en: 'TEST Member' }[ lang ] ], 'TEST Foto Lebar' ),
 		], own );
-		const departments = await visitor.evaluate( () => [ ...document.querySelectorAll( '.maj article' ) ].map( ( a ) => ( {
+		const departments = await visitor.evaluate( () => [ ...document.querySelectorAll( '.tiles article' ) ].map( ( a ) => ( {
 			name: a.querySelector( 'h3' ).textContent,
 			terms: a.querySelectorAll( 'dt' ).length,
 			chair: a.querySelector( 'dd' ).textContent,
 			blank: !! a.querySelector( 'dd .blank' ),
-		} ) ).filter( ( d ) => d.name.startsWith( 'UJI' ) ) );
+		} ) ).filter( ( d ) => d.name.startsWith( 'TEST' ) ) );
 		check( `board ${ lang } new departments`, [
 			{ name: LONG.department[ lang ], terms: 1, chair: EMPTY_CHAIR[ lang ], blank: true },
-			{ name: { id: 'UJI Tanpa anggota', de: 'UJI Ohne Mitglieder', en: 'UJI Without members' }[ lang ], terms: 1, chair: 'UJI Ketuadengannamayangsangatpanjangsekalitanpaspasi, M.Sc.', blank: false },
+			{ name: { id: 'TEST Tanpa anggota', de: 'TEST Ohne Mitglieder', en: 'TEST Without members' }[ lang ], terms: 1, chair: 'TEST Ketuadengannamayangsangatpanjangsekalitanpaspasi, M.Sc.', blank: false },
 		], departments );
 		await layout( visitor, SITE + BOARD[ lang ], `board ${ lang }` );
 		await visitor.goto( SITE + HOME[ lang ], { waitUntil: 'load' } );
-		check( `home ${ lang } summary has each new person once`, [ 'UJI Foto Lebar', LONG.name, 'UJI Tanpa Foto' ].sort(), ( await visitor.evaluate( cards ) ).map( ( c ) => c.name ).filter( ( n ) => n.startsWith( 'UJI' ) ).sort() );
+		check( `home ${ lang } summary has each new person once`, [ 'TEST Foto Lebar', LONG.name, 'TEST Tanpa Foto' ].sort(), ( await visitor.evaluate( cards ) ).map( ( c ) => c.name ).filter( ( n ) => n.startsWith( 'TEST' ) ).sort() );
 		await layout( visitor, SITE + HOME[ lang ], `home ${ lang }` );
 	}
-	check( 'published members', before + 3, Number( wp( [ 'post', 'list', '--post_type=mude_pengurus', '--post_status=publish', '--format=count' ] ) ) );
+	check( 'published members', before + 3, Number( wp( [ 'post', 'list', '--post_type=mude_board_member', '--post_status=publish', '--format=count' ] ) ) );
 
 	for ( const [ width, dpr ] of [ [ 320, 2 ], [ 375, 3 ], [ 768, 2 ], [ 1024, 2 ], [ 1440, 1 ], [ 1440, 2 ] ] ) {
 		for ( const url of [ SITE + BOARD.id, SITE + HOME.id ] ) {
@@ -237,24 +237,24 @@ async function board( browser, visitor ) {
 async function legal( browser, visitor ) {
 	const admin = await login( browser, 'admin', env.MUDE_ADMIN_PASSWORD );
 	const save = async ( fields ) => {
-		await admin.goto( `${ SITE }/wp-admin/options-general.php?page=mude_pengaturan` );
+		await admin.goto( `${ SITE }/wp-admin/options-general.php?page=mude_settings` );
 		for ( const [ name, value ] of Object.entries( fields ) ) {
-			await admin.fill( `[name="mude_pengaturan${ name }"]`, value );
+			await admin.fill( `[name="mude_settings${ name }"]`, value );
 		}
 		await Promise.all( [ admin.waitForURL( /settings-updated=true/ ), admin.click( '#submit' ) ] );
 	};
-	const link = 'https://example.org/datenschutz/uji-alamat-halaman-yang-sangat-panjang-tanpa-spasi-sama-sekali';
-	const privacy = { id: `UJI privasi satu.\n\nUJI privasi dua: ${ link }`, de: `UJI Datenschutz eins.\n\nUJI Datenschutz zwei: ${ link }`, en: `UJI privacy one.\n\nUJI privacy two: ${ link }` };
-	const mail = 'uji-penanggung-jawab-isi-situs-web@muhammadiyah-deutschland-uji.example';
+	const link = 'https://example.org/datenschutz/test-alamat-halaman-yang-sangat-panjang-tanpa-spasi-sama-sekali';
+	const privacy = { id: `TEST privasi satu.\n\nTEST privasi dua: ${ link }`, de: `TEST Datenschutz eins.\n\nTEST Datenschutz zwei: ${ link }`, en: `TEST privacy one.\n\nTEST privacy two: ${ link }` };
+	const mail = 'test-penanggung-jawab-isi-situs-web@muhammadiyah-deutschland-test.example';
 	await save( {
-		'[masa_khidmat]': '2031-2033',
-		'[vorstand]': 'UJI Nama Satu\nUJI <b>Nama</b> Dua',
-		'[register_pengadilan]': 'UJI Pengadilan',
-		'[register_nomor]': 'UJI VR 0',
-		'[penanggung_jawab]': `UJI Nama\n${ mail }`,
-		'[privasi][id]': privacy.id,
-		'[privasi][de]': privacy.de,
-		'[privasi][en]': privacy.en,
+		'[term_of_office]': '2031-2033',
+		'[board_members]': 'TEST Nama Satu\nTEST <b>Nama</b> Dua',
+		'[register_court]': 'TEST Pengadilan',
+		'[register_number]': 'TEST VR 0',
+		'[content_responsible]': `TEST Nama\n${ mail }`,
+		'[privacy][id]': privacy.id,
+		'[privacy][de]': privacy.de,
+		'[privacy][en]': privacy.en,
 	} );
 
 	const legalText = () => visitor.evaluate( () => ( {
@@ -265,7 +265,7 @@ async function legal( browser, visitor ) {
 	for ( const lang of [ 'id', 'de', 'en' ] ) {
 		await visitor.goto( SITE + IMPRESSUM[ lang ] );
 		let got = await legalText();
-		check( `impressum ${ lang } filled`, [ 'UJI Nama Satu\nUJI Nama Dua', 'UJI Pengadilan\nUJI VR 0', `UJI Nama\n${ mail }` ], got.paragraphs.slice( 1 ) );
+		check( `impressum ${ lang } filled`, [ 'TEST Nama Satu\nTEST Nama Dua', 'TEST Pengadilan\nTEST VR 0', `TEST Nama\n${ mail }` ], got.paragraphs.slice( 1 ) );
 		check( `impressum ${ lang } placeholders and markup`, [ 0, 0 ], [ got.blank, got.tags ] );
 		await layout( visitor, SITE + IMPRESSUM[ lang ], `impressum ${ lang } filled` );
 		await visitor.goto( SITE + PRIVACY[ lang ] );
@@ -281,23 +281,23 @@ async function legal( browser, visitor ) {
 		check( `home ${ lang } new term`, [ true, true, false ], [ text.includes( '2031–2033' ), /\b2031\n/.test( text ), text.includes( '2025' ) ] );
 	}
 
-	await save( { '[privasi][en]': '', '[register_nomor]': '' } );
+	await save( { '[privacy][en]': '', '[register_number]': '' } );
 	for ( const lang of [ 'id', 'de', 'en' ] ) {
 		await visitor.goto( SITE + PRIVACY[ lang ] );
 		let got = await legalText();
-		check( `privacy ${ lang } with English missing: no own text, one placeholder`, [ false, 1 ], [ got.paragraphs.join().includes( 'UJI' ), got.blank ] );
+		check( `privacy ${ lang } with English missing: no own text, one placeholder`, [ false, 1 ], [ got.paragraphs.join().includes( 'TEST' ), got.blank ] );
 		await visitor.goto( SITE + IMPRESSUM[ lang ] );
 		got = await legalText();
-		check( `impressum ${ lang } without register number`, [ true, 1 ], [ got.paragraphs.includes( 'UJI Pengadilan' ), got.blank ] );
+		check( `impressum ${ lang } without register number`, [ true, 1 ], [ got.paragraphs.includes( 'TEST Pengadilan' ), got.blank ] );
 	}
 	await admin.goto( `${ SITE }/wp-admin/index.php` );
-	check( 'admin warning', 1, await admin.locator( '#mude-data-hukum-kosong' ).count() );
+	check( 'admin warning', 1, await admin.locator( '#mude-legal-data-missing' ).count() );
 	await admin.context().close();
 }
 
 ( async () => {
 	fs.mkdirSync( OUT, { recursive: true } );
-	const settings = wp( [ 'option', 'get', 'mude_pengaturan', '--format=json' ] );
+	const settings = wp( [ 'option', 'get', 'mude_settings', '--format=json' ] );
 	const browser = await chromium.launch( { channel: 'chrome' } );
 	try {
 		const visitor = await browser.newPage();
@@ -311,7 +311,7 @@ async function legal( browser, visitor ) {
 		}
 	} finally {
 		await browser.close();
-		wp( [ 'option', 'update', 'mude_pengaturan', '--format=json' ], settings );
+		wp( [ 'option', 'update', 'mude_settings', '--format=json' ], settings );
 		for ( const id of [ ...created.posts, ...created.files ] ) {
 			try {
 				wp( [ 'post', 'delete', String( id ), '--force' ] );
@@ -319,7 +319,7 @@ async function legal( browser, visitor ) {
 				fail( 'clean up', `post ${ id } is still there` );
 			}
 		}
-		check( 'settings restored', JSON.parse( settings ), JSON.parse( wp( [ 'option', 'get', 'mude_pengaturan', '--format=json' ] ) ) );
+		check( 'settings restored', JSON.parse( settings ), JSON.parse( wp( [ 'option', 'get', 'mude_settings', '--format=json' ] ) ) );
 		notes.push( `removed posts ${ created.posts.join( ' ' ) } and files ${ created.files.join( ' ' ) }` );
 	}
 	notes.forEach( ( line ) => console.log( line ) );

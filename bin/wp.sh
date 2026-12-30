@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs WP-CLI in the running local site, for example: bin/wp.sh plugin list
-# Other instance: COMPOSE_PROJECT_NAME=mude-dua bin/wp.sh plugin list
+# Other instance: COMPOSE_PROJECT_NAME=mude-second bin/wp.sh plugin list
 set -euo pipefail
 file="$(dirname "${BASH_SOURCE[0]}")/../compose.yaml"
 

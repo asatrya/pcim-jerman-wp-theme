@@ -1,6 +1,6 @@
 # Test Plan
 
-Everything runs in local Docker before the ZIP files are handed over, then again on staging. Automated tests are in `tests/`; each file names its command at the top. Two need no running site: `python3 tests/prototype/test_build.py` and `python3 tests/paket/test_paket.py`.
+Everything runs in local Docker before the ZIP files are handed over, then again on staging. Automated tests are in `tests/`; each file names its command at the top. Two need no running site: `python3 tests/prototype/test_build.py` and `python3 tests/package/test_package.py`.
 
 ## Visual Match
 

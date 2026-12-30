@@ -7,7 +7,7 @@
 //     NODE_PATH=<folder with playwright>/node_modules node tests/visual/independent.js
 //
 // Optional: MUDE_URL (default http://localhost:8088), OUT, SUITE (static,hover,keyboard,menu,
-// anchors,narrow,sharp,more,privacy), HALAMAN, BAHASA, LEBAR. Exit code 1 on a failure.
+// anchors,narrow,sharp,more,privacy), PAGES, LANGUAGES, WIDTHS. Exit code 1 on a failure.
 'use strict';
 const fs = require( 'node:fs' );
 const os = require( 'node:os' );
@@ -21,21 +21,21 @@ const PROTO = pathToFileURL( path.resolve( __dirname, '../../prototype/index.htm
 const OUT = env.OUT || fs.mkdtempSync( path.join( os.tmpdir(), 'mude-independent-' ) );
 const list = ( name, all ) => ( env[ name ] ? env[ name ].split( ',' ) : all );
 const PATHS = {
-	beranda: { id: '/', de: '/de/', en: '/en/' },
-	tentang: { id: '/tentang/', de: '/de/ueber-uns/', en: '/en/about-us/' },
-	landasan: { id: '/landasan/', de: '/de/grundlagen/', en: '/en/foundations/' },
-	sejarah: { id: '/sejarah/', de: '/de/geschichte/', en: '/en/history/' },
-	pengurus: { id: '/pengurus/', de: '/de/vorstand/', en: '/en/board/' },
-	program: { id: '/program-galeri/', de: '/de/programm-galerie/', en: '/en/programme-gallery/' },
-	kontak: { id: '/kontak/', de: '/de/kontakt/', en: '/en/contact/' },
-	impressum: { id: '/informasi-hukum/', de: '/de/impressum/', en: '/en/legal-notice/' },
-	privasi: { id: '/privasi/', de: '/de/datenschutz/', en: '/en/privacy/' },
+	home: { route: 'beranda', id: '/', de: '/de/', en: '/en/' },
+	about: { route: 'tentang', id: '/tentang/', de: '/de/ueber-uns/', en: '/en/about-us/' },
+	foundations: { route: 'landasan', id: '/landasan/', de: '/de/grundlagen/', en: '/en/foundations/' },
+	history: { route: 'sejarah', id: '/sejarah/', de: '/de/geschichte/', en: '/en/history/' },
+	board: { route: 'pengurus', id: '/pengurus/', de: '/de/vorstand/', en: '/en/board/' },
+	programme: { route: 'program', id: '/program-galeri/', de: '/de/programm-galerie/', en: '/en/programme-gallery/' },
+	contact: { route: 'kontak', id: '/kontak/', de: '/de/kontakt/', en: '/en/contact/' },
+	'legal-notice': { route: 'impressum', id: '/informasi-hukum/', de: '/de/impressum/', en: '/en/legal-notice/' },
+	privacy: { route: 'privasi', id: '/privasi/', de: '/de/datenschutz/', en: '/en/privacy/' },
 };
-const PAGES = list( 'HALAMAN', Object.keys( PATHS ) );
-const LANGS = list( 'BAHASA', [ 'id', 'de', 'en' ] );
-const WIDTHS = list( 'LEBAR', [ '375', '768', '1440' ] ).map( Number );
+const PAGES = list( 'PAGES', Object.keys( PATHS ) );
+const LANGS = list( 'LANGUAGES', [ 'id', 'de', 'en' ] );
+const WIDTHS = list( 'WIDTHS', [ '375', '768', '1440' ] ).map( Number );
 const SUITES = list( 'SUITE', [ 'static', 'hover', 'keyboard', 'menu', 'anchors', 'narrow', 'sharp', 'more', 'privacy' ] );
-const protoUrl = ( key, lang, anchor ) => `${ PROTO }?lang=${ lang }#${ key }${ anchor ? '/' + anchor : '' }`;
+const protoUrl = ( key, lang, anchor ) => `${ PROTO }?lang=${ lang }#${ PATHS[ key ].route }${ anchor ? '/' + anchor : '' }`;
 
 const failures = [];
 const notes = [];
@@ -56,7 +56,7 @@ const check = ( where, name, expected, actual ) => {
 
 // The prototype with the agreed differences of docs/PRD.md applied, and nothing else.
 function agreed() {
-	document.querySelectorAll( '.foto' ).forEach( ( area ) => [ ...area.childNodes ].filter( ( n ) => n.nodeType === 3 ).forEach( ( n ) => n.remove() ) );
+	document.querySelectorAll( '.photo' ).forEach( ( area ) => [ ...area.childNodes ].filter( ( n ) => n.nodeType === 3 ).forEach( ( n ) => n.remove() ) );
 	document.querySelector( 'footer .end' )?.remove();
 	// The empty "coming soon" slot beside the newsletter links: invisible, but 6 to 8px wide.
 	document.querySelectorAll( '[data-subnote]:empty' ).forEach( ( slot ) => slot.remove() );
@@ -147,12 +147,12 @@ function readStatic() {
 		words,
 		headings: inPage( 'h1,h2,h3,h4,h5,h6' ).map( ( h ) => `${ h.tagName } ${ clean( h.textContent ) }` ),
 		links: inPage( 'a' ).filter( ( a ) => ! a.closest( '.lang' ) && ! a.classList.contains( 'skip' ) ).map( ( a ) => ( {
-			text: clean( a.closest( '.galeri' ) ? a.querySelector( 'img' ).alt : a.textContent ),
+			text: clean( a.closest( '.photo-gallery' ) ? a.querySelector( 'img' ).alt : a.textContent ),
 			href: a.getAttribute( 'href' ),
 			target: a.getAttribute( 'target' ) ?? '',
 			rel: a.getAttribute( 'rel' ) ?? '',
 			current: a.getAttribute( 'aria-current' ) ?? '',
-			gallery: !! a.closest( '.galeri' ),
+			gallery: !! a.closest( '.photo-gallery' ),
 		} ) ),
 		images: inPage( 'img' ).map( ( i ) => ( { alt: i.getAttribute( 'alt' ), file: ( i.getAttribute( 'src' ) || '' ).split( '/' ).pop().replace( /(-\d+x\d+)?(-scaled)?\.\w+$/, '' ) } ) ),
 		labels: inPage( '[aria-label],[role],[aria-hidden]' ).filter( ( e ) => ! e.closest( 'a:not([href])' ) && ! e.closest( '.lang' ) )
@@ -192,7 +192,8 @@ function align( a, b, same ) {
 function expectedLink( link, lang ) {
 	const out = { ...link };
 	if ( link.href?.startsWith( '#' ) ) {
-		const [ key, anchor ] = link.href.slice( 1 ).split( '/' );
+		const [ route, anchor ] = link.href.slice( 1 ).split( '/' );
+		const key = Object.keys( PATHS ).find( ( k ) => PATHS[ k ].route === route );
 		out.href = SITE + PATHS[ key ][ lang ] + ( anchor ? '#' + anchor : '' );
 	}
 	return out;
@@ -358,7 +359,7 @@ async function suiteHover( browser ) {
 						continue;
 					}
 					await item.hover( { timeout: 5000 } );
-					await item.evaluate( ( e ) => ( window.__target = e.closest( '.galeri figure' ) || e ) );
+					await item.evaluate( ( e ) => ( window.__target = e.closest( '.photo-gallery figure' ) || e ) );
 					states.push( { name: await item.evaluate( ( e ) => ( e.textContent.trim() || e.querySelector( 'img' )?.alt || '' ).replace( /\s+/g, ' ' ).slice( 0, 30 ) ), state: await page.evaluate( STATE ) } );
 				}
 				for ( const button of await page.$$( '.lang a, .lang button' ) ) {
@@ -429,7 +430,7 @@ async function suiteKeyboard( browser ) {
 async function suiteMenu( browser ) {
 	for ( const width of [ 320, 375, 768, 1319 ] ) {
 		for ( const lang of LANGS ) {
-			for ( const key of [ 'beranda', 'pengurus' ] ) {
+			for ( const key of [ 'home', 'board' ] ) {
 				const where = `menu ${ key }-${ lang }-${ width }`;
 				const out = await both( browser, { viewport: { width, height: 800 }, reducedMotion: 'reduce' }, key, lang, async ( page, proto ) => {
 					await page.addStyleTag( { content: STILL } );
@@ -490,21 +491,21 @@ async function suiteAnchors( browser ) {
 				const out = {};
 				for ( const proto of [ true, false ] ) {
 					const page = await context.newPage();
-					await page.goto( proto ? protoUrl( 'pengurus', lang ) : `${ SITE }${ PATHS.pengurus[ lang ] }#majelis-${ n }`, { waitUntil: 'load' } );
+					await page.goto( proto ? protoUrl( 'board', lang ) : `${ SITE }${ PATHS.board[ lang ] }#department-${ n }`, { waitUntil: 'load' } );
 					if ( proto ) {
 						// On a cold load the prototype scrolls before its fonts are there and lands anywhere.
 						// Its intended position is the one of a link followed on the loaded page.
-						await page.evaluate( ( hash ) => document.fonts.ready.then( () => ( location.hash = hash ) ), `pengurus/majelis-${ n }` );
+						await page.evaluate( ( hash ) => document.fonts.ready.then( () => ( location.hash = hash ) ), `pengurus/department-${ n }` );
 					}
 					await page.waitForTimeout( 500 );
 					out[ proto ? 'proto' : 'site' ] = await page.evaluate( ( id ) => {
 						const e = document.getElementById( id );
 						return e && { top: Math.round( e.getBoundingClientRect().top ), name: e.querySelector( 'h3' ).textContent, animation: getComputedStyle( e ).animationName, atEnd: Math.ceil( scrollY + innerHeight ) >= document.documentElement.scrollHeight };
-					}, `majelis-${ n }` );
+					}, `department-${ n }` );
 					await page.close();
 				}
 				await context.close();
-				const where = `anchor majelis-${ n }-${ lang }-${ width }`;
+				const where = `anchor department-${ n }-${ lang }-${ width }`;
 				const { proto, site } = out;
 				if ( ! site ) {
 					fail( where, 'no element with that id on the site' );
@@ -563,13 +564,13 @@ async function suiteSharp( browser ) {
 		for ( const proto of [ false, true ] ) {
 			const context = await browser.newContext( { viewport: { width, height: 900 }, deviceScaleFactor: dpr, reducedMotion: 'reduce' } );
 			const page = await context.newPage();
-			await open( page, proto ? protoUrl( 'program', 'id' ) : SITE + PATHS.program.id, proto );
-			while ( await page.locator( '#lagi' ).isVisible() ) {
-				await page.locator( '#lagi' ).click();
+			await open( page, proto ? protoUrl( 'programme', 'id' ) : SITE + PATHS.programme.id, proto );
+			while ( await page.locator( '#load-more' ).isVisible() ) {
+				await page.locator( '#load-more' ).click();
 			}
 			await settle( page );
 			await page.waitForTimeout( 500 );
-			const rows = await page.evaluate( async () => Promise.all( [ ...document.querySelectorAll( '.galeri img' ) ].map( async ( img, i ) => {
+			const rows = await page.evaluate( async () => Promise.all( [ ...document.querySelectorAll( '.photo-gallery img' ) ].map( async ( img, i ) => {
 				await img.decode().catch( () => {} );
 				const box = img.parentElement.getBoundingClientRect();
 				let w = img.naturalWidth;
@@ -602,17 +603,17 @@ async function suiteSharp( browser ) {
 async function suiteMore( browser ) {
 	for ( const lang of LANGS ) {
 		for ( const width of [ 375, 1440 ] ) {
-			const out = await both( browser, { viewport: { width, height: 900 }, reducedMotion: 'reduce' }, 'program', lang, async ( page ) => {
+			const out = await both( browser, { viewport: { width, height: 900 }, reducedMotion: 'reduce' }, 'programme', lang, async ( page ) => {
 				const read = () => page.evaluate( () => ( {
-					shown: [ ...document.querySelectorAll( '.galeri figure' ) ].filter( ( f ) => ! f.hidden ).length,
-					button: document.getElementById( 'lagi' ).hidden ? null : document.getElementById( 'lagi' ).textContent,
-					boxes: [ ...document.querySelectorAll( '.galeri figure:not([hidden])' ) ].map( ( f ) => [ f.offsetLeft, f.offsetWidth, f.offsetHeight ] ),
+					shown: [ ...document.querySelectorAll( '.photo-gallery figure' ) ].filter( ( f ) => ! f.hidden ).length,
+					button: document.getElementById( 'load-more' ).hidden ? null : document.getElementById( 'load-more' ).textContent,
+					boxes: [ ...document.querySelectorAll( '.photo-gallery figure:not([hidden])' ) ].map( ( f ) => [ f.offsetLeft, f.offsetWidth, f.offsetHeight ] ),
 				} ) );
 				const steps = [ await read() ];
-				await page.locator( '#lagi' ).focus();
+				await page.locator( '#load-more' ).focus();
 				await page.keyboard.press( 'Enter' );
 				steps.push( await read() );
-				await page.locator( '#lagi' ).click();
+				await page.locator( '#load-more' ).click();
 				steps.push( await read() );
 				return steps;
 			} );
@@ -643,15 +644,15 @@ async function suitePrivacy( browser ) {
 			check( `language links ${ key }-${ lang }`, 'targets', [ 'id', 'de', 'en' ].map( ( l ) => SITE + PATHS[ key ][ l ] ), hrefs );
 		}
 	}
-	await page.goto( SITE + PATHS.pengurus.id );
+	await page.goto( SITE + PATHS.board.id );
 	for ( const code of [ 'DE', 'EN', 'ID' ] ) {
 		await page.locator( '.lang a', { hasText: code } ).click();
 		await page.waitForLoadState( 'load' );
 	}
-	check( 'privacy', 'url after three language clicks', SITE + PATHS.pengurus.id, page.url() );
+	check( 'privacy', 'url after three language clicks', SITE + PATHS.board.id, page.url() );
 	await page.locator( '#burger' ).click();
-	await page.goto( SITE + PATHS.program.id );
-	await page.locator( '.galeri a' ).first().click();
+	await page.goto( SITE + PATHS.programme.id );
+	await page.locator( '.photo-gallery a' ).first().click();
 	await page.waitForTimeout( 500 );
 	check( 'privacy', 'cookies', [], ( await context.cookies() ).map( ( c ) => c.name ) );
 	check( 'privacy', 'web storage', [ 0, 0 ], await page.evaluate( () => [ localStorage.length, sessionStorage.length ] ) );

@@ -8,45 +8,45 @@ defined( 'ABSPATH' ) || exit;
 // The home page has its own channel section.
 if ( ! is_front_page() ) :
 	?>
-<aside class="join" id="join"><div class="sec wrap two"><div><h2><?php echo esc_html( mude_teks( 'Instagram, YouTube, dan newsletter' ) ); ?></h2></div><div class="links">
+<aside class="join" id="join"><div class="sec wrap two"><div><h2><?php echo esc_html( mude_text( 'Instagram, YouTube, dan newsletter' ) ); ?></h2></div><div class="links">
 	<?php
-	foreach ( mude_kanal() as $mude_kelas => $mude_item ) {
+	foreach ( mude_channels() as $mude_class => $mude_item ) {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
-		echo '<a class="' . esc_attr( $mude_kelas ) . '" href="' . esc_url( $mude_item['url'] ) . '"' . MUDE_TAB_BARU . '>' . mude_ikon( $mude_item['ikon'] ) . '<span>' . esc_html( $mude_item['nama'] ) . '<small>' . esc_html( $mude_item['akun'] ) . '</small></span></a>';
+		echo '<a class="' . esc_attr( $mude_class ) . '" href="' . esc_url( $mude_item['url'] ) . '"' . MUDE_NEW_TAB . '>' . mude_icon( $mude_item['icon'] ) . '<span>' . esc_html( $mude_item['name'] ) . '<small>' . esc_html( $mude_item['account'] ) . '</small></span></a>';
 	}
 	?>
 </div></div></aside>
 <?php endif; ?>
 <footer><div class="rib"></div><div class="wrap">
-<div><a class="brand" href="<?php echo esc_url( mude_url( 'beranda' ) ); ?>"><span class="star" aria-hidden="true"></span><span>Muhammadiyah<br>Deutschland e.V</span></a></div>
+<div><a class="brand" href="<?php echo esc_url( mude_url( 'home' ) ); ?>"><span class="star" aria-hidden="true"></span><span>Muhammadiyah<br>Deutschland e.V</span></a></div>
 <?php
-$mude_kolom = array(
+$mude_columns = array(
 	array(
-		'tentang'  => 'Tentang',
-		'program'  => 'Program & Galeri',
-		'pengurus' => 'Pengurus',
-		'sejarah'  => 'Sejarah',
-		'landasan' => 'Landasan',
+		'about'  => 'Tentang',
+		'programme'  => 'Program & Galeri',
+		'board' => 'Pengurus',
+		'history'  => 'Sejarah',
+		'foundations' => 'Landasan',
 	),
 	array(
-		'kontak'    => 'Kontak',
-		'impressum' => 'Impressum',
-		'privasi'   => 'Privasi',
+		'contact'    => 'Kontak',
+		'legal-notice' => 'Impressum',
+		'privacy'   => 'Privasi',
 	),
 );
-foreach ( $mude_kolom as $mude_daftar ) {
+foreach ( $mude_columns as $mude_list ) {
 	echo '<ul>';
-	foreach ( $mude_daftar as $mude_kunci => $mude_label ) {
+	foreach ( $mude_list as $mude_page_key => $mude_label ) {
 		echo '<li>';
-		mude_tautan_halaman( $mude_kunci, $mude_label );
+		mude_nav_link( $mude_page_key, $mude_label );
 		echo '</li>';
 	}
 	echo '</ul>';
 }
 echo '<ul>';
-foreach ( mude_kanal() as $mude_item ) {
+foreach ( mude_channels() as $mude_item ) {
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
-	echo '<li><a href="' . esc_url( $mude_item['url'] ) . '"' . MUDE_TAB_BARU . '>' . esc_html( $mude_item['nama'] ) . '</a></li>';
+	echo '<li><a href="' . esc_url( $mude_item['url'] ) . '"' . MUDE_NEW_TAB . '>' . esc_html( $mude_item['name'] ) . '</a></li>';
 }
 echo '</ul>';
 ?>

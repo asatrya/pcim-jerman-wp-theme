@@ -1,7 +1,7 @@
-# Menyusun index.html dari template.html dan lambang.png
+# Builds index.html from template.html and emblem.png
 import base64,re,json,pathlib,html
-from terjemahan import ROWS
-from galeri import FOTO
+from translations import ROWS
+from gallery import PHOTOS
 d=pathlib.Path(__file__).parent
 t=(d/'template.html').read_text()
 def sign(m):
@@ -9,12 +9,12 @@ def sign(m):
      '<path d="M0 60C62 60 58 0 130 0V60Z" fill="#fff"/></svg><span>muhammadiyah.de</span></div></div>')
 t=re.sub(r'@@SIGN\|(.*?)\|(.*?)@@',sign,t)
 def figure(f,c):
-    assert (d.parent/'galeri'/f).is_file(),f'Foto tidak ada: galeri/{f}'
+    assert (d.parent/'gallery'/f).is_file(),f'Photo missing: gallery/{f}'
     c=html.escape(c)
-    return f'<figure><a href="galeri/{f}"><img src="galeri/{f}" loading="lazy" alt="{c}"></a><figcaption>{c}</figcaption></figure>'
-t=t.replace('@@GALERI@@','\n'.join(figure(f,c) for f,c,_,_ in sorted(FOTO,reverse=True)))
-ROWS=list(dict.fromkeys(ROWS+[x[1:] for x in FOTO]))
-t=t.replace('@@STAR@@',base64.b64encode((d/'lambang.png').read_bytes()).decode())
-t=t.replace('@@TEKS@@',json.dumps({a:[b,c] for a,b,c in ROWS},ensure_ascii=False).replace('</','<\\/'))
-(d.parent/'terjemahan-jerman-inggris.md').write_text('# Teks Jerman dan terjemahan Inggris\n\n| Deutsch | English | Indonesia |\n|---|---|---|\n'+''.join(f'| {b} | {c} | {a} |\n' for a,b,c in ROWS))
+    return f'<figure><a href="gallery/{f}"><img src="gallery/{f}" loading="lazy" alt="{c}"></a><figcaption>{c}</figcaption></figure>'
+t=t.replace('@@GALLERY@@','\n'.join(figure(f,c) for f,c,_,_ in sorted(PHOTOS,reverse=True)))
+ROWS=list(dict.fromkeys(ROWS+[x[1:] for x in PHOTOS]))
+t=t.replace('@@STAR@@',base64.b64encode((d/'emblem.png').read_bytes()).decode())
+t=t.replace('@@TEXTS@@',json.dumps({a:[b,c] for a,b,c in ROWS},ensure_ascii=False).replace('</','<\\/'))
+(d.parent/'german-english-translations.md').write_text('# Teks Jerman dan terjemahan Inggris\n\n| Deutsch | English | Indonesia |\n|---|---|---|\n'+''.join(f'| {b} | {c} | {a} |\n' for a,b,c in ROWS))
 (d.parent/'index.html').write_text(t)

@@ -4,7 +4,7 @@ x-wordpress-env: &wordpress-env
   WORDPRESS_DB_HOST: db
   WORDPRESS_DB_NAME: wordpress
   WORDPRESS_DB_USER: wordpress
-  WORDPRESS_DB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
+  WORDPRESS_DB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/start.sh}
   WORDPRESS_DEBUG: "1"
   WORDPRESS_CONFIG_EXTRA: |
     define( 'WP_DEBUG_LOG', true );
@@ -15,18 +15,18 @@ x-wordpress-env: &wordpress-env
 services:
   db:
     image: mariadb:11.4
-    entrypoint: ["bash", "/skrip/db.sh"]
+    entrypoint: ["bash", "/scripts/db.sh"]
     # MariaDB 11.4 creates an RSA key at every start. That is slow under emulation, and nothing here needs it.
     command: ["--skip-ssl"]
     environment:
       MARIADB_DATABASE: wordpress
       MARIADB_USER: wordpress
-      MARIADB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
-      MARIADB_ROOT_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/mulai.sh}
+      MARIADB_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/start.sh}
+      MARIADB_ROOT_PASSWORD: ${MUDE_DB_PASSWORD:?run bin/start.sh}
       MUDE_PROJECT: ${COMPOSE_PROJECT_NAME}
     volumes:
       - db:/var/lib/mysql
-      - ./bin/docker:/skrip:ro
+      - ./bin/docker:/scripts:ro
     healthcheck:
       # Logs in over TCP, as WordPress does. Only a finished setup has this user and database.
       test: ["CMD-SHELL", "test ! -e /var/lib/mysql/.mude-setup-unfinished && MYSQL_PWD=\"$$MARIADB_PASSWORD\" mariadb --skip-ssl -h127.0.0.1 -u\"$$MARIADB_USER\" -e 'SELECT 1' \"$$MARIADB_DATABASE\""]
@@ -48,8 +48,8 @@ services:
       - wordpress:/var/www/html
       - ./wp-content/themes/mude:/var/www/html/wp-content/themes/mude:ro
       - ./wp-content/plugins/mude-core:/var/www/html/wp-content/plugins/mude-core:ro
-      # The ZIP holds these photos too: bin/paket.sh adds them.
-      - ./prototype/galeri:/var/www/html/wp-content/plugins/mude-core/data/galeri:ro
+      # The ZIP holds these photos too: bin/package.sh adds them.
+      - ./prototype/gallery:/var/www/html/wp-content/plugins/mude-core/data/gallery:ro
     configs:
       - source: php
         target: /usr/local/etc/php/conf.d/zz-mude.ini
@@ -74,15 +74,15 @@ services:
       <<: *wordpress-env
       HOME: /tmp
       MUDE_URL: http://localhost:${MUDE_PORT:-8088}
-      MUDE_ADMIN_PASSWORD: ${MUDE_ADMIN_PASSWORD:?run bin/mulai.sh}
-      MUDE_EDITOR_PASSWORD: ${MUDE_EDITOR_PASSWORD:?run bin/mulai.sh}
+      MUDE_ADMIN_PASSWORD: ${MUDE_ADMIN_PASSWORD:?run bin/start.sh}
+      MUDE_EDITOR_PASSWORD: ${MUDE_EDITOR_PASSWORD:?run bin/start.sh}
     volumes:
       - wordpress:/var/www/html
       - ./wp-content/themes/mude:/var/www/html/wp-content/themes/mude:ro
       - ./wp-content/plugins/mude-core:/var/www/html/wp-content/plugins/mude-core:ro
-      # The ZIP holds these photos too: bin/paket.sh adds them.
-      - ./prototype/galeri:/var/www/html/wp-content/plugins/mude-core/data/galeri:ro
-      - ./bin/docker:/skrip:ro
+      # The ZIP holds these photos too: bin/package.sh adds them.
+      - ./prototype/gallery:/var/www/html/wp-content/plugins/mude-core/data/gallery:ro
+      - ./bin/docker:/scripts:ro
     configs:
       - source: php-cli
         target: /usr/local/etc/php/conf.d/zz-mude.ini
