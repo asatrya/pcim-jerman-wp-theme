@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-30: 18 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-30: 19 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -45,11 +45,11 @@ Status on 2026-12-30: 18 of 23 tasks are done. A ticked task passed an independe
 - [x] TASK-023 Gallery with "load more" and photo popup
 - [x] TASK-024 Simple article template and a 404 page in three languages
 - [x] TASK-025 Language URLs, translated slugs, no language cookie and no automatic redirect
-- [ ] TASK-026 Theme thumbnail: a screenshot of the home page
+- [x] TASK-026 Theme thumbnail: a screenshot of the home page
   - `wp-content/themes/mude/screenshot.png` shows the home page, 1200×900 pixels.
   - wp-admin, Appearance → Themes, shows it instead of an empty thumbnail.
   - `dist/mude.zip` contains it.
-  - Status: not started.
+  - Passed an independent test on 2026-12-30, including an upload of `dist/mude.zip` to a fresh WordPress. The image was then retaken so that no line of text is cut, and the new file passed again (without a second upload).
 - [x] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
   - Problem: the editor shows a page (example: Sejarah / History) as plain unstyled text. It does not look like the site, and it does not show what can be edited. The theme loads no editor styles, the title appears twice, and the theme blocks are dashed boxes. The structure lock does not apply to administrators. Nobody but an administrator can add an item.
   - First step: choose the tool. The block editor may stay if it meets every point below. Otherwise build a form per page with a live preview, with fields that come from the content of the page.
