@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
+The first published release of the theme and the plugin. It replaces the draft `v0.1.0`, which was never published.
+
 ### Added
 
 - Project context documents and the accepted decisions for the WordPress conversion.
@@ -20,4 +24,4 @@
 - File names, code and stored keys are English. Nothing released held data under the old names, so there is no migration (ADR-018).
 - The prototype moved to `prototype/`.
 
-The WordPress theme and plugin have no release yet. For the prototype, see the Git history.
+For the prototype, see the Git history.
