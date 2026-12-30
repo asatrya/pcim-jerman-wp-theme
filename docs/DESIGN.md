@@ -45,6 +45,10 @@ Text is black at 82% opacity, soft text at 64%.
 - Channel cards and the closing channel strip
 - Footer
 
+## Theme Thumbnail
+
+`wp-content/themes/mude/screenshot.png` is the image of the theme in Appearance → Themes. It shows the Indonesian home page: a 1600×1200 browser window, saved at 1200×900. The wider window keeps the full menu, which a 1200px window hides behind "Menu", and cuts no line of text at the bottom. Take it again after a visible change to the top of the home page.
+
 ## Editing
 
 Editors change text and the items of a section, not the layout. Colours, spacing and order of sections stay in the theme.

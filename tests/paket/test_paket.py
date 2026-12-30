@@ -5,6 +5,7 @@ Run: python3 tests/paket/test_paket.py
 import os
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -110,6 +111,9 @@ class Contents(Repo):
                     original = (ROOT / "prototype/galeri" / Path(inner).name
                                 if inner.startswith("data/galeri/") else ROOT / source / inner)
                     self.assertEqual(opened.read(name), original.read_bytes(), name)
+                if folder == "mude":
+                    # The thumbnail of Appearance, Themes: a PNG header holds width and height.
+                    self.assertEqual(struct.unpack(">II", opened.read("mude/screenshot.png")[16:24]), (1200, 900))
                 if folder == "mude-core":
                     self.assertEqual(sum(n.startswith("mude-core/data/galeri/") for n in names), 34)
 
