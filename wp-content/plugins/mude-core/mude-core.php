@@ -23,4 +23,5 @@ require MUDE_CORE_DIR . '/includes/pengurus.php';
 require MUDE_CORE_DIR . '/includes/majelis.php';
 require MUDE_CORE_DIR . '/includes/foto.php';
 require MUDE_CORE_DIR . '/includes/pengaturan.php';
+require MUDE_CORE_DIR . '/includes/maintenance.php';
 require MUDE_CORE_DIR . '/includes/impor.php';

@@ -264,3 +264,13 @@ Status: Accepted on 2026-12-29. Carries out ADR-015. The owner approved the desi
 **Consequences:** The editor code depends on how WordPress draws blocks and on a `__unstable` filter. Run the `tests/pola` suites after a WordPress update. A new kind of repeating block needs a line in `MUDE_BUTIR`.
 
 **Revisit when:** A WordPress update breaks the item menu, or Editors need new sections.
+
+## ADR-017: Maintenance mode as a setting in mude-core
+
+**Date:** 2026-12-30
+
+**Context:** The file in `mu-plugins` needs file access to the hosting. The owner wants to turn maintenance mode on in wp-admin, keep visitors out, and still sign in and edit.
+
+**Decision:** `mude-core` has a switch under Settings > Mode pemeliharaan. Visitors are redirected to a notice that answers 503. Only Administrators pass. The file stays for the cutover and rollback, when the plugin may not be active.
+
+**Consequences:** Editors cannot work during maintenance. The mode ends when the plugin is deactivated. `admin-ajax.php`, `admin-post.php`, XML-RPC, comment submission and uploaded files are not blocked.

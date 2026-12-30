@@ -12,6 +12,7 @@
 - Settings for the links to Instagram, YouTube and Substack.
 - Maintenance mode for the cutover: a must-use plugin that shows visitors a notice in three languages.
 - A `v*` tag creates a draft GitHub release with both ZIP files.
+- Maintenance mode that an Administrator switches in wp-admin, under Settings.
 - Page editing that looks like the site, with a button and a menu to add items, and the menu to move and remove them. The layout is locked for every user.
 
 ### Changed

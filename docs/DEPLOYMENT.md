@@ -97,6 +97,23 @@ There is no setting for the language cookie: the plugin and the theme turn it of
 
 ### Maintenance mode
 
+There are two switches. They show the same notice.
+
+| | Settings > Mode pemeliharaan | `maintenance.php` |
+|---|---|---|
+| Use it for | Maintenance of the running site | The cutover and the rollback, when `mude-core` may not be active |
+| Turn it on | Checkbox in wp-admin | Upload the file |
+| Visitors | Sent to `/?maintenance=1`, which answers 503 | 503 at every address |
+| Needs | `mude-core` active | Nothing |
+
+In both, only Administrators use the site and wp-admin, and the sign-in screen `/wp-login.php` stays open. Editors see the notice, so they cannot edit during maintenance. After a change, clear the cache of the hosting provider: cached pages are served without asking WordPress.
+
+#### The setting
+
+Under **Settings > Mode pemeliharaan**, select **Aktifkan mode pemeliharaan** and save. wp-admin then reminds Administrators that the mode is on. The REST API answers visitors with status 503. Deactivating `mude-core` also ends the mode, and activating it again restores the choice.
+
+#### The file
+
 The file `wp-content/mu-plugins/maintenance.php` keeps visitors away from a half-built site. While it is in place:
 
 - Visitors and signed-in Editors get status 503 and a notice in Indonesian, German and English.

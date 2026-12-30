@@ -15,7 +15,8 @@ Last updated: 2026-12-30
 - TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1.
-- TASK-036: `release.yml` creates a draft release for a `v*` tag. It has not run on GitHub: no tag exists yet.
+- TASK-036: `release.yml` creates a draft release for a `v*` tag. On 2026-12-30 the tag `v0.1.0` passed and created a draft with both ZIP files.
+- TASK-037: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site on 2026-12-30. It is not in release `v0.1.0`.
 
 ## Next Step
 
