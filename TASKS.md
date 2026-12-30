@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-30: 18 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -50,7 +50,7 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - wp-admin, Appearance → Themes, shows it instead of an empty thumbnail.
   - `dist/mude.zip` contains it.
   - Status: not started.
-- [ ] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
+- [x] TASK-027 User-friendly page editing: the content is visible as on the site, and only content can change (ADR-015)
   - Problem: the editor shows a page (example: Sejarah / History) as plain unstyled text. It does not look like the site, and it does not show what can be edited. The theme loads no editor styles, the title appears twice, and the theme blocks are dashed boxes. The structure lock does not apply to administrators. Nobody but an administrator can add an item.
   - First step: choose the tool. The block editor may stay if it meets every point below. Otherwise build a form per page with a live preview, with fields that come from the content of the page.
   - Opening one of the nine pages in wp-admin shows its content at once with the real theme styles, in all three languages. A change is visible while typing, before saving.
@@ -63,7 +63,7 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - Saving without a change leaves the page content identical. Existing pages need no new import, and revisions still work.
   - Editing works with the keyboard and on a phone.
   - `docs/TEST_PLAN.md` ("Editing as an Editor"), `docs/ARCHITECTURE.md` ("Locked Pages"), `docs/DESIGN.md` ("Editing") and the `tests/pola` suites match the new rules.
-  - Status: open. The independent test on 2026-12-29 failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both the same day and added a test for each. An independent test of the two fixes is open. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
+  - Status: done on 2026-12-29, declared by the owner. The independent test that day failed on two points: an Administrator could create a block template from a page's editor, which let a locked page lose header, menu and footer; and the "Buka menu …" links of the data areas could not be clicked. The tester fixed both and added a test for each (merged in PR #3). No independent test of those two fixes was completed. The block editor stays (ADR-016). The owner approved the design of the editing screen, and after trying it asked for an add button below each list.
 
 ## Phase 4: Verification and launch
 
@@ -71,15 +71,15 @@ Status on 2026-12-29: 16 of 23 tasks are done. A ticked task passed an independe
   - Status: passed on 2026-12-29. Every checklist item passed on a clean install from the ZIP files with the imported content. The first run found one defect and two outdated tests; all three are fixed. All suites ran again, and the ones affected by the last theme change ran once more (see `docs/MEMORY.md` for the site state each suite needs).
 - [ ] TASK-031 Test on a copy of the site in Docker
   - Status: open. The cutover, rollback and second try passed on 2026-12-29 on a stand-in made from the public pages (`bin/salinan.sh`, `tests/salinan`). The task itself needs a copy of the real site: it needs a backup from the owner.
-- [ ] TASK-035 Maintenance mode for the cutover: a small file in `mu-plugins`
+- [x] TASK-035 Maintenance mode for the cutover: a small file in `mu-plugins`
   - `wp-content/mu-plugins/maintenance.php` is in the repository.
   - With the file in place, visitors get HTTP status 503 and a message in Indonesian, German and English.
   - A signed-in administrator sees the site as usual and can work in wp-admin.
   - The mode stays on while the theme and plugins change. Deleting the file turns it off.
   - `docs/DEPLOYMENT.md` says when to turn it on and off at the cutover, including the cache.
-  - Status: not started. TASK-032 needs it, and file access to the hosting (FTP or file manager).
+  - Passed an independent test on 2026-12-30, after one fix: an address with a line break got past the sign-in exemption. Not tested on the real hosting.
 - [ ] TASK-032 Cutover, following `docs/DEPLOYMENT.md` (owner approval needed)
-  - Status: not started. TASK-030, TASK-031 and TASK-035 come first.
+  - Status: not started. TASK-031 comes first. It needs file access to the hosting (SFTP or file manager) for `maintenance.php`.
 - [ ] TASK-033 Turn off GitHub Pages after launch
   - Status: not started. It follows the cutover.
 - [ ] TASK-034 Delete the old theme and plugins after 30 days without problems

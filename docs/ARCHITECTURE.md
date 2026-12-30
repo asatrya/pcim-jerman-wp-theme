@@ -19,6 +19,7 @@ WordPress
 ```text
 wp-content/themes/mude/       patterns/, inc/, assets/
 wp-content/plugins/mude-core/ includes/, admin/, data/
+wp-content/mu-plugins/        maintenance.php, uploaded by hand only for the cutover
 prototype/                    src/, galeri/ and build output
 bin/                          local site, packages, checks
 docs/

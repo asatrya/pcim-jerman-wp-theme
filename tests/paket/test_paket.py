@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/package.yml"
 THEME = "wp-content/themes/mude"
 PLUGIN = "wp-content/plugins/mude-core"
+MU = "wp-content/mu-plugins"
 
 # Stands in for PHP, so the result does not depend on the machine.
 FAKE_PHP = """#!/bin/sh
@@ -46,6 +47,7 @@ class Repo(unittest.TestCase):
         self.write(f"{THEME}/index.php", "<?php\n")
         self.write(f"{PLUGIN}/mude-core.php", "<?php\n/**\n * Version: 1.2.3\n */\n")
         self.write(f"{PLUGIN}/includes/foto.php", "<?php\n")
+        self.write(f"{MU}/maintenance.php", "<?php\n")
         self.write("prototype/galeri/2026-01-01-01-a.webp", "foto")
 
     def build(self):
@@ -144,6 +146,10 @@ class Failures(Repo):
         for path in broken:
             self.write(path, "SYNTAX_ERROR")
         self.assert_stops(*broken)
+
+    def test_syntax_error_in_a_must_use_plugin(self):
+        self.write(f"{MU}/maintenance.php", "SYNTAX_ERROR")
+        self.assert_stops(f"{MU}/maintenance.php")
 
     def test_missing_gallery_photos(self):
         shutil.rmtree(self.repo / "prototype")

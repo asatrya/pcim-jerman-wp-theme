@@ -41,6 +41,7 @@ Read only what the task needs:
 - `docs/` - project context
 - `tests/` - automated tests
 - `wp-content/themes/mude/`, `wp-content/plugins/mude-core/` - the WordPress theme and plugin
+- `wp-content/mu-plugins/maintenance.php` - maintenance mode for the cutover, uploaded by hand (`docs/DEPLOYMENT.md`)
 - `bin/`, `compose.yaml`, `compose.salinan.yaml` - local WordPress, copy of the live site and package scripts
 
 ## Development Commands

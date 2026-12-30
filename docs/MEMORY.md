@@ -1,6 +1,6 @@
 # Project Memory
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 ## Status
 
@@ -8,8 +8,9 @@ Last updated: 2026-12-29
 - The theme `mude` and the plugin `mude-core` are built. The work is committed on the branch `feature/wordpress-conversion`.
 - TASK-001 to 003, 010 to 014 and 020 to 025 passed an independent test.
 - TASK-030 passed on 2026-12-29 on a clean ZIP install.
-- TASK-027 is built and open. Its independent test on 2026-12-29 failed on two defects: block templates could take header and footer away, and the menu links of the data areas were dead. The tester fixed both, so an independent test of the fixes is open. The rest passed: the editor looks like the site, the menu "Butir" adds, moves and removes items by mouse, keyboard and touch, a button below each list adds one (mouse and touch only), the server refuses layout changes in page content for Administrators too (ADR-016), and saving without a change keeps the content identical.
+- TASK-027 is done, declared by the owner on 2026-12-29. Its independent test that day failed on two defects: block templates could take header and footer away, and the menu links of the data areas were dead. The tester fixed both (PR #3, merged); no independent test of the fixes was completed. The rest passed: the editor looks like the site, the menu "Butir" adds, moves and removes items by mouse, keyboard and touch, a button below each list adds one (mouse and touch only), the server refuses layout changes in page content for Administrators too (ADR-016), and saving without a change keeps the content identical.
 - TASK-015 is done: the links to Instagram, YouTube and Substack are settings of `mude-core`. It passed a separate check on 2026-12-29.
+- TASK-035 is done: `wp-content/mu-plugins/maintenance.php`, uploaded by hand for the cutover. It passed an independent test and the rehearsal on 2026-12-30. By design, signed-out `admin-ajax.php` and `admin-post.php` requests still run, XML-RPC answers 200 with an empty body, scheduled tasks pause, and static files are served.
 - TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1. It has not run for a `v*` tag.
@@ -49,6 +50,7 @@ Last updated: 2026-12-29
 - iOS Safari (Xcode is not installed), Safari, Firefox and real devices. The editor was checked in Google Chrome only, the phone as an emulated touch screen (390px, overflow also at 360px and 320px).
 - ImageMagick 6, real phone photos and upload time on real hosting.
 - The real hosting, its cache, and the old site with JNews, Elementor and GTranslate.
+- Maintenance mode on the real hosting. It knows the sign-in page by `SCRIPT_FILENAME`, which the server sets. After the upload, open `/wp-login.php` in a private window, and clear the cache.
 - The rehearsal compares the visible text of the old pages, not their look, menus or widgets.
 - The wp-admin screens of the rollback and the second try. They ran through code.
 
