@@ -16,8 +16,8 @@ Last updated: 2026-12-30
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
 - The GitHub workflow `package.yml` runs on pull requests and passed on PR #1.
 - TASK-036 is done, declared by the owner on 2026-12-30: `release.yml` creates a draft release for a `v*` tag. On 2026-12-30 the tag `v0.1.0` passed and created a draft with both ZIP files. A failing run has not been seen on GitHub; no independent test.
-- TASK-037 is done, declared by the owner on 2026-12-30: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site that day; no independent test. It is not in release `v0.1.0`.
-- File names, code and stored keys are English since 2026-12-30 (ADR-018). The draft release `v0.1.0` still has the old names: data made with it would be lost on an update, so use `v0.2.0` or newer for the real site.
+- TASK-037 is done, declared by the owner on 2026-12-30: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site that day; no independent test.
+- File names, code and stored keys are English since 2026-12-30 (ADR-018). The tag `v0.1.0` has the old names: data made with a build of it would be lost on an update, so use `v0.2.0` or newer for the real site. Its draft release was deleted on 2026-12-30; the tag stays.
 - Version 0.2.0 is released from the tag `v0.2.0`, as a pre-release until the site is live. Before the release, on 2026-12-30, its ZIP files passed the cutover rehearsal on a stand-in; the maintenance setting test passed on the local site with the same source. No run on staging.
 
 ## Next Step
