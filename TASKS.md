@@ -4,7 +4,7 @@
 
 WordPress conversion: the prototype becomes the theme `mude` and the plugin `mude-core`, live on `muhammadiyah.de`.
 
-Status on 2026-12-30: 19 of 23 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
+Status on 2026-12-30: 19 of 24 tasks are done. A ticked task passed an independent test (TASK-030 is itself the test run; TASK-027 was closed by the owner, see its status line). An open task has a status line. The smaller open defects are in `docs/MEMORY.md`. Reasons behind each task are in `docs/DECISIONS.md`.
 
 ## Phase 1: Setup
 
@@ -16,6 +16,10 @@ Status on 2026-12-30: 19 of 23 tasks are done. A ticked task passed an independe
 - [x] TASK-003 Build the theme and plugin ZIP files in GitHub Actions
   - Both ZIP files install through wp-admin on a clean WordPress.
   - Note: the GitHub workflow has not run yet.
+- [ ] TASK-036 A `v*` tag creates a draft release with both ZIP files
+  - The draft holds `mude.zip` and `mude-core.zip`. A person publishes it.
+  - No release is created when a check fails or the tag differs from either version.
+  - Status: built on 2026-12-30, with local tests of the workflow steps in `tests/paket`. It has not run on GitHub: the first tag will show that. No independent test.
 
 ## Phase 2: Plugin `mude-core`
 

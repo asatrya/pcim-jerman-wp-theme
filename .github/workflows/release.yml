@@ -1,0 +1,49 @@
+name: Draft a release
+
+# A v* tag checks and builds the packages, then creates a draft release with both
+# ZIP files. A person tests them and publishes the draft. Nothing is deployed.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/package.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # The same source gives the same bytes, so these equal the ZIP files of the checks.
+      - name: Build the ZIP files and compare their versions with the tag
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          bin/paket.sh | tee "$RUNNER_TEMP/paket.log"
+          for package in mude mude-core; do
+            if ! grep -qF "dist/$package.zip  version $version  " "$RUNNER_TEMP/paket.log"; then
+              echo "::error::The tag is $GITHUB_REF_NAME, but $package has another version."
+              exit 1
+            fi
+          done
+
+      - name: Create the draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          guide="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/DEPLOYMENT.md"
+          notes="To install, download mude-core.zip and mude.zip below, not the source code archives. Do not unpack them. See $guide"
+          gh release create "$GITHUB_REF_NAME" dist/mude.zip dist/mude-core.zip \
+            --draft --verify-tag --title "$GITHUB_REF_NAME" --notes "$notes" --generate-notes

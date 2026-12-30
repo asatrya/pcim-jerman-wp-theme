@@ -1,4 +1,4 @@
-"""Checks of the theme and plugin ZIP files and of the workflow that builds them.
+"""Checks of the theme and plugin ZIP files and of the workflows that build and release them.
 
 Run: python3 tests/paket/test_paket.py
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/package.yml"
+RELEASE = ROOT / ".github/workflows/release.yml"
 THEME = "wp-content/themes/mude"
 PLUGIN = "wp-content/plugins/mude-core"
 MU = "wp-content/mu-plugins"
@@ -194,8 +195,8 @@ class Workflow(unittest.TestCase):
     def test_does_not_run_on_a_push_to_a_branch(self):
         triggers = re.search(r"(?ms)^on:\n(.*?)^\S", self.text)[1]
         self.assertEqual(
-            [line.strip() for line in triggers.splitlines() if line.strip()],
-            ["pull_request:", "push:", 'tags: ["v*"]', "workflow_dispatch:"],
+            [line.split("#")[0].strip() for line in triggers.splitlines() if line.strip()],
+            ["pull_request:", "workflow_call:", "workflow_dispatch:"],
         )
 
     def test_can_only_read(self):
@@ -212,6 +213,74 @@ class Workflow(unittest.TestCase):
                 {line.strip() for line in inputs.splitlines() if line.strip()},
                 {f"path: {path}", "archive: false", "if-no-files-found: error"},
             )
+
+
+class Release(Repo):
+    """Runs the shell steps of release.yml, with a stand-in for the GitHub CLI."""
+
+    def setUp(self):
+        super().setUp()
+        self.small_source()  # both packages have version 1.2.3
+        text = RELEASE.read_text(encoding="utf-8")
+        self.text = re.sub(r"(?m)^\s*#.*\n", "", text)
+        blocks = re.findall(r"(?m)^ {8}run: \|\n((?:(?: {10}.*)?\n)+)", text)
+        self.build_step, self.create_step = (re.sub(r"(?m)^ {10}", "", b) for b in blocks)
+        gh = self.temp / "path/gh"
+        gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$RUNNER_TEMP/gh.args"\n')
+        gh.chmod(0o755)
+
+    def step(self, script, tag):
+        env = {
+            **os.environ,
+            "PATH": f"{self.temp / 'path'}{os.pathsep}{os.environ['PATH']}",
+            "RUNNER_TEMP": str(self.temp),
+            "GITHUB_REF_NAME": tag,
+            "GITHUB_REPOSITORY": "a/b",
+            "GITHUB_SERVER_URL": "https://github.com",
+        }
+        return subprocess.run(
+            ["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], cwd=self.repo,
+            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60,
+        )
+
+    def test_runs_only_for_a_version_tag(self):
+        triggers = re.search(r"(?ms)^on:\n(.*?)^\S", self.text)[1]
+        self.assertEqual(triggers.split(), ["push:", "tags:", '["v*"]'])
+
+    def test_only_the_release_job_can_write_and_it_waits_for_the_checks(self):
+        self.assertEqual(re.findall(r"(?m)^( *)permissions:\n((?:\1 +.*\n)+)", self.text),
+                         [("", "  contents: read\n"), ("    ", "      contents: write\n")])
+        self.assertIn("uses: ./.github/workflows/package.yml", self.text)
+        self.assertIn("  release:\n    needs: checks\n", self.text)
+
+    def test_tag_that_matches_both_versions(self):
+        result = self.step(self.build_step, "v1.2.3")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_tag_that_does_not_match(self):
+        for tag in ("v1.2.4", "v1.2", "v1.2.3-rc1"):
+            with self.subTest(tag):
+                result = self.step(self.build_step, tag)
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertIn("mude has another version", result.stdout)
+
+    def test_one_package_with_another_version(self):
+        self.write(f"{PLUGIN}/mude-core.php", "<?php\n/**\n * Version: 1.2.2\n */\n")
+        result = self.step(self.build_step, "v1.2.3")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("mude-core has another version", result.stdout)
+
+    def test_failed_build_stops_the_step(self):
+        self.write(f"{THEME}/index.php", "SYNTAX_ERROR")
+        self.assertNotEqual(self.step(self.build_step, "v1.2.3").returncode, 0)
+
+    def test_release_is_a_draft_with_both_packages(self):
+        result = self.step(self.create_step, "v1.2.3")
+        self.assertEqual(result.returncode, 0, result.stdout)
+        args = (self.temp / "gh.args").read_text().splitlines()
+        self.assertEqual(args[:5], ["release", "create", "v1.2.3", "dist/mude.zip", "dist/mude-core.zip"])
+        self.assertLessEqual({"--draft", "--verify-tag"}, set(args))
+        self.assertIn("https://github.com/a/b/blob/v1.2.3/docs/DEPLOYMENT.md", "\n".join(args))
 
 
 if __name__ == "__main__":

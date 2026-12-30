@@ -14,7 +14,8 @@ Last updated: 2026-12-30
 - TASK-035 is done: `wp-content/mu-plugins/maintenance.php`, uploaded by hand for the cutover. It passed an independent test and the rehearsal on 2026-12-30. By design, signed-out `admin-ajax.php` and `admin-post.php` requests still run, XML-RPC answers 200 with an empty body, scheduled tasks pause, and static files are served.
 - TASK-031 is open. Its cutover, rollback and second try passed on 2026-12-29 on a stand-in, and on a copy restored from a backup of that stand-in. No backup of the real site exists yet. The live site has only been read.
 - The rehearsal corrected `docs/DEPLOYMENT.md`: the written rollback left the new pages public, and Polylang left address rules behind.
-- The GitHub workflow `package.yml` runs on pull requests and passed on PR #1. It has not run for a `v*` tag.
+- The GitHub workflow `package.yml` runs on pull requests and passed on PR #1.
+- TASK-036: `release.yml` creates a draft release for a `v*` tag. It has not run on GitHub: no tag exists yet.
 
 ## Next Step
 
