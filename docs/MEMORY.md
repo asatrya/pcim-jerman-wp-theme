@@ -1,6 +1,6 @@
 # Project Memory
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 ## Status
 
@@ -19,10 +19,14 @@ Last updated: 2026-12-30
 - TASK-037 is done, declared by the owner on 2026-12-30: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site that day; no independent test.
 - File names, code and stored keys are English since 2026-12-30 (ADR-018). The tag `v0.1.0` has the old names: data made with a build of it would be lost on an update, so use `v0.2.0` or newer for the real site. Its draft release was deleted on 2026-12-30; the tag stays.
 - Version 0.2.0 is released from the tag `v0.2.0`, as a pre-release until the site is live. Before the release, on 2026-12-30, its ZIP files passed the cutover rehearsal on a stand-in; the maintenance setting test passed on the local site with the same source. No run on staging.
+- On 2026-12-31 a full backup of the real site (database export and `wp-content`) was made, kept outside git in `.backup/` on the owner's machine with rollback notes. It has not been restored or rehearsed.
+- **The new site is live on `www.muhammadiyah.de` since 2026-12-31** (version 0.2.0). Cutover steps 1 to 8 of `docs/DEPLOYMENT.md` passed; maintenance mode is off. The rehearsal on a restored copy was skipped by the owner. A signed-out check found all 27 pages loading. Not done yet: the "After the cutover" list. Keep the old theme and plugins until at least 2027-01-30.
 
 ## Next Step
 
-1. TASK-032, the cutover (owner approval needed). Before it, the owner makes a full backup of the live site (database export and `wp-content`), as `docs/DEPLOYMENT.md` says.
+1. TASK-032, after the cutover: check that an Editor account can save, run the privacy checks on the live site, turn off GitHub Pages.
+2. Fill in the legal data: the public Impressum and privacy pages still show open items.
+3. The site icon points to a missing file: set it again under Settings > General.
 
 ## Running the Test Suites
 
@@ -67,6 +71,8 @@ Last updated: 2026-12-30
 - Some pages were edited in November 2026, so other people still work on it
 - Read on 2026-12-29: WordPress 7.2, PHP 8.5.14, front page ID 104, the address is `www.muhammadiyah.de`, a Varnish cache is in front
 - Only 42 of the 103 media files are public
+- Read on 2026-12-31 in wp-admin: 36 published pages and 1 draft, upload limit 256 MB, WordPress uses GD although Imagick is installed
+- On 2026-12-31 images on the live site answered 404: the media files are in a folder other than `wp-content/uploads`
 
 ## Open Items
 
