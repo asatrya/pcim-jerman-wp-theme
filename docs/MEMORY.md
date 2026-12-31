@@ -21,12 +21,14 @@ Last updated: 2026-12-31
 - Version 0.2.0 is released from the tag `v0.2.0`, as a pre-release until the site is live. Before the release, on 2026-12-30, its ZIP files passed the cutover rehearsal on a stand-in; the maintenance setting test passed on the local site with the same source. No run on staging.
 - On 2026-12-31 a full backup of the real site (database export and `wp-content`) was made, kept outside git in `.backup/` on the owner's machine with rollback notes. It has not been restored or rehearsed.
 - **The new site is live on `www.muhammadiyah.de` since 2026-12-31** (version 0.2.0). Cutover steps 1 to 8 of `docs/DEPLOYMENT.md` passed; maintenance mode is off. The rehearsal on a restored copy was skipped by the owner. A signed-out check found all 27 pages loading. Not done yet: the "After the cutover" list. Keep the old theme and plugins until at least 2027-01-30.
+- Version 0.2.1 (2026-12-31) makes the maintenance switch empty the hosting page cache. Its tests passed on the local site, which has no page cache. It is not installed on the live site, so the effect on the one.com cache is not confirmed.
 
 ## Next Step
 
-1. TASK-032, after the cutover: check that an Editor account can save, run the privacy checks on the live site, turn off GitHub Pages.
-2. Fill in the legal data: the public Impressum and privacy pages still show open items.
-3. The site icon points to a missing file: set it again under Settings > General.
+1. Install 0.2.1 on the live site and check that switching maintenance mode takes effect at once.
+2. TASK-032, after the cutover: check that an Editor account can save, run the privacy checks on the live site, turn off GitHub Pages.
+3. Fill in the legal data: the public Impressum and privacy pages still show open items.
+4. The site icon points to a missing file: set it again under Settings > General.
 
 ## Running the Test Suites
 
