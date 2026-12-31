@@ -6,6 +6,8 @@
 Another instance: COMPOSE_PROJECT_NAME=mude-second MUDE_URL=http://localhost:8089 python3 ...
 The mode is switched with the settings form, and it is off again after the test. The passwords of
 "admin" and "editor" come from the environment or .env.
+The local site has no page cache, so a must-use plugin records the PURGE requests and answers them.
+It is removed after the test.
 """
 
 import json
@@ -25,6 +27,31 @@ WARNING = 'id="mude-maintenance-active"'
 TARGET = "/?maintenance=1"
 PUBLIC = ("/", "/de/", "/en/", "/halaman-yang-tidak-ada/", "/feed/", "/wp-sitemap.xml", "/?p=1")
 REST = ("/wp-json/wp/v2/pages", "/?rest_route=/wp/v2/pages")
+PURGE_FAILED = "cache tidak dapat dikosongkan otomatis"
+
+RECORDER = base.FOLDER + "/mude-test-purge.php"
+RECORDER_SOURCE = """<?php
+add_filter(
+	'pre_http_request',
+	static function ( $pre, $args, $url ) {
+		if ( 'PURGE' !== $args['method'] ) {
+			return $pre;
+		}
+		$log   = get_option( 'mude_test_purges', array() );
+		$log[] = array( 'url' => $url, 'headers' => $args['headers'] );
+		update_option( 'mude_test_purges', $log );
+		return array(
+			'headers'  => array(),
+			'body'     => '',
+			'response' => array( 'code' => (int) get_option( 'mude_test_purge_status', 200 ), 'message' => '' ),
+			'cookies'  => array(),
+			'filename' => null,
+		);
+	},
+	10,
+	3
+);
+"""
 
 
 def turn(on):
@@ -40,6 +67,50 @@ def turn(on):
     status, _, body = local.get("/wp-admin/options.php", opener=opener, data=urllib.parse.urlencode(form).encode())
     if status != 302:
         raise AssertionError(f"saving answers {status}: {body[:300]}")
+    return opener
+
+
+def save(on):
+    """Saves the switch and returns the settings screen that follows, with its messages."""
+    opener = turn(on)
+    return local.get(SCREEN + "&settings-updated=true", opener=opener)[2]
+
+
+class CachePurge(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.addClassCleanup(base.in_container, f"rm -f {RECORDER}")
+        cls.addClassCleanup(turn, False)
+        turn(False)
+        base.in_container(f"mkdir -p {base.FOLDER} && cat > {RECORDER}", input=RECORDER_SOURCE)
+
+    def setUp(self):
+        turn(False)
+        base.wp("option", "update", "mude_test_purge_status", "200")
+        base.wp("option", "update", "mude_test_purges", "[]", "--format=json")
+
+    def purges(self):
+        return json.loads(base.wp("option", "get", "mude_test_purges", "--format=json"))
+
+    def test_each_change_of_the_switch_empties_the_whole_page_cache(self):
+        host = urllib.parse.urlsplit(local.URL).hostname
+        for count, on in enumerate((True, False), 1):
+            with self.subTest(on=on):
+                body = save(on)
+                purges = self.purges()
+                self.assertEqual(len(purges), count)
+                self.assertEqual(purges[-1]["url"], local.URL + "/.*")
+                self.assertEqual(purges[-1]["headers"], {"X-VC-Purge-Method": "regex", "X-VC-Purge-Host": host})
+                self.assertNotIn(PURGE_FAILED, body)
+
+    def test_saving_without_a_change_purges_nothing(self):
+        turn(False)
+        self.assertEqual(self.purges(), [])
+
+    def test_a_refused_purge_asks_to_empty_the_cache_by_hand(self):
+        base.wp("option", "update", "mude_test_purge_status", "405")
+        self.assertIn(PURGE_FAILED, save(True))
+        self.assertEqual(base.wp("option", "get", "mude_maintenance").strip(), "1")
 
 
 class On(unittest.TestCase):

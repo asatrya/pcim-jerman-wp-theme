@@ -273,7 +273,7 @@ Status: Accepted on 2026-12-29. Carries out ADR-015. The owner approved the desi
 
 **Decision:** `mude-core` has a switch under Settings > Mode pemeliharaan. Visitors are redirected to a notice that answers 503. Only Administrators pass. The file stays for the cutover and rollback, when the plugin may not be active.
 
-**Consequences:** Editors cannot work during maintenance. The mode ends when the plugin is deactivated. `admin-ajax.php`, `admin-post.php`, XML-RPC, comment submission and uploaded files are not blocked.
+**Consequences:** Editors cannot work during maintenance. The mode ends when the plugin is deactivated. `admin-ajax.php`, `admin-post.php`, XML-RPC, comment submission and uploaded files are not blocked. Changing the switch sends one `PURGE` request to the site's own address, which empties the Varnish cache of one.com. It depends on the headers that the one.com plugin uses, not on its code.
 
 ## ADR-018: English names for files, code and stored keys, without migration
 

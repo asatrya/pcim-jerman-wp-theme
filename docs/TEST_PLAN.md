@@ -57,6 +57,7 @@ The agreed differences are listed in `docs/PRD.md`.
 - [ ] The site loads without a fatal error when the plugin or Polylang is inactive
 - [ ] With `maintenance.php` in place, visitors and Editors get 503 in three languages and an Administrator works as usual (`tests/maintenance/test_maintenance.py`)
 - [ ] With **Settings > Mode pemeliharaan** on, visitors and Editors are sent to the notice and an Administrator edits as usual (`tests/maintenance/test_setting.py`)
+- [ ] On the hosting, switching maintenance mode takes effect for a signed-out visitor at once, on a page that was already cached, without clearing the cache by hand
 
 ## Privacy
 
