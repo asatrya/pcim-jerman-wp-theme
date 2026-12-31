@@ -6,3 +6,5 @@ dist/
 # Backups of the live site hold accounts: never commit them.
 *.sql
 *.sql.gz
+# Local working folder for the cutover: downloads and backups of the live site.
+.backup/

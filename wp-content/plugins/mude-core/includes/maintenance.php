@@ -5,6 +5,8 @@
  * While it is on, visitors are sent to a notice and only Administrators use the site and wp-admin.
  * The sign-in screen stays open. For the cutover, when this plugin may not be active yet, there is
  * wp-content/mu-plugins/maintenance.php.
+ *
+ * A page cache in front of WordPress keeps serving its copies, so each change of the switch empties it.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,6 +19,9 @@ add_action( 'template_redirect', 'mude_core_guard_site', 0 );
 add_action( 'admin_init', 'mude_core_guard_wp_admin', 0 );
 // After rest_cookie_check_errors (100): a cookie without nonce is no sign-in.
 add_filter( 'rest_authentication_errors', 'mude_core_guard_rest', 101 );
+// The first save adds the option, later ones update it. Neither runs when the value stays the same.
+add_action( 'add_option_mude_maintenance', 'mude_core_purge_page_cache', 10, 0 );
+add_action( 'update_option_mude_maintenance', 'mude_core_purge_page_cache', 10, 0 );
 
 function mude_core_maintenance_active(): bool {
 	return '1' === get_option( 'mude_maintenance' );
@@ -86,6 +91,35 @@ function mude_core_guard_rest( $result ) {
 	return new WP_Error( 'mude_maintenance', 'Situs ini sedang dalam pemeliharaan.', array( 'status' => 503 ) );
 }
 
+/**
+ * Asks the Varnish cache of the hosting provider to drop every page of the site.
+ *
+ * This is the request that the one.com plugin sends for "Clear Performance Cache". A host without
+ * such a cache refuses it, and then the Administrator is told to clear the cache by hand.
+ */
+function mude_core_purge_page_cache(): void {
+	$response = wp_remote_request(
+		home_url( '/.*' ),
+		array(
+			'method'  => 'PURGE',
+			'headers' => array(
+				'X-VC-Purge-Method' => 'regex',
+				'X-VC-Purge-Host'   => (string) wp_parse_url( home_url(), PHP_URL_HOST ),
+			),
+		)
+	);
+
+	// add_settings_error() exists in wp-admin only.
+	if ( 200 !== wp_remote_retrieve_response_code( $response ) && function_exists( 'add_settings_error' ) ) {
+		add_settings_error(
+			'mude_maintenance',
+			'mude_cache_not_purged',
+			'Pilihan tersimpan, tetapi cache tidak dapat dikosongkan otomatis. Jika hosting memakai cache, kosongkan secara manual.',
+			'warning'
+		);
+	}
+}
+
 function mude_core_register_maintenance(): void {
 	register_setting(
 		'mude_maintenance',
@@ -128,7 +162,7 @@ function mude_core_maintenance_screen(): void {
 					Aktifkan mode pemeliharaan
 				</label>
 			</p>
-			<p class="description">Selama aktif, pengunjung dialihkan ke pemberitahuan pemeliharaan dalam tiga bahasa. Hanya Administrator yang dapat memakai situs dan wp-admin; Editor juga melihat pemberitahuan. Halaman masuk tetap terbuka. Jika hosting memakai cache, kosongkan cache setelah mengubah pilihan ini.</p>
+			<p class="description">Selama aktif, pengunjung dialihkan ke pemberitahuan pemeliharaan dalam tiga bahasa. Hanya Administrator yang dapat memakai situs dan wp-admin; Editor juga melihat pemberitahuan. Halaman masuk tetap terbuka. Cache halaman hosting (Varnish) dikosongkan otomatis saat pilihan ini diubah. Jika hosting memakai cache lain, kosongkan secara manual.</p>
 			<?php submit_button( 'Simpan' ); ?>
 		</form>
 	</div>

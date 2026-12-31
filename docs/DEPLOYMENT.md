@@ -106,11 +106,13 @@ There are two switches. They show the same notice.
 | Visitors | Sent to `/?maintenance=1`, which answers 503 | 503 at every address |
 | Needs | `mude-core` active | Nothing |
 
-In both, only Administrators use the site and wp-admin, and the sign-in screen `/wp-login.php` stays open. Editors see the notice, so they cannot edit during maintenance. After a change, clear the cache of the hosting provider: cached pages are served without asking WordPress.
+In both, only Administrators use the site and wp-admin, and the sign-in screen `/wp-login.php` stays open. Editors see the notice, so they cannot edit during maintenance. Cached pages are served without asking WordPress, so the cache must be emptied after each change.
 
 #### The setting
 
 Under **Settings > Mode pemeliharaan**, select **Aktifkan mode pemeliharaan** and save. wp-admin then reminds Administrators that the mode is on. The REST API answers visitors with status 503. Deactivating `mude-core` also ends the mode, and activating it again restores the choice.
+
+Each change of the checkbox also empties the Varnish page cache of one.com (since version 0.2.1). If wp-admin warns that this failed, or with version 0.2.0 or older, use **Clear Performance Cache** in the wp-admin top bar. Files such as images stay reachable by their address.
 
 #### The file
 

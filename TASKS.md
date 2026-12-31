@@ -88,7 +88,7 @@ Status on 2026-12-30: 22 of 25 tasks are done. A ticked task passed an independe
   - Administrators can still sign in, use the site and edit content.
   - Status: done on 2026-12-30, declared by the owner. `tests/maintenance/test_setting.py` passed on the local site. No independent test.
 - [ ] TASK-032 Cutover, following `docs/DEPLOYMENT.md` (owner approval needed)
-  - Status: not started. It needs a full backup first (`docs/DEPLOYMENT.md`) and file access to the hosting (SFTP or file manager) for `maintenance.php`.
+  - Status: in progress. The cutover steps ran on 2026-12-31 and the new site is live. The "After the cutover" checks in `docs/DEPLOYMENT.md` are open.
 - [ ] TASK-033 Turn off GitHub Pages after launch
   - Status: not started. It follows the cutover.
 - [ ] TASK-034 Delete the old theme and plugins after 30 days without problems
@@ -96,7 +96,7 @@ Status on 2026-12-30: 22 of 25 tasks are done. A ticked task passed an independe
 
 ## Owner Actions Before Launch
 
-- [ ] Back up the live site before the cutover: a database export and the folder `wp-content` (see `docs/DEPLOYMENT.md`)
+- [x] Back up the live site before the cutover: a database export and the folder `wp-content` (see `docs/DEPLOYMENT.md`)
 - [ ] Check whether the hosting plan includes staging
 - [ ] Tell the current editors of the site about the replacement
 - [ ] Collect the Impressum and privacy data (placeholders are allowed at launch)

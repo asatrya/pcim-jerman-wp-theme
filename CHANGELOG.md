@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-31
+
+### Fixed
+
+- Switching maintenance mode in wp-admin now empties the hosting page cache (Varnish), so visitors no longer keep getting cached pages. If the cache cannot be emptied, wp-admin says so.
+
 ## [0.2.0] - 2026-12-30
 
 The first published release of the theme and the plugin. It replaces the draft `v0.1.0`, which was never published.
