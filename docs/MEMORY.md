@@ -19,16 +19,15 @@ Last updated: 2026-12-31
 - TASK-037 is done, declared by the owner on 2026-12-30: `mude-core` has a maintenance switch (ADR-017). Its tests passed on the local site that day; no independent test.
 - File names, code and stored keys are English since 2026-12-30 (ADR-018). The tag `v0.1.0` has the old names: data made with a build of it would be lost on an update, so use `v0.2.0` or newer for the real site. Its draft release was deleted on 2026-12-30; the tag stays.
 - Version 0.2.0 is released from the tag `v0.2.0`, as a pre-release until the site is live. Before the release, on 2026-12-30, its ZIP files passed the cutover rehearsal on a stand-in; the maintenance setting test passed on the local site with the same source. No run on staging.
-- On 2026-12-31 a full backup of the real site (database export and `wp-content`) was made, kept outside git in `.backup/` on the owner's machine with rollback notes. It has not been restored or rehearsed.
-- **The new site is live on `www.muhammadiyah.de` since 2026-12-31** (version 0.2.0). Cutover steps 1 to 8 of `docs/DEPLOYMENT.md` passed; maintenance mode is off. The rehearsal on a restored copy was skipped by the owner. A signed-out check found all 27 pages loading. Not done yet: the "After the cutover" list. Keep the old theme and plugins until at least 2027-01-30.
-- Version 0.2.1 (2026-12-31) makes the maintenance switch empty the hosting page cache. Its tests passed on the local site, which has no page cache. It is not installed on the live site, so the effect on the one.com cache is not confirmed.
+- On 2026-12-31 a full backup of the real site (database export and `wp-content`) was made, kept outside git in `.backup/` on the owner's machine with rollback notes. It has not been restored or rehearsed. **Those two files were later overwritten** by the backup made before installing 0.2.1, which shows the state after the cutover. For the state before the cutover, only the one.com backups remain (database of 2026-12-31 03:31); they expire after 14 days and the hosting plan cannot download, keep or restore them to a new database. The old theme, plugins, media and the 36 old pages (as drafts) are in the newer backup, so a rollback by the recorded steps is still possible.
+- **The new site is live on `www.muhammadiyah.de` since 2026-12-31** (version 0.2.1 now). Cutover steps 1 to 8 of `docs/DEPLOYMENT.md` passed. The rehearsal on a restored copy was skipped by the owner. A signed-out check found all 27 pages loading. Not done yet: the "After the cutover" list. Keep the old theme and plugins until at least 2027-01-30. On 2026-12-31 the owner had the 37 draft pages (36 old pages and "Muktamar") moved to the Bin, which WordPress empties after 30 days; restore them there before publishing in a rollback.
+- Version 0.2.1 (2026-12-31) makes the maintenance switch empty the hosting page cache. It is installed on the live site since 2026-12-31. Checked there: seven pages that were in the one.com cache showed the maintenance notice right after the switch, without clearing the cache by hand. Maintenance mode is on.
 
 ## Next Step
 
-1. Install 0.2.1 on the live site and check that switching maintenance mode takes effect at once.
-2. TASK-032, after the cutover: check that an Editor account can save, run the privacy checks on the live site, turn off GitHub Pages.
-3. Fill in the legal data: the public Impressum and privacy pages still show open items.
-4. The site icon points to a missing file: set it again under Settings > General.
+1. TASK-032, after the cutover: check that an Editor account can save, run the privacy checks on the live site, turn off GitHub Pages.
+2. Fill in the legal data: the public Impressum and privacy pages still show open items.
+3. The site icon points to a missing file: set it again under Settings > General.
 
 ## Running the Test Suites
 
